@@ -28,11 +28,15 @@ export function indexRubrics(records, { requireAll = true } = {}) {
       if (typeof label !== 'string' || !label.trim() || !Array.isArray(items) || !items.length ||
           new Set(items.map(item => item.label)).size !== items.length ||
           items.some(item => typeof item.label !== 'string' || !item.label.trim() ||
-            !Number.isInteger(item.points) || item.points < 1)) {
+            !Number.isInteger(item.points) || item.points < 1 ||
+            !Array.isArray(item.partial) || item.partial.some((tier, index) =>
+              !Number.isInteger(tier.points) || tier.points < 1 || tier.points >= item.points ||
+              (index > 0 && tier.points <= item.partial[index - 1].points) ||
+              typeof tier.criterion !== 'string' || !tier.criterion.trim()))) {
         throw Error('小問の採点基準が正しくありません（' + key + '）。');
       }
     }
-    if (tally(record, new Set()).max !== 60) throw Error('配点の合計が60点になっていません（' + key + '）。');
+    if (tally(record, new Map()).max !== 60) throw Error('配点の合計が60点になっていません（' + key + '）。');
     index.set(key, record);
   }
   if (requireAll && index.size !== (lastYear - firstYear + 1) * Object.keys(subjects).length) {
@@ -45,14 +49,29 @@ export function itemKey(question, label) {
   return question + ':' + label;
 }
 
+export function restoreSelection(rubric, previous) {
+  const selected = new Map();
+  rubric.questions.forEach(({ items }, index) => {
+    for (const item of items) {
+      const key = itemKey(index, item.label);
+      const mark = previous.get(key);
+      if (mark === true || (Number.isInteger(mark) && mark > 0 && mark < item.points)) selected.set(key, mark);
+    }
+  });
+  return selected;
+}
+
 export function tally(rubric, selected) {
   const questions = rubric.questions.map((question, index) => {
-    const items = question.items.map(item => ({
-      name: item.label,
-      max: item.points,
-      score: selected.has(itemKey(index, item.label)) ? item.points : 0,
-      ...(item.section ? { section: item.section } : {})
-    }));
+    const items = question.items.map(item => {
+      const mark = selected.get(itemKey(index, item.label));
+      return {
+        name: item.label,
+        max: item.points,
+        score: mark === true ? item.points : (mark ?? 0),
+        ...(item.section ? { section: item.section } : {})
+      };
+    });
     return {
       name: subjects[rubric.subject] + (index + 1),
       max: items.reduce((sum, item) => sum + item.max, 0),
@@ -65,7 +84,8 @@ export function tally(rubric, selected) {
     subject: rubric.subject,
     max: questions.reduce((sum, question) => sum + question.max, 0),
     score: questions.reduce((sum, question) => sum + question.score, 0),
-    marked: questions.reduce((sum, question) => sum + question.items.filter(item => item.score > 0).length, 0),
+    marked: questions.reduce((sum, question) => sum + question.items.filter(item => item.score === item.max).length, 0),
+    partial: questions.reduce((sum, question) => sum + question.items.filter(item => item.score > 0 && item.score < item.max).length, 0),
     count: questions.reduce((sum, question) => sum + question.items.length, 0),
     questions
   };

@@ -1,4 +1,4 @@
-import { examKey, firstYear, indexRubrics, itemKey, lastYear, localDate, subjects, tally } from './marking.mjs';
+import { examKey, firstYear, indexRubrics, itemKey, lastYear, localDate, restoreSelection, subjects, tally } from './marking.mjs';
 import { saveResult } from './study-atlas.mjs';
 
 const get = id => document.getElementById(id);
@@ -8,6 +8,8 @@ const subjectButtons = document.querySelectorAll('[data-subject]');
 const sheet = get('sheet');
 const dialog = get('save-dialog');
 const form = get('save-form');
+const partialDialog = get('partial-dialog');
+const partialForm = get('partial-form');
 const tokenField = form.elements.token;
 const dateField = form.elements.date;
 const selectedByExam = new Map();
@@ -19,6 +21,7 @@ let activeSubject = 'physics';
 let rubric;
 let selected;
 let questionViews = [];
+let editingItem;
 let busy = false;
 
 function readStorage(key, fallback) {
@@ -35,7 +38,14 @@ const view = readStorage(viewKey, {});
 const drafts = readStorage(draftsKey, {});
 if (drafts && typeof drafts === 'object') {
   for (const [key, values] of Object.entries(drafts)) {
-    if (Array.isArray(values)) selectedByExam.set(key, new Set(values.filter(value => typeof value === 'string')));
+    if (!Array.isArray(values)) continue;
+    const marks = new Map();
+    for (const value of values) {
+      if (typeof value === 'string') marks.set(value, true);
+      else if (Array.isArray(value) && typeof value[0] === 'string' &&
+               (value[1] === true || typeof value[1] === 'number')) marks.set(value[0], value[1]);
+    }
+    selectedByExam.set(key, marks);
   }
 }
 
@@ -66,8 +76,9 @@ function showScore() {
   setText('score', result.score);
   setText('score-max', ' / ' + result.max + '点');
   setText('rate', rate.format(result.score * 100 / result.max) + '%');
-  setText('marked-count', '正解 ' + result.marked + ' / ' + result.count + ' 小問');
-  get('reset').disabled = !result.marked;
+  const count = '正解 ' + result.marked + ' / ' + result.count + ' 小問';
+  setText('marked-count', result.partial ? count + ' ・ 部分点 ' + result.partial + ' 小問' : count);
+  get('reset').disabled = !result.score;
   result.questions.forEach((question, index) => {
     const { subtotal, segment } = questionViews[index];
     subtotal.textContent = question.score + ' / ' + question.max + '点';
@@ -75,6 +86,64 @@ function showScore() {
   });
   return result;
 }
+
+function updateMark(key, mark, render) {
+  if (mark) selected.set(key, mark);
+  else selected.delete(key);
+  render();
+  storeSelection();
+  setText('save-status', '');
+  showScore();
+}
+
+function partialChoice(value, points, criterion, checked) {
+  const label = element('label', 'partial-option');
+  const input = element('input');
+  input.type = 'radio';
+  input.name = 'points';
+  input.value = value;
+  input.checked = checked;
+  const text = element('span');
+  text.append(element('strong', '', points), element('span', '', criterion));
+  label.append(input, text);
+  return label;
+}
+
+function openPartial(question, item, key, render) {
+  editingItem = { key, render };
+  const mark = selected.get(key) ?? 0;
+  const partial = item.partial;
+  setText('partial-item', question.label + ' ' + item.label + '（' + item.points + '点満点）');
+  const custom = typeof mark === 'number' && mark > 0 && !partial.some(tier => tier.points === mark);
+  const choices = [partialChoice('0', '0点', '加点できる途中過程や答えが確認できない。', mark === 0)];
+  choices.push(...partial.map(tier => partialChoice(String(tier.points), tier.points + '点', tier.criterion, mark === tier.points)));
+  if (partial.length < item.points - 1) {
+    choices.push(partialChoice('custom', '独自の部分点を入力', '該当する基準がない点数は、答案に残る正しい途中過程を確認して入力します。', custom));
+  }
+  choices.push(partialChoice('full', item.points + '点', '求められた答え・理由・記述がそろっている。', mark === true));
+  get('partial-options').replaceChildren(...choices);
+  partialForm.elements.custom.max = item.points - 1;
+  partialForm.elements.custom.value = custom ? mark : '';
+  togglePartialCustom();
+  partialDialog.showModal();
+}
+
+function togglePartialCustom() {
+  const active = partialForm.elements.points.value === 'custom';
+  get('partial-custom').hidden = !active;
+  partialForm.elements.custom.required = active;
+  partialForm.elements.custom.disabled = !active;
+}
+
+partialForm.addEventListener('change', togglePartialCustom);
+partialForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const value = partialForm.elements.points.value;
+  const mark = value === 'full' ? true : value === 'custom' ? partialForm.elements.custom.valueAsNumber : Number(value);
+  updateMark(editingItem.key, mark, editingItem.render);
+  partialDialog.close();
+});
+get('cancel-partial').addEventListener('click', () => partialDialog.close());
 
 function renderQuestion(question, index) {
   const section = element('section', 'question');
@@ -86,33 +155,43 @@ function renderQuestion(question, index) {
   const segment = element('span');
   heading.append(title, subtotal);
   const items = element('div', 'items');
-  const checkboxes = [];
+  const renderItems = [];
   for (const item of question.items) {
     const key = itemKey(index, item.label);
+    const entry = element('div', 'item-entry');
     const label = element('label', 'item');
     const input = element('input');
     input.type = 'checkbox';
-    input.checked = selected.has(key);
     input.setAttribute('aria-label', question.label + ' ' + item.label + '、' + item.points + '点');
-    input.addEventListener('change', () => {
-      if (input.checked) selected.add(key);
-      else selected.delete(key);
-      storeSelection();
-      setText('save-status', '');
-      showScore();
-    });
     const tile = element('span', 'tile');
     const itemName = element('span', 'item-name');
     const icon = element('span', 'state-icon');
     icon.setAttribute('aria-hidden', 'true');
     itemName.append(icon, document.createTextNode(item.label));
-    tile.append(itemName, element('small', '', item.points + '点'));
+    const score = element('small');
+    tile.append(itemName, score);
+    const render = () => {
+      const mark = selected.get(key);
+      input.checked = mark === true;
+      input.indeterminate = typeof mark === 'number';
+      score.textContent = input.indeterminate ? mark + ' / ' + item.points + '点' : item.points + '点';
+    };
+    input.addEventListener('change', () => updateMark(key, input.checked, render));
     label.append(input, tile);
-    items.append(label);
-    checkboxes.push(input);
+    entry.append(label);
+    if (item.points > 1) {
+      const partialButton = element('button', 'partial-button', '部分点');
+      partialButton.type = 'button';
+      partialButton.setAttribute('aria-label', question.label + ' ' + item.label + 'の部分点');
+      partialButton.addEventListener('click', () => openPartial(question, item, key, render));
+      entry.append(partialButton);
+    }
+    items.append(entry);
+    render();
+    renderItems.push(render);
   }
   section.append(heading, items);
-  return { section, subtotal, segment, checkboxes };
+  return { section, subtotal, segment, renderItems };
 }
 
 function setExam() {
@@ -131,12 +210,8 @@ function setExam() {
     get('rubric-notes').hidden = true;
     return;
   }
-  selected = selectedByExam.get(key) ?? new Set();
+  selected = restoreSelection(rubric, selectedByExam.get(key) ?? new Map());
   selectedByExam.set(key, selected);
-  const validKeys = new Set(rubric.questions.flatMap((question, index) => question.items.map(item => itemKey(index, item.label))));
-  for (const label of selected) {
-    if (!validKeys.has(label)) selected.delete(label);
-  }
   questionViews = rubric.questions.map(renderQuestion);
   get('questions').replaceChildren(...questionViews.map(question => question.section));
   get('meter').replaceChildren(...questionViews.map(question => question.segment));
@@ -165,7 +240,7 @@ setTheme(view.theme === 'light' ? 'light' : 'dark');
 get('reset').addEventListener('click', () => {
   if (!window.confirm('この年度・科目で選んだ小問をすべて解除しますか？')) return;
   selected.clear();
-  for (const question of questionViews) question.checkboxes.forEach(input => { input.checked = false; });
+  for (const question of questionViews) question.renderItems.forEach(render => render());
   storeSelection();
   setText('save-status', '');
   showScore();

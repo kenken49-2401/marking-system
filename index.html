@@ -25,7 +25,7 @@
     <div class="content">
       <header class="intro" id="marking">
         <h1>東大理科 自己採点</h1>
-        <p>正解した小問を選ぶと、得点がその場で集計されます。</p>
+        <p>正解した小問はチェックし、途中まで解けた小問は「部分点」から採点します。</p>
       </header>
       <div class="controls">
         <label class="year-label">年度<select id="year"></select></label>
@@ -67,12 +67,29 @@
       </section>
       <details class="references" id="references">
         <summary>配点の根拠・参考資料</summary>
-        <p>このツールの配点は自己採点用の推定です。科目ごとに60点満点とし、設問構成や解答に必要な作業量をもとに配分しています。</p>
+        <p>配点は自己採点用の推定です。大問は各20点、小問は原則1〜4点です。小問が少ない物理の大問では、解答や記述の数に応じて一部を5〜6点にしています。部分点は1点刻みで、答案で確認できる最も高い到達点を一つ選びます。</p>
         <p id="rubric-notes" hidden></p>
         <ul id="source-list"></ul>
       </details>
     </div>
   </main>
+  <dialog id="partial-dialog" aria-labelledby="partial-title">
+    <form id="partial-form">
+      <h2 id="partial-title">部分点</h2>
+      <p id="partial-item"></p>
+      <fieldset class="partial-choices">
+        <legend>点数と基準</legend>
+        <div id="partial-options"></div>
+        <label id="partial-custom" hidden>入力する点数
+          <input name="custom" type="number" min="1" step="1" inputmode="numeric">
+        </label>
+      </fieldset>
+      <div class="dialog-actions">
+        <button type="button" class="secondary" id="cancel-partial">キャンセル</button>
+        <button type="submit" class="primary">適用する</button>
+      </div>
+    </form>
+  </dialog>
   <dialog id="save-dialog" aria-labelledby="save-title">
     <form id="save-form" autocomplete="off">
       <h2 id="save-title">Study Atlas に保存</h2>
