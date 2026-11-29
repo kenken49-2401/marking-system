@@ -1,0 +1,132 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { addPaperResult, addResult, saveResult } from '../study-atlas.mjs';
+
+const date = '2026-11-29';
+const empty = { schema_version: 1, studies: [], tasks: [], scores: [], unknown: { keep: true } };
+const result = (subject = 'physics', scores = [4, 0, 1]) => ({
+  year: 2026, subject, max: 60,
+  questions: scores.map((score, index) => ({
+    name: (subject === 'physics' ? '物理' : '化学') + (index + 1),
+    score, max: 20, items: [{ name: '問ア', score, max: 20 }]
+  }))
+});
+const add = (data, value, attemptDate = date) => addResult(data, value, attemptDate, () => 'fixture');
+
+test('consolidates both subjects, preserves other data and updates an already saved score', () => {
+  const first = add(empty, result());
+  assert.equal(first.record.scoreComplete, false);
+  assert.equal(first.record.selfscore, null);
+  assert.equal(first.record.questions[0].selfscore, 4);
+  assert.deepEqual(first.record.questions[0].subparts, result().questions[0].items);
+  const second = add(first.data, result('chemistry', [3, 2, 4]), '2026-11-30');
+  assert.equal(second.data.scores.length, 1);
+  assert.equal(second.record.scoreComplete, true);
+  assert.equal(second.record.score, 14);
+  assert.equal(second.record.selfscore, 14);
+  assert.equal(second.record.date, date);
+  assert.deepEqual(second.data.unknown, empty.unknown);
+  const rerun = add(second.data, result('physics', [0, 0, 0]));
+  assert.equal(rerun.record.score, 9);
+  assert.equal(rerun.record.selfscore, 9);
+  assert.deepEqual(add(rerun.data, result('physics', [0, 0, 0])).data, rerun.data);
+  assert.deepEqual(empty.scores, []);
+});
+
+test('preserves existing official scores, tags, and timing and finds the legacy year name', () => {
+  const old = {
+    id: 'legacy', name: '２０２６年度', kind: '過去問', subject: '理科',
+    score: 0, max: 120, scoreComplete: false, date,
+    questions: [{ name: '物理1', max: 20, score: 4, tags: ['力学'], minutes: 39 }]
+  };
+  const first = add({ ...empty, scores: [old] }, result());
+  const second = add(first.data, result('physics', [9, 0, 0]));
+  assert.equal(second.data.scores.length, 1);
+  assert.equal(second.record.id, old.id);
+  assert.deepEqual(second.record.questions[0], {
+    ...old.questions[0], selfscore: 9, markingSystem: { date, score: 9, ownsScore: false, ownsSelfscore: true }
+  });
+});
+
+test('rejects ambiguous records and existing incompatible or independently marked questions', () => {
+  const old = { name: '東大 前期 2026年度', kind: '過去問', subject: '理科' };
+  const data = questions => ({ ...empty, scores: [{ ...old, questions }] });
+  assert.throws(() => add({ ...empty, scores: [old, old] }, result()), /複数/);
+  assert.throws(() => add(data([{ name: '化学1Ⅰ', max: 10, score: 5 }]), result('chemistry')), /Ⅰ・Ⅱ/);
+  assert.throws(() => add(data([{ name: '物理1', max: 20, selfscore: 7 }]), result()), /別の自己採点/);
+  assert.throws(() => add(data([{ name: '物理1', max: 17 }]), result()), /配点/);
+});
+
+function mockGitHub({ privacy = true, putStatus = 200 } = {}) {
+  const calls = [];
+  const sha = 'a'.repeat(40);
+  return {
+    calls,
+    sha,
+    fetch: async (url, options) => {
+      calls.push({ url, ...options });
+      const respond = (body, status = 200) => new Response(JSON.stringify(body), { status });
+      if (options.method === 'PUT') return respond({ content: { sha: 'b'.repeat(40) } }, putStatus);
+      if (url.includes('study.enc.json')) return respond({ sha: '9c540539d6206131178fbff1d08ed36369c6da38' });
+      if (url.includes('/contents/')) return respond({
+        type: 'file', encoding: 'base64', sha,
+        content: Buffer.from(JSON.stringify(empty)).toString('base64')
+      });
+      return respond({ private: privacy, full_name: 'kenken49-2401/study-atlas-data' });
+    }
+  };
+}
+
+test('validates the private store before saving against the latest content SHA', async () => {
+  const api = mockGitHub();
+  const record = await saveResult('fixture-token', result(), date, { fetchImpl: api.fetch });
+  assert.equal(api.calls.length, 6);
+  const write = api.calls.at(-1);
+  assert.match(write.url, /study-atlas-data\/contents\/study-data\/study\.json$/);
+  assert.equal(write.redirect, 'error');
+  const payload = JSON.parse(write.body);
+  assert.equal(payload.sha, api.sha);
+  assert.equal(payload.branch, 'main');
+  const data = JSON.parse(Buffer.from(payload.content, 'base64').toString('utf-8'));
+  assert.deepEqual(data.scores, [record]);
+  assert.equal(write.body.includes('fixture-token'), false);
+});
+
+test('aborts when the repository is public and reports competing writes', async () => {
+  const publicStore = mockGitHub({ privacy: false });
+  await assert.rejects(saveResult('test', result(), date, { fetchImpl: publicStore.fetch }), /非公開/);
+  assert.equal(publicStore.calls.length, 1);
+  const conflicts = mockGitHub({ putStatus: 409 });
+  await assert.rejects(saveResult('test', result(), date, { fetchImpl: conflicts.fetch }), /更新/);
+});
+
+test('keeps a compatible Atlas chemistry split and its existing official scores', () => {
+  const chemistry = result('chemistry', [5, 3, 0]);
+  chemistry.questions[0].items = [
+    { name: 'ア', section: 1, score: 5, max: 8 },
+    { name: 'イ', section: 2, score: 0, max: 12 }
+  ];
+  const prior = {
+    id: 'split', name: '東京大学前期 2026年度', kind: '過去問', subject: '理科',
+    questions: [{ name: '化学1Ⅰ', max: 8, score: 4 }, { name: '化学1Ⅱ', max: 12, score: 2 }]
+  };
+  const { record } = add({ ...empty, scores: [prior] }, chemistry);
+  assert.deepEqual(record.questions.map(q => [q.name, q.score, q.selfscore]), [
+    ['化学1Ⅰ', 4, 5], ['化学1Ⅱ', 2, 0], ['化学2', 3, 3], ['化学3', 0, 0]
+  ]);
+});
+
+test('records in Past Paper Progress while preserving history and unrelated details', () => {
+  const record = {
+    id: 'paper', exam: '東京大学前期', subject: '理科', year: 2026, statuses: {},
+    resultsByQuestion: { '物理1': { minutes: 21 }, '化学1': { score: 10 } }
+  };
+  const old = { ...empty, pastPapers: [record] };
+  const saved = addPaperResult(old, result(), date);
+  assert.equal(saved.data.scores, empty.scores);
+  assert.equal(saved.record.id, record.id);
+  assert.equal(saved.record.resultsByQuestion['物理1'].minutes, 21);
+  assert.equal(saved.record.resultsByQuestion['物理1'].score, 4);
+  assert.equal(saved.record.resultsByQuestion['化学1'].score, 10);
+  assert.throws(() => addPaperResult(old, result('chemistry'), date), /得点が記録/);
+});

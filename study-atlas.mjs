@@ -1,0 +1,214 @@
+import { subjects } from './marking.mjs';
+
+// Study Atlas's private store and migration guard in anki-synchronizer e3ba6b5.
+const repository = 'https://api.github.com/repos/kenken49-2401/study-atlas-data';
+const contentUrl = repository + '/contents/study-data/study.json';
+const legacyUrl = 'https://api.github.com/repos/kenken49-2401/anki-synchronizer/contents/study-data/study.enc.json?ref=prototype%2Fstudy-data';
+const legacySha = '9c540539d6206131178fbff1d08ed36369c6da38';
+const validSha = sha => /^[a-f0-9]{40}$/.test(sha ?? '');
+const subjectNames = Object.values(subjects);
+const scienceNames = subjectNames.flatMap(subject => [1, 2, 3].map(index => subject + index));
+const chemistrySplits = scienceNames.filter(name => name.startsWith('化学')).flatMap(name => [name + 'Ⅰ', name + 'Ⅱ']);
+
+function normalizeExam(name) {
+  return name.normalize('NFKC').replace(/[\s・:()]/g, '').replace(/東大/g, '東京大学').replace(/年度|年/g, '');
+}
+
+function isExam(record, year) {
+  return record?.kind === '過去問' && record.examFormat !== 'common' &&
+    record.subject === '理科' && typeof record.name === 'string' &&
+    [String(year), '東京大学前期' + year, year + '東京大学前期', '東京大学' + year, year + '東京大学'].includes(normalizeExam(record.name));
+}
+
+function markedQuestion(prior, item, date) {
+  if (prior && prior.max !== item.max) {
+    throw Error(item.name + 'の配点が Study Atlas の記録と異なります。Study Atlas で配点を確認してください。');
+  }
+  const previousMark = prior?.markingSystem?.score;
+  const ownScore = prior?.score == null || (prior.markingSystem?.ownsScore === true && prior.score === previousMark);
+  const ownSelfscore = prior?.selfscore == null ||
+    (prior.markingSystem?.ownsSelfscore === true && prior.selfscore === previousMark);
+  if (!ownSelfscore && prior.selfscore !== item.score) {
+    throw Error(item.name + 'には別の自己採点の記録があります。Study Atlas で内容を確認してください。');
+  }
+  return {
+    ...prior,
+    name: item.name,
+    max: item.max,
+    tags: prior?.tags ?? [],
+    score: ownScore ? item.score : prior.score,
+    selfscore: item.score,
+    ...(ownScore ? { subparts: item.items } : {}),
+    markingSystem: { date, score: item.score, ownsScore: ownScore, ownsSelfscore: ownSelfscore }
+  };
+}
+
+function hasWholeScience(questions, field) {
+  return scienceNames.every(name => {
+    const whole = questions.find(question => question.name === name);
+    if (whole) return Number.isFinite(whole[field]);
+    if (name.startsWith('物理')) return false;
+    return ['Ⅰ', 'Ⅱ'].every(suffix =>
+      questions.some(question => question.name === name + suffix && Number.isFinite(question[field])));
+  });
+}
+
+function atlasQuestions(result, previousQuestions) {
+  return result.questions.flatMap(question => {
+    const names = [question.name + 'Ⅰ', question.name + 'Ⅱ'];
+    const split = names.map(name => previousQuestions.find(previous => previous.name === name));
+    if (!split.some(Boolean)) return [question];
+    if (!split.every(Boolean) || previousQuestions.some(previous => previous.name === question.name) ||
+        question.items.some(item => item.section !== 1 && item.section !== 2)) {
+      throw Error(question.name + 'の既存記録はⅠ・Ⅱに分かれています。「過去問埋め」を保存先として選べます。');
+    }
+    return names.map((name, index) => {
+      const items = question.items.filter(item => item.section === index + 1);
+      return {
+        name,
+        items,
+        max: items.reduce((sum, item) => sum + item.max, 0),
+        score: items.reduce((sum, item) => sum + item.score, 0)
+      };
+    });
+  });
+}
+
+export function addResult(data, result, date, makeId = () => crypto.randomUUID()) {
+  const candidates = data.scores.filter(record => isExam(record, result.year));
+  if (candidates.length > 1) throw Error('Study Atlas に同じ年度の理科の記録が複数あります。先に記録を確認してください。');
+  const [prior] = candidates;
+  const questions = prior?.questions ?? [];
+  if (prior && (!Array.isArray(questions) || !questions.length || questions.some(question => !question || typeof question.name !== 'string') ||
+      new Set(questions.map(question => question.name)).size !== questions.length ||
+      questions.some(question => question.name.startsWith(subjects[result.subject]) &&
+        !scienceNames.includes(question.name) && !chemistrySplits.includes(question.name)))) {
+    throw Error('Study Atlas の既存記録には異なる大問形式が使われています。内容を確認してください。');
+  }
+  const annotated = new Map(atlasQuestions(result, questions).map(item => [
+    item.name, markedQuestion(questions.find(question => question.name === item.name), item, date)
+  ]));
+  const merged = questions.map(question => annotated.get(question.name) ?? question);
+  for (const question of annotated.values()) {
+    if (!questions.some(previous => previous.name === question.name)) merged.push(question);
+  }
+  const order = question => scienceNames.indexOf(question.name.slice(0, 3));
+  merged.sort((a, b) => order(a) - order(b));
+  const max = 120;
+  const total = field => Math.round(merged.reduce((sum, question) => sum + (question[field] ?? 0), 0) * 1e8) / 1e8;
+  const maxComplete = total('max') === max;
+  const scoreComplete = maxComplete && hasWholeScience(merged, 'score');
+  const selfscore = maxComplete && hasWholeScience(merged, 'selfscore') ? total('selfscore') : null;
+  const record = {
+    ...prior,
+    id: prior?.id ?? makeId(),
+    date: prior?.date || date,
+    kind: '過去問',
+    name: prior?.name ?? '東京大学前期 ' + result.year + '年度',
+    subject: '理科',
+    examFormat: 'secondary',
+    max,
+    score: scoreComplete ? total('score') : 0,
+    scoreComplete,
+    selfscore,
+    parts: merged.map(question => question.score ?? null),
+    questions: merged,
+    subjectTags: prior?.subjectTags ?? []
+  };
+  if (scoreComplete && (record.score < 0 || record.score > max)) throw Error('既存の理科の得点が満点の範囲外です。');
+  return {
+    data: { ...data, scores: prior ? data.scores.map(entry => entry === prior ? record : entry) : [...data.scores, record] },
+    record
+  };
+}
+
+export function addPaperResult(data, result, date, makeId = () => crypto.randomUUID()) {
+  const papers = data.pastPapers ?? [];
+  if (!Array.isArray(papers)) throw Error('Study Atlas の過去問埋めの形式を確認してください。');
+  const matches = papers.filter(paper => paper?.subject === '理科' && paper.year === result.year &&
+    typeof paper.exam === 'string' && normalizeExam(paper.exam) === '東京大学前期');
+  if (matches.length > 1) throw Error('過去問埋めに同じ年度の理科が複数あります。記録を確認してください。');
+  const [prior] = matches;
+  const resultsByQuestion = { ...prior?.resultsByQuestion };
+  for (const question of result.questions) {
+    const previous = resultsByQuestion[question.name];
+    if (previous?.score != null && previous.score !== question.score &&
+        previous.markingSystem?.score !== previous.score) {
+      throw Error(question.name + 'には過去問埋めの得点が記録されています。Study Atlas で内容を確認してください。');
+    }
+    if (previous?.score === question.score) continue;
+    resultsByQuestion[question.name] = {
+      ...previous, score: question.score, markingSystem: { score: question.score, date }
+    };
+  }
+  const record = {
+    id: prior?.id ?? makeId(),
+    exam: '東京大学前期',
+    subject: '理科',
+    year: result.year,
+    statuses: {},
+    ...prior,
+    resultsByQuestion
+  };
+  return { data: { ...data, pastPapers: prior ? papers.map(paper => paper === prior ? record : paper) : [...papers, record] }, record };
+}
+
+async function requireOk(response, message) {
+  if (!response.ok) throw Error(message + '（HTTP ' + response.status + '）。');
+  return response.json();
+}
+
+function encode(data) {
+  const bytes = new TextEncoder().encode(JSON.stringify(data));
+  if (bytes.length > 900000) throw Error('学習データが大きすぎます。');
+  let raw = '';
+  for (let offset = 0; offset < bytes.length; offset += 8192) {
+    raw += String.fromCharCode(...bytes.subarray(offset, offset + 8192));
+  }
+  return btoa(raw);
+}
+
+export async function saveResult(token, result, date, { fetchImpl = fetch, target = 'scores' } = {}) {
+  if (!token.trim() || /[\r\n]/.test(token)) throw Error('GitHub トークンを入力してください。');
+  const headers = {
+    Authorization: 'Bearer ' + token.trim(),
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28'
+  };
+  const options = { headers, cache: 'no-store', redirect: 'error' };
+  const verifyStore = async () => {
+    const metadata = await requireOk(await fetchImpl(repository, options), '非公開リポジトリを確認できません。トークンの権限をご確認ください');
+    if (metadata.private !== true || metadata.full_name !== 'kenken49-2401/study-atlas-data') {
+      throw Error('Study Atlas の非公開リポジトリを確認できません。');
+    }
+    const legacy = await requireOk(await fetchImpl(legacyUrl, options), 'Study Atlas の旧保存先を確認できません');
+    if (legacy.sha !== legacySha) throw Error('Study Atlas の旧保存先が更新されています。Study Atlas で新旧の記録を確認してください。');
+  };
+  await verifyStore();
+  const remote = await requireOk(await fetchImpl(contentUrl + '?ref=main', options), 'Study Atlas のデータを読み込めません');
+  if (remote.type !== 'file' || remote.encoding !== 'base64' || !validSha(remote.sha) ||
+      typeof remote.content !== 'string' || remote.content.length > 2 * 1024 * 1024) {
+    throw Error('Study Atlas のデータ形式が正しくありません。');
+  }
+  const bytes = Uint8Array.from(atob(remote.content.replace(/\s/g, '')), char => char.charCodeAt(0));
+  const data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+  if (data?.schema_version !== 1 || !['scores', 'studies', 'tasks'].every(key => Array.isArray(data[key]))) {
+    throw Error('Study Atlas のデータ形式が正しくありません。');
+  }
+  const updated = target === 'paper' ? addPaperResult(data, result, date) : addResult(data, result, date);
+  if (JSON.stringify(updated.data) === JSON.stringify(data)) return updated.record;
+  const payload = { message: 'Save UTokyo science self-marking', branch: 'main', sha: remote.sha, content: encode(updated.data) };
+  await verifyStore();
+  const response = await fetchImpl(contentUrl, {
+    ...options,
+    method: 'PUT',
+    headers: { ...headers, 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  if (response.status === 409 || response.status === 422) {
+    throw Error('保存先が更新されたか、トークンに書き込み権限がありません。確認してから再度保存してください。');
+  }
+  const saved = await requireOk(response, 'Study Atlas に保存できません');
+  if (!validSha(saved.content?.sha)) throw Error('保存結果を確認できませんでした。Study Atlas の記録をご確認ください。');
+  return updated.record;
+}

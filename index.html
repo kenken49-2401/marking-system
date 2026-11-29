@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="東京大学の二次試験、物理・化学の小問別自己採点。">
+  <title>東大理科 自己採点 | Marking System</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">M</span> Marking System</a>
+    <nav aria-label="メニュー">
+      <a href="#marking" aria-current="page"><span class="nav-mark" aria-hidden="true">✓</span>自己採点</a>
+      <a href="#references"><span class="nav-mark" aria-hidden="true">▤</span>配点の根拠</a>
+    </nav>
+    <a class="atlas-link" href="https://kenken49-2401.github.io/anki-synchronizer/study-atlas.html#scores" target="_blank" rel="noopener">Study Atlas を開く <span aria-hidden="true">↗</span></a>
+  </aside>
+  <main>
+    <header class="topbar">
+      <span>東京大学 前期日程</span>
+      <button class="quiet theme" type="button" id="theme" aria-label="ライトモードに切り替え">☀</button>
+    </header>
+    <div class="content">
+      <header class="intro" id="marking">
+        <h1>東大理科 自己採点</h1>
+        <p>正解した小問を選ぶと、得点がその場で集計されます。</p>
+      </header>
+      <div class="controls">
+        <label class="year-label">年度<select id="year"></select></label>
+        <div class="subject-field">
+          <span id="subject-label">科目</span>
+          <div class="segmented" role="group" aria-labelledby="subject-label">
+            <button type="button" data-subject="physics" aria-pressed="true">物理</button>
+            <button type="button" data-subject="chemistry" aria-pressed="false">化学</button>
+          </div>
+        </div>
+      </div>
+      <p id="load-state" class="notice" role="status">採点基準を読み込んでいます。</p>
+      <section class="marking-card" id="sheet" aria-labelledby="exam-title" hidden>
+        <div class="score-panel">
+          <div class="score-heading">
+            <div>
+              <p class="score-label" id="exam-title"></p>
+              <div class="score-value" id="score-value" aria-live="polite" aria-atomic="true">
+                <strong id="score">0</strong><span id="score-max"> / 60点</span>
+              </div>
+            </div>
+            <span id="rate" class="rate">0%</span>
+          </div>
+          <div id="meter" class="meter" aria-hidden="true"></div>
+          <div class="score-actions">
+            <p id="marked-count"></p>
+            <button id="reset" type="button" class="quiet">選択をリセット</button>
+          </div>
+        </div>
+        <div id="questions"></div>
+        <div class="save-panel">
+          <div>
+            <h2>採点結果を記録</h2>
+            <p>得点と大問別の内訳を Study Atlas に保存できます。</p>
+          </div>
+          <button id="open-save" class="primary" type="button">Study Atlas に保存</button>
+        </div>
+        <p class="save-status" id="save-status" role="status"></p>
+      </section>
+      <details class="references" id="references">
+        <summary>配点の根拠・参考資料</summary>
+        <p>このツールの配点は自己採点用の推定です。科目ごとに60点満点とし、設問構成や解答に必要な作業量をもとに配分しています。</p>
+        <p id="rubric-notes" hidden></p>
+        <ul id="source-list"></ul>
+      </details>
+    </div>
+  </main>
+  <dialog id="save-dialog" aria-labelledby="save-title">
+    <form id="save-form" autocomplete="off">
+      <h2 id="save-title">Study Atlas に保存</h2>
+      <p id="save-result"></p>
+      <label>保存先
+        <select name="target">
+          <option value="scores">過去問・模試</option>
+          <option value="paper">過去問埋め（大問別得点）</option>
+        </select>
+      </label>
+      <label>解いた日<input name="date" type="date" required></label>
+      <label>Study Atlas の GitHub トークン
+        <input name="token" type="password" required autocomplete="off" spellcheck="false" aria-describedby="token-help">
+      </label>
+      <p id="token-help">Study Atlas の設定で使う、非公開の学習データに読み書きできるトークンを入力してください。</p>
+      <label class="confirm-zero" id="confirm-zero" hidden><input name="confirmZero" type="checkbox"> 0点として記録する</label>
+      <p id="dialog-status" role="status"></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-save" class="secondary">閉じる</button>
+        <button type="submit" id="submit-save" class="primary">保存する</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

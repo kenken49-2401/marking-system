@@ -1,0 +1,7589 @@
+[
+  {
+    "year": 2000,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "松濤舎・東京大学前期の問題冊子",
+        "url": "https://shotosha.com/medical-school/wp-content/uploads/sites/4/2020/03/%E6%9D%B1%E4%BA%AC%E5%A4%A7%E5%AD%A6%E5%8C%BB%E5%AD%A6%E9%83%A8_%E5%89%8D%E6%9C%9F_%E7%89%A9%E7%90%86%E9%81%8E%E5%8E%BB%E5%95%8F%EF%BC%882000%E5%B9%B4%E5%BA%A6%EF%BC%89.pdf"
+      },
+      {
+        "name": "山崎龍（予備校講師）・ドラゴン物理の解答解説",
+        "url": "https://ameblo.jp/yama-ryu-0413/entry-12734160712.html"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 4
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 5
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ",
+            "points": 5
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(3)",
+            "points": 4
+          },
+          {
+            "label": "Ⅳ",
+            "points": 2
+          },
+          {
+            "label": "Ⅴ",
+            "points": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2000,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "松濤舎・東京大学前期の問題冊子",
+        "url": "https://shotosha.com/medical-school/wp-content/uploads/sites/4/2020/03/%E6%9D%B1%E4%BA%AC%E5%A4%A7%E5%AD%A6%E5%8C%BB%E5%AD%A6%E9%83%A8_%E5%89%8D%E6%9C%9F_%E5%8C%96%E5%AD%A6%E9%81%8E%E5%8E%BB%E5%95%8F%EF%BC%882000%E5%B9%B4%E5%BA%A6%EF%BC%89.pdf"
+      },
+      {
+        "name": "東大化学・第2問の解答解説",
+        "url": "https://chem-u-tokyo.seesaa.net/article/378691889.html"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 4
+          },
+          {
+            "label": "イ",
+            "points": 5
+          },
+          {
+            "label": "ウ",
+            "points": 4
+          },
+          {
+            "label": "エ",
+            "points": 2
+          },
+          {
+            "label": "オ",
+            "points": 5
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 1
+          },
+          {
+            "label": "イ",
+            "points": 4
+          },
+          {
+            "label": "ウ",
+            "points": 2
+          },
+          {
+            "label": "エ",
+            "points": 1
+          },
+          {
+            "label": "オ",
+            "points": 3
+          },
+          {
+            "label": "カ",
+            "points": 3
+          },
+          {
+            "label": "キ",
+            "points": 4
+          },
+          {
+            "label": "ク",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 2
+          },
+          {
+            "label": "イ",
+            "points": 2
+          },
+          {
+            "label": "ウ",
+            "points": 1
+          },
+          {
+            "label": "エ",
+            "points": 3
+          },
+          {
+            "label": "オ",
+            "points": 2
+          },
+          {
+            "label": "カ",
+            "points": 1
+          },
+          {
+            "label": "キ",
+            "points": 2
+          },
+          {
+            "label": "ク",
+            "points": 2
+          },
+          {
+            "label": "ケ",
+            "points": 2
+          },
+          {
+            "label": "コ",
+            "points": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2001,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "松濤舎・東京大学前期の問題冊子",
+        "url": "https://shotosha.com/medical-school/wp-content/uploads/sites/4/2020/03/%E6%9D%B1%E4%BA%AC%E5%A4%A7%E5%AD%A6%E5%8C%BB%E5%AD%A6%E9%83%A8_%E5%89%8D%E6%9C%9F_%E7%89%A9%E7%90%86%E9%81%8E%E5%8E%BB%E5%95%8F%EF%BC%882001%E5%B9%B4%E5%BA%A6%EF%BC%89.pdf"
+      },
+      {
+        "name": "山崎龍（予備校講師）・ドラゴン物理の解答解説",
+        "url": "https://ameblo.jp/yama-ryu-0413/entry-12734475073.html"
+      },
+      {
+        "name": "物理の小道・第1問解説",
+        "url": "https://tachiro3.client.jp/n-ken/n-ken73.pdf"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(4)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(5)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 4
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ",
+            "points": 4
+          },
+          {
+            "label": "Ⅳ",
+            "points": 5
+          },
+          {
+            "label": "Ⅴ",
+            "points": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2001,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "松濤舎・東京大学前期の問題冊子",
+        "url": "https://shotosha.com/medical-school/wp-content/uploads/sites/4/2020/03/%E6%9D%B1%E4%BA%AC%E5%A4%A7%E5%AD%A6%E5%8C%BB%E5%AD%A6%E9%83%A8_%E5%89%8D%E6%9C%9F_%E5%8C%96%E5%AD%A6%E9%81%8E%E5%8E%BB%E5%95%8F%EF%BC%882001%E5%B9%B4%E5%BA%A6%EF%BC%89.pdf"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 4
+          },
+          {
+            "label": "イ",
+            "points": 4
+          },
+          {
+            "label": "ウ",
+            "points": 3
+          },
+          {
+            "label": "エ",
+            "points": 4
+          },
+          {
+            "label": "オ",
+            "points": 5
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 3
+          },
+          {
+            "label": "イ",
+            "points": 1
+          },
+          {
+            "label": "ウ",
+            "points": 2
+          },
+          {
+            "label": "エ",
+            "points": 2
+          },
+          {
+            "label": "オ",
+            "points": 3
+          },
+          {
+            "label": "カ",
+            "points": 3
+          },
+          {
+            "label": "キ",
+            "points": 2
+          },
+          {
+            "label": "ク",
+            "points": 2
+          },
+          {
+            "label": "ケ",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 1
+          },
+          {
+            "label": "イ",
+            "points": 2
+          },
+          {
+            "label": "ウ",
+            "points": 2
+          },
+          {
+            "label": "エ",
+            "points": 2
+          },
+          {
+            "label": "オ",
+            "points": 1
+          },
+          {
+            "label": "カ",
+            "points": 3
+          },
+          {
+            "label": "キ",
+            "points": 3
+          },
+          {
+            "label": "ク",
+            "points": 3
+          },
+          {
+            "label": "ケ",
+            "points": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2002,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "松濤舎・東京大学前期の問題冊子",
+        "url": "https://shotosha.com/medical-school/wp-content/uploads/sites/4/2020/03/%E6%9D%B1%E4%BA%AC%E5%A4%A7%E5%AD%A6%E5%8C%BB%E5%AD%A6%E9%83%A8_%E5%89%8D%E6%9C%9F_%E7%89%A9%E7%90%86%E9%81%8E%E5%8E%BB%E5%95%8F%EF%BC%882002%E5%B9%B4%E5%BA%A6%EF%BC%89.pdf"
+      },
+      {
+        "name": "山崎龍（予備校講師）・ドラゴン物理の解答解説",
+        "url": "https://ameblo.jp/yama-ryu-0413/entry-12734709688.html"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(4)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(5)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(4)(a)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(4)(b)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 5
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2002,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "松濤舎・東京大学前期の問題冊子",
+        "url": "https://shotosha.com/medical-school/wp-content/uploads/sites/4/2020/03/%E6%9D%B1%E4%BA%AC%E5%A4%A7%E5%AD%A6%E5%8C%BB%E5%AD%A6%E9%83%A8_%E5%89%8D%E6%9C%9F_%E5%8C%96%E5%AD%A6%E9%81%8E%E5%8E%BB%E5%95%8F%EF%BC%882002%E5%B9%B4%E5%BA%A6%EF%BC%89.pdf"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 3
+          },
+          {
+            "label": "イ",
+            "points": 3
+          },
+          {
+            "label": "ウ",
+            "points": 3
+          },
+          {
+            "label": "エ",
+            "points": 2
+          },
+          {
+            "label": "オ",
+            "points": 5
+          },
+          {
+            "label": "カ",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 2
+          },
+          {
+            "label": "イ",
+            "points": 2
+          },
+          {
+            "label": "ウ",
+            "points": 3
+          },
+          {
+            "label": "エ",
+            "points": 3
+          },
+          {
+            "label": "オ",
+            "points": 2
+          },
+          {
+            "label": "カ",
+            "points": 2
+          },
+          {
+            "label": "キ",
+            "points": 2
+          },
+          {
+            "label": "ク",
+            "points": 2
+          },
+          {
+            "label": "ケ",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 2
+          },
+          {
+            "label": "イ",
+            "points": 2
+          },
+          {
+            "label": "ウ",
+            "points": 2
+          },
+          {
+            "label": "エ",
+            "points": 2
+          },
+          {
+            "label": "オ",
+            "points": 2
+          },
+          {
+            "label": "カ",
+            "points": 2
+          },
+          {
+            "label": "キ",
+            "points": 4
+          },
+          {
+            "label": "ク",
+            "points": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2003,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "アトリエファクトリー・東京大学前期の問題書き起こしとAI解説",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/physics/2003.html"
+      },
+      {
+        "name": "山崎龍（予備校講師）・ドラゴン物理の解答解説",
+        "url": "https://ameblo.jp/yama-ryu-0413/entry-12735002196.html"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 5
+          },
+          {
+            "label": "Ⅲ",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 4
+          },
+          {
+            "label": "Ⅲ(a)",
+            "points": 1
+          },
+          {
+            "label": "Ⅲ(b)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(c)",
+            "points": 1
+          },
+          {
+            "label": "Ⅲ(d)",
+            "points": 1
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(4)",
+            "points": 1
+          },
+          {
+            "label": "Ⅰ(5)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 5
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2003,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "アトリエファクトリー・東京大学前期の問題書き起こしとAI解説",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/chemistry/2003.html"
+      },
+      {
+        "name": "東大化学・第1問の解答解説",
+        "url": "https://chem-u-tokyo.seesaa.net/article/378485249.html"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 3
+          },
+          {
+            "label": "イ",
+            "points": 2
+          },
+          {
+            "label": "ウ",
+            "points": 3
+          },
+          {
+            "label": "エ",
+            "points": 2
+          },
+          {
+            "label": "オ",
+            "points": 4
+          },
+          {
+            "label": "カ",
+            "points": 2
+          },
+          {
+            "label": "キ",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 2
+          },
+          {
+            "label": "イ",
+            "points": 3
+          },
+          {
+            "label": "ウ",
+            "points": 3
+          },
+          {
+            "label": "エ",
+            "points": 4
+          },
+          {
+            "label": "オ",
+            "points": 3
+          },
+          {
+            "label": "カ",
+            "points": 2
+          },
+          {
+            "label": "キ",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 1
+          },
+          {
+            "label": "イ",
+            "points": 2
+          },
+          {
+            "label": "ウ",
+            "points": 1
+          },
+          {
+            "label": "エ",
+            "points": 1
+          },
+          {
+            "label": "オ",
+            "points": 3
+          },
+          {
+            "label": "カ",
+            "points": 1
+          },
+          {
+            "label": "キ",
+            "points": 1
+          },
+          {
+            "label": "ク",
+            "points": 2
+          },
+          {
+            "label": "ケ",
+            "points": 1
+          },
+          {
+            "label": "コ",
+            "points": 3
+          },
+          {
+            "label": "サ",
+            "points": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2004,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "アトリエファクトリー・東京大学前期の問題書き起こしとAI解説",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/physics/2004.html"
+      },
+      {
+        "name": "山崎龍（予備校講師）・ドラゴン物理の解答解説",
+        "url": "https://ameblo.jp/yama-ryu-0413/entry-12735218919.html"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 4
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ",
+            "points": 3
+          },
+          {
+            "label": "Ⅳ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅳ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅳ(3)",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 4
+          },
+          {
+            "label": "Ⅲ(3)",
+            "points": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2004,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "アトリエファクトリー・東京大学前期の問題書き起こしとAI解説",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/chemistry/2004.html"
+      },
+      {
+        "name": "東大化学・第2問の解答解説",
+        "url": "https://chem-u-tokyo.seesaa.net/article/369043449.html"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 2
+          },
+          {
+            "label": "イ",
+            "points": 2
+          },
+          {
+            "label": "ウ",
+            "points": 3
+          },
+          {
+            "label": "エ",
+            "points": 4
+          },
+          {
+            "label": "オ",
+            "points": 3
+          },
+          {
+            "label": "カ",
+            "points": 2
+          },
+          {
+            "label": "キ",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 1
+          },
+          {
+            "label": "イ",
+            "points": 2
+          },
+          {
+            "label": "ウ",
+            "points": 2
+          },
+          {
+            "label": "エ",
+            "points": 2
+          },
+          {
+            "label": "オ",
+            "points": 2
+          },
+          {
+            "label": "カ",
+            "points": 1
+          },
+          {
+            "label": "キ",
+            "points": 2
+          },
+          {
+            "label": "ク",
+            "points": 2
+          },
+          {
+            "label": "ケ",
+            "points": 2
+          },
+          {
+            "label": "コ",
+            "points": 2
+          },
+          {
+            "label": "サ",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 2
+          },
+          {
+            "label": "イ",
+            "points": 2
+          },
+          {
+            "label": "ウ",
+            "points": 1
+          },
+          {
+            "label": "エ",
+            "points": 2
+          },
+          {
+            "label": "オ",
+            "points": 1
+          },
+          {
+            "label": "カ",
+            "points": 1
+          },
+          {
+            "label": "キ",
+            "points": 2
+          },
+          {
+            "label": "ク",
+            "points": 2
+          },
+          {
+            "label": "ケ",
+            "points": 1
+          },
+          {
+            "label": "コ",
+            "points": 2
+          },
+          {
+            "label": "サ",
+            "points": 2
+          },
+          {
+            "label": "シ",
+            "points": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2005,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "アトリエファクトリー・東京大学前期の問題書き起こしとAI解説",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/physics/2005.html"
+      },
+      {
+        "name": "山崎龍（予備校講師）・ドラゴン物理の解答解説",
+        "url": "https://ameblo.jp/yama-ryu-0413/entry-12735365741.html"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(3)",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ",
+            "points": 5
+          },
+          {
+            "label": "Ⅲ",
+            "points": 5
+          },
+          {
+            "label": "Ⅳ",
+            "points": 6
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 4
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 5
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ",
+            "points": 7
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2005,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "アトリエファクトリー・東京大学前期の問題書き起こしとAI解説",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/chemistry/2005.html"
+      },
+      {
+        "name": "東大化学・第2問の解答解説",
+        "url": "https://chem-u-tokyo.seesaa.net/article/368064083.html"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 2
+          },
+          {
+            "label": "イ",
+            "points": 2
+          },
+          {
+            "label": "ウ",
+            "points": 2
+          },
+          {
+            "label": "エ",
+            "points": 2
+          },
+          {
+            "label": "オ",
+            "points": 2
+          },
+          {
+            "label": "カ",
+            "points": 2
+          },
+          {
+            "label": "キ",
+            "points": 1
+          },
+          {
+            "label": "ク",
+            "points": 2
+          },
+          {
+            "label": "ケ",
+            "points": 2
+          },
+          {
+            "label": "コ",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 2
+          },
+          {
+            "label": "イ",
+            "points": 2
+          },
+          {
+            "label": "ウ",
+            "points": 2
+          },
+          {
+            "label": "エ",
+            "points": 3
+          },
+          {
+            "label": "オ",
+            "points": 2
+          },
+          {
+            "label": "カ",
+            "points": 2
+          },
+          {
+            "label": "キ",
+            "points": 2
+          },
+          {
+            "label": "ク",
+            "points": 2
+          },
+          {
+            "label": "ケ",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 3
+          },
+          {
+            "label": "イ",
+            "points": 3
+          },
+          {
+            "label": "ウ",
+            "points": 2
+          },
+          {
+            "label": "エ",
+            "points": 2
+          },
+          {
+            "label": "オ",
+            "points": 2
+          },
+          {
+            "label": "カ",
+            "points": 2
+          },
+          {
+            "label": "キ",
+            "points": 3
+          },
+          {
+            "label": "ク",
+            "points": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2006,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "アトリエファクトリー・東京大学前期の問題書き起こしとAI解説",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/physics/2006.html"
+      },
+      {
+        "name": "山崎龍（予備校講師）・ドラゴン物理の解答解説",
+        "url": "https://ameblo.jp/yama-ryu-0413/entry-12735914011.html"
+      },
+      {
+        "name": "物理の小道・第2問解説",
+        "url": "https://tachiro3.client.jp/n-ken/n-ken186.pdf"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(4)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(4)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2006,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "アトリエファクトリー・東京大学前期の問題書き起こしとAI解説",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/chemistry/2006.html"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 2
+          },
+          {
+            "label": "イ",
+            "points": 4
+          },
+          {
+            "label": "ウ",
+            "points": 3
+          },
+          {
+            "label": "エ",
+            "points": 4
+          },
+          {
+            "label": "オ",
+            "points": 3
+          },
+          {
+            "label": "カ",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 1
+          },
+          {
+            "label": "イ",
+            "points": 2
+          },
+          {
+            "label": "ウ",
+            "points": 2
+          },
+          {
+            "label": "エ",
+            "points": 2
+          },
+          {
+            "label": "オ",
+            "points": 2
+          },
+          {
+            "label": "カ",
+            "points": 3
+          },
+          {
+            "label": "キ",
+            "points": 2
+          },
+          {
+            "label": "ク",
+            "points": 2
+          },
+          {
+            "label": "ケ",
+            "points": 2
+          },
+          {
+            "label": "コ",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 2
+          },
+          {
+            "label": "イ",
+            "points": 2
+          },
+          {
+            "label": "ウ",
+            "points": 2
+          },
+          {
+            "label": "エ",
+            "points": 3
+          },
+          {
+            "label": "オ",
+            "points": 5
+          },
+          {
+            "label": "カ",
+            "points": 3
+          },
+          {
+            "label": "キ",
+            "points": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2007,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "アトリエファクトリー・東京大学前期の問題書き起こしとAI解説",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/physics/2007.html"
+      },
+      {
+        "name": "山崎龍（予備校講師）・ドラゴン物理の解答解説",
+        "url": "https://ameblo.jp/yama-ryu-0413/entry-12736478021.html"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ(4)",
+            "points": 5
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ",
+            "points": 6
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 4
+          },
+          {
+            "label": "Ⅲ",
+            "points": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2007,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "アトリエファクトリー・東京大学前期の問題書き起こしとAI解説",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/chemistry/2007.html"
+      },
+      {
+        "name": "西村能一（駿台予備学校講師）・化学の講評",
+        "url": "https://plaza.rakuten.co.jp/no1diary/diary/200702280000/"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 2
+          },
+          {
+            "label": "イ",
+            "points": 3
+          },
+          {
+            "label": "ウ",
+            "points": 3
+          },
+          {
+            "label": "エ",
+            "points": 2
+          },
+          {
+            "label": "オ",
+            "points": 2
+          },
+          {
+            "label": "カ",
+            "points": 2
+          },
+          {
+            "label": "キ",
+            "points": 3
+          },
+          {
+            "label": "ク",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 1
+          },
+          {
+            "label": "イ",
+            "points": 2
+          },
+          {
+            "label": "ウ",
+            "points": 2
+          },
+          {
+            "label": "エ",
+            "points": 2
+          },
+          {
+            "label": "オ",
+            "points": 2
+          },
+          {
+            "label": "カ",
+            "points": 1
+          },
+          {
+            "label": "キ",
+            "points": 1
+          },
+          {
+            "label": "ク",
+            "points": 1
+          },
+          {
+            "label": "ケ",
+            "points": 2
+          },
+          {
+            "label": "コ",
+            "points": 2
+          },
+          {
+            "label": "サ",
+            "points": 2
+          },
+          {
+            "label": "シ",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 2
+          },
+          {
+            "label": "イ",
+            "points": 4
+          },
+          {
+            "label": "ウ",
+            "points": 4
+          },
+          {
+            "label": "エ",
+            "points": 3
+          },
+          {
+            "label": "オ",
+            "points": 2
+          },
+          {
+            "label": "カ",
+            "points": 2
+          },
+          {
+            "label": "キ",
+            "points": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2008,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "アトリエファクトリー・東京大学前期の問題書き起こしとAI解説",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/physics/2008.html"
+      },
+      {
+        "name": "山崎龍（予備校講師）・ドラゴン物理の解答解説",
+        "url": "https://ameblo.jp/yama-ryu-0413/entry-12736647259.html"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ A",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ B",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ C",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ",
+            "points": 4
+          },
+          {
+            "label": "Ⅳ",
+            "points": 6
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(4)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(4)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(5)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2008,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "アトリエファクトリー・東京大学前期の問題書き起こしとAI解説",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/chemistry/2008.html"
+      },
+      {
+        "name": "松濤舎掲載の2008年度化学の問題冊子",
+        "url": "https://shotosha.com/medical-school/wp-content/uploads/sites/4/2020/03/%E6%9D%B1%E4%BA%AC%E5%A4%A7%E5%AD%A6%E5%8C%BB%E5%AD%A6%E9%83%A8_%E5%89%8D%E6%9C%9F_%E5%8C%96%E5%AD%A6%E9%81%8E%E5%8E%BB%E5%95%8F%EF%BC%882008%E5%B9%B4%E5%BA%A6%EF%BC%89.pdf"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 4
+          },
+          {
+            "label": "イ",
+            "points": 3
+          },
+          {
+            "label": "ウ",
+            "points": 3
+          },
+          {
+            "label": "エ",
+            "points": 2
+          },
+          {
+            "label": "オ",
+            "points": 1
+          },
+          {
+            "label": "カ",
+            "points": 2
+          },
+          {
+            "label": "キ",
+            "points": 3
+          },
+          {
+            "label": "ク",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 1
+          },
+          {
+            "label": "イ",
+            "points": 2
+          },
+          {
+            "label": "ウ",
+            "points": 3
+          },
+          {
+            "label": "エ",
+            "points": 2
+          },
+          {
+            "label": "オ",
+            "points": 4
+          },
+          {
+            "label": "カ",
+            "points": 1
+          },
+          {
+            "label": "キ",
+            "points": 2
+          },
+          {
+            "label": "ク",
+            "points": 2
+          },
+          {
+            "label": "ケ",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 1
+          },
+          {
+            "label": "イ",
+            "points": 1
+          },
+          {
+            "label": "ウ",
+            "points": 3
+          },
+          {
+            "label": "エ",
+            "points": 2
+          },
+          {
+            "label": "オ",
+            "points": 2
+          },
+          {
+            "label": "カ",
+            "points": 2
+          },
+          {
+            "label": "キ",
+            "points": 2
+          },
+          {
+            "label": "ク",
+            "points": 2
+          },
+          {
+            "label": "ケ",
+            "points": 2
+          },
+          {
+            "label": "コ",
+            "points": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2009,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "アトリエファクトリー（問題の設問表記）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/physics/2009.html"
+      },
+      {
+        "name": "むぎの手記（設問別解説）",
+        "url": "https://mugijpn.stars.ne.jp/blog/archives/6756"
+      },
+      {
+        "name": "苦学楽学塾（問題・設問別解説）",
+        "url": "https://www.kgkrkgk.com/phys/tup09f.htm"
+      },
+      {
+        "name": "Y-SAPIX 東大入試 物理の傾向と対策",
+        "url": "https://www.y-sapix.com/articles/1553/"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 1
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(4)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ(4)",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 6
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ",
+            "points": 2
+          },
+          {
+            "label": "Ⅳ",
+            "points": 3
+          },
+          {
+            "label": "Ⅴ",
+            "points": 2
+          },
+          {
+            "label": "Ⅵ(1)",
+            "points": 4
+          },
+          {
+            "label": "Ⅵ(2)",
+            "points": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2009,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "アトリエファクトリー（問題の設問表記）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/chemistry/2009.html"
+      },
+      {
+        "name": "むぎの手記（設問別解説）",
+        "url": "https://mugijpn.stars.ne.jp/blog/archives/6756"
+      },
+      {
+        "name": "Y-SAPIX 東大入試 化学の傾向と対策",
+        "url": "https://www.y-sapix.com/articles/1554/"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 1
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰオ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰカ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱキ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱク",
+            "points": 3
+          },
+          {
+            "label": "Ⅱケ",
+            "points": 3
+          },
+          {
+            "label": "Ⅱコ",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 1
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰオ",
+            "points": 3
+          },
+          {
+            "label": "Ⅰカ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰキ",
+            "points": 3
+          },
+          {
+            "label": "Ⅱク",
+            "points": 1
+          },
+          {
+            "label": "Ⅱケ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱコ",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 1
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰオ",
+            "points": 3
+          },
+          {
+            "label": "Ⅰカ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱキ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱク",
+            "points": 3
+          },
+          {
+            "label": "Ⅱケ",
+            "points": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2010,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "アトリエファクトリー（問題の設問表記）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/physics/2010.html"
+      },
+      {
+        "name": "むぎの手記（設問別解説）",
+        "url": "https://mugijpn.stars.ne.jp/blog/archives/6783"
+      },
+      {
+        "name": "苦学楽学塾（問題・設問別解説）",
+        "url": "https://www.kgkrkgk.com/phys/tup10f.htm"
+      },
+      {
+        "name": "Y-SAPIX 東大入試 物理の傾向と対策",
+        "url": "https://www.y-sapix.com/articles/1553/"
+      },
+      {
+        "name": "駿台 東大入試問題研究会（過年度の出題研究）",
+        "url": "https://www2.sundai.ac.jp/study-group/sundai-todai-medical/files/2022-07/2022-07-physics.pdf"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ",
+            "points": 5
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 5
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 6
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 5
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 6
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ",
+            "points": 3
+          },
+          {
+            "label": "Ⅳ(1)",
+            "points": 4
+          },
+          {
+            "label": "Ⅳ(2)",
+            "points": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2010,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "アトリエファクトリー（問題の設問表記）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/chemistry/2010.html"
+      },
+      {
+        "name": "むぎの手記（設問別解説）",
+        "url": "https://mugijpn.stars.ne.jp/blog/archives/6783"
+      },
+      {
+        "name": "Y-SAPIX 東大入試 化学の傾向と対策",
+        "url": "https://www.y-sapix.com/articles/1554/"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 2
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 3
+          },
+          {
+            "label": "Ⅱオ",
+            "points": 3
+          },
+          {
+            "label": "Ⅱカ",
+            "points": 3
+          },
+          {
+            "label": "Ⅱキ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱク",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 1
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 3
+          },
+          {
+            "label": "Ⅰオ",
+            "points": 4
+          },
+          {
+            "label": "Ⅱカ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱキ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱク",
+            "points": 3
+          },
+          {
+            "label": "Ⅱケ",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 2
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 3
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 3
+          },
+          {
+            "label": "Ⅱオ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱカ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱキ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱク",
+            "points": 2
+          },
+          {
+            "label": "Ⅱケ",
+            "points": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2011,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "東大入試ドットコム（問題冊子）",
+        "url": "https://toudainyuushi.com/wp-content/uploads/2018/08/23-3.pdf"
+      },
+      {
+        "name": "むぎの手記（設問別解説）",
+        "url": "https://mugijpn.stars.ne.jp/blog/archives/6794"
+      },
+      {
+        "name": "苦学楽学塾（問題・設問別解説）",
+        "url": "https://www.kgkrkgk.com/phys/tup11f.htm"
+      },
+      {
+        "name": "Y-SAPIX 東大入試 物理の傾向と対策",
+        "url": "https://www.y-sapix.com/articles/1553/"
+      },
+      {
+        "name": "駿台 東大入試問題研究会（過年度の出題研究）",
+        "url": "https://www2.sundai.ac.jp/study-group/sundai-todai-medical/files/2022-07/2022-07-physics.pdf"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(4)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(5)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(6)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 5
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(4)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ",
+            "points": 6
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(4)",
+            "points": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2011,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "東大入試ドットコム（問題冊子）",
+        "url": "https://toudainyuushi.com/wp-content/uploads/2018/08/24-3.pdf"
+      },
+      {
+        "name": "むぎの手記（設問別解説）",
+        "url": "https://mugijpn.stars.ne.jp/blog/archives/6794"
+      },
+      {
+        "name": "Y-SAPIX 東大入試 化学の傾向と対策",
+        "url": "https://www.y-sapix.com/articles/1554/"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 1
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰオ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰカ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱキ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱク",
+            "points": 2
+          },
+          {
+            "label": "Ⅱケ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱコ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱサ",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 1
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 3
+          },
+          {
+            "label": "Ⅰオ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰカ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱキ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱク",
+            "points": 3
+          },
+          {
+            "label": "Ⅱケ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱコ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱサ",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 1
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰオ",
+            "points": 3
+          },
+          {
+            "label": "Ⅱカ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱキ",
+            "points": 3
+          },
+          {
+            "label": "Ⅱク",
+            "points": 2
+          },
+          {
+            "label": "Ⅱケ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱコ",
+            "points": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2012,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "アトリエファクトリー（問題の設問表記）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/physics/2012.html"
+      },
+      {
+        "name": "苦学楽学塾（問題・設問別解説）",
+        "url": "https://www.kgkrkgk.com/phys/tup12f.htm"
+      },
+      {
+        "name": "駿台 東大入試問題研究会（過年度の出題研究）",
+        "url": "https://www2.sundai.ac.jp/study-group/sundai-todai-medical/files/2022-07/2022-07-physics.pdf"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 1
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(3)",
+            "points": 4
+          },
+          {
+            "label": "Ⅲ(4)",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 5
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 1
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(3)",
+            "points": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2012,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "アトリエファクトリー（問題の設問表記）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/chemistry/2012.html"
+      },
+      {
+        "name": "駿台 東大入試問題研究会（配点方式の参考）",
+        "url": "https://www2.sundai.ac.jp/study-group/sundai-todai-medical/files/2022-07/2022-07-chemistry.pdf"
+      },
+      {
+        "name": "ひたすら受験問題を解説していくブログ（設問別解説）",
+        "url": "https://jukenkaisetsu.blog.fc2.com/blog-entry-279.html"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 1
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰオ",
+            "points": 3
+          },
+          {
+            "label": "Ⅱカ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱキ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱク",
+            "points": 3
+          },
+          {
+            "label": "Ⅱケ",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 2
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰオ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱカ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱキ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱク",
+            "points": 1
+          },
+          {
+            "label": "Ⅱケ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱコ",
+            "points": 3
+          },
+          {
+            "label": "Ⅱサ",
+            "points": 1
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 3
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 3
+          },
+          {
+            "label": "Ⅰオ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱカ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱキ",
+            "points": 3
+          },
+          {
+            "label": "Ⅱク",
+            "points": 1
+          },
+          {
+            "label": "Ⅱケ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱコ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱサ",
+            "points": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2013,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "アトリエファクトリー（問題の設問表記）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/physics/2013.html"
+      },
+      {
+        "name": "苦学楽学塾（問題・設問別解説）",
+        "url": "https://www.kgkrkgk.com/phys/tup13f.htm"
+      },
+      {
+        "name": "駿台 東大入試問題研究会（過年度の出題研究）",
+        "url": "https://www2.sundai.ac.jp/study-group/sundai-todai-medical/files/2022-07/2022-07-physics.pdf"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(4)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 5
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(4)",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 4
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2013,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "アトリエファクトリー（問題の設問表記）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/chemistry/2013.html"
+      },
+      {
+        "name": "駿台 東大入試問題研究会（配点方式の参考）",
+        "url": "https://www2.sundai.ac.jp/study-group/sundai-todai-medical/files/2022-07/2022-07-chemistry.pdf"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 1
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰオ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰカ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱキ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱク",
+            "points": 2
+          },
+          {
+            "label": "Ⅱケ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱコ",
+            "points": 3
+          },
+          {
+            "label": "Ⅱサ",
+            "points": 1
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 2
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰオ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰカ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱキ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱク",
+            "points": 2
+          },
+          {
+            "label": "Ⅱケ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱコ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱサ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱシ",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 1
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰオ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰカ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱキ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱク",
+            "points": 1
+          },
+          {
+            "label": "Ⅱケ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱコ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱサ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱシ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱス",
+            "points": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2014,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "アトリエファクトリー（問題の設問表記）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/physics/2014.html"
+      },
+      {
+        "name": "駿台 東大入試問題研究会（過年度の出題研究）",
+        "url": "https://www2.sundai.ac.jp/study-group/sundai-todai-medical/files/2022-07/2022-07-physics.pdf"
+      },
+      {
+        "name": "東大入試ドットコム（入試講評・予備校の解答比較）",
+        "url": "https://toudainyuushi.com/contents/hp0081/index.php-No%3D424%26CNo%3D81.html"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "(1)",
+            "points": 2
+          },
+          {
+            "label": "(2)",
+            "points": 3
+          },
+          {
+            "label": "(3)",
+            "points": 3
+          },
+          {
+            "label": "(4)",
+            "points": 4
+          },
+          {
+            "label": "(5)",
+            "points": 3
+          },
+          {
+            "label": "(6)",
+            "points": 2
+          },
+          {
+            "label": "(7)",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(4)",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "(1)",
+            "points": 3
+          },
+          {
+            "label": "(2)",
+            "points": 3
+          },
+          {
+            "label": "(3)",
+            "points": 4
+          },
+          {
+            "label": "(4)",
+            "points": 3
+          },
+          {
+            "label": "(5)",
+            "points": 4
+          },
+          {
+            "label": "(6)",
+            "points": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2014,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "アトリエファクトリー（問題の設問表記）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/chemistry/2014.html"
+      },
+      {
+        "name": "駿台 東大入試問題研究会（配点方式の参考）",
+        "url": "https://www2.sundai.ac.jp/study-group/sundai-todai-medical/files/2022-07/2022-07-chemistry.pdf"
+      },
+      {
+        "name": "東大入試ドットコム（入試講評・予備校の解答比較）",
+        "url": "https://toudainyuushi.com/contents/hp0081/index.php-No%3D424%26CNo%3D81.html"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 1
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 3
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰオ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱカ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱキ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱク",
+            "points": 1
+          },
+          {
+            "label": "Ⅱケ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱコ",
+            "points": 3
+          },
+          {
+            "label": "Ⅱサ",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 1
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰオ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰカ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰキ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱク",
+            "points": 1
+          },
+          {
+            "label": "Ⅱケ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱコ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱサ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱシ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱス",
+            "points": 2
+          },
+          {
+            "label": "Ⅱセ",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 1
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰオ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰカ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰキ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱク",
+            "points": 1
+          },
+          {
+            "label": "Ⅱケ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱコ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱサ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱシ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱス",
+            "points": 2
+          },
+          {
+            "label": "Ⅱセ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱソ",
+            "points": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2015,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "アトリエファクトリー（問題の設問表記）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/physics/2015.html"
+      },
+      {
+        "name": "駿台 東大入試問題研究会（過年度の出題研究）",
+        "url": "https://www2.sundai.ac.jp/study-group/sundai-todai-medical/files/2022-07/2022-07-physics.pdf"
+      },
+      {
+        "name": "東大入試ドットコム（入試講評・予備校の解答比較）",
+        "url": "https://toudainyuushi.com/contents/hp0081/index.php-No%3D569%26CNo%3D81.html"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 1
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(4)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(5)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(6)",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ",
+            "points": 3
+          },
+          {
+            "label": "Ⅳ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅳ(2)",
+            "points": 4
+          },
+          {
+            "label": "Ⅳ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅳ(4)",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅳ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅳ(2)",
+            "points": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2015,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "アトリエファクトリー（問題の設問表記）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/chemistry/2015.html"
+      },
+      {
+        "name": "駿台 東大入試問題研究会（配点方式の参考）",
+        "url": "https://www2.sundai.ac.jp/study-group/sundai-todai-medical/files/2022-07/2022-07-chemistry.pdf"
+      },
+      {
+        "name": "東大入試ドットコム（入試講評・予備校の解答比較）",
+        "url": "https://toudainyuushi.com/contents/hp0081/index.php-No%3D569%26CNo%3D81.html"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 2
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰオ",
+            "points": 3
+          },
+          {
+            "label": "Ⅱカ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱキ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱク",
+            "points": 2
+          },
+          {
+            "label": "Ⅱケ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱコ",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 1
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰオ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰカ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱキ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱク",
+            "points": 1
+          },
+          {
+            "label": "Ⅱケ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱコ",
+            "points": 3
+          },
+          {
+            "label": "Ⅱサ",
+            "points": 3
+          },
+          {
+            "label": "Ⅱシ",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 2
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰオ",
+            "points": 3
+          },
+          {
+            "label": "Ⅰカ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱキ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱク",
+            "points": 1
+          },
+          {
+            "label": "Ⅱケ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱコ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱサ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱシ",
+            "points": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2016,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "東大入試ドットコム（問題冊子）",
+        "url": "https://toudainyuushi.com/wp-content/uploads/2018/08/q2016butsuri-1.pdf"
+      },
+      {
+        "name": "むぎの手記（設問別解説）",
+        "url": "https://mugijpn.stars.ne.jp/blog/archives/6858"
+      },
+      {
+        "name": "駿台 東大入試問題研究会（過年度の出題研究）",
+        "url": "https://www2.sundai.ac.jp/study-group/sundai-todai-medical/files/2022-07/2022-07-physics.pdf"
+      },
+      {
+        "name": "東大入試ドットコム（入試講評・予備校の解答比較）",
+        "url": "https://toudainyuushi.com/contents/hp0081/index.php-No%3D734%26CNo%3D81.html"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(3)",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(4)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(4)",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(4)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(5)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2016,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "東大入試ドットコム（問題冊子）",
+        "url": "https://toudainyuushi.com/wp-content/uploads/2018/08/q2016kagaku-1.pdf"
+      },
+      {
+        "name": "むぎの手記（設問別解説）",
+        "url": "https://mugijpn.stars.ne.jp/blog/archives/6858"
+      },
+      {
+        "name": "駿台 東大入試問題研究会（配点方式の参考）",
+        "url": "https://www2.sundai.ac.jp/study-group/sundai-todai-medical/files/2022-07/2022-07-chemistry.pdf"
+      },
+      {
+        "name": "東大入試ドットコム（入試講評・予備校の解答比較）",
+        "url": "https://toudainyuushi.com/contents/hp0081/index.php-No%3D734%26CNo%3D81.html"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 1
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 3
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 5
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱオ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱカ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱキ",
+            "points": 3
+          },
+          {
+            "label": "Ⅱク",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 3
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰオ",
+            "points": 3
+          },
+          {
+            "label": "Ⅱカ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱキ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱク",
+            "points": 2
+          },
+          {
+            "label": "Ⅱケ",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 1
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 3
+          },
+          {
+            "label": "Ⅰオ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱカ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱキ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱク",
+            "points": 2
+          },
+          {
+            "label": "Ⅱケ",
+            "points": 4
+          },
+          {
+            "label": "Ⅱコ",
+            "points": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2017,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "東大入試ドットコム（問題冊子）",
+        "url": "https://toudainyuushi.com/wp-content/uploads/2018/11/fc66aec1bb4244f9f2363c7bbbda1c1c.pdf"
+      },
+      {
+        "name": "むぎの手記（設問別解説）",
+        "url": "https://mugijpn.stars.ne.jp/blog/archives/6845"
+      },
+      {
+        "name": "東大入試ドットコム（入試講評・予備校の解答比較）",
+        "url": "https://toudainyuushi.com/contents/hp0081/index.php-No%3D859%26CNo%3D81.html"
+      },
+      {
+        "name": "Ｚ会 東京大学個別試験分析",
+        "url": "https://service.zkai.co.jp/home/analysis/toudai2017/physics.html"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 1
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(3)",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ",
+            "points": 4
+          },
+          {
+            "label": "Ⅲ",
+            "points": 3
+          },
+          {
+            "label": "Ⅳ(1)",
+            "points": 4
+          },
+          {
+            "label": "Ⅳ(2)",
+            "points": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2017,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "東大入試ドットコム（問題冊子）",
+        "url": "https://toudainyuushi.com/wp-content/uploads/2018/11/85f072ca952d950eccc0a0df7666e423.pdf"
+      },
+      {
+        "name": "むぎの手記（設問別解説）",
+        "url": "https://mugijpn.stars.ne.jp/blog/archives/6845"
+      },
+      {
+        "name": "駿台 東大入試問題研究会（配点方式の参考）",
+        "url": "https://www2.sundai.ac.jp/study-group/sundai-todai-medical/files/2022-07/2022-07-chemistry.pdf"
+      },
+      {
+        "name": "東大入試ドットコム（入試講評・予備校の解答比較）",
+        "url": "https://toudainyuushi.com/contents/hp0081/index.php-No%3D859%26CNo%3D81.html"
+      },
+      {
+        "name": "Ｚ会 東京大学個別試験分析",
+        "url": "https://service.zkai.co.jp/home/analysis/toudai2017/chemistry.html"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 2
+          },
+          {
+            "label": "イ",
+            "points": 3
+          },
+          {
+            "label": "ウ",
+            "points": 3
+          },
+          {
+            "label": "エ",
+            "points": 4
+          },
+          {
+            "label": "オ",
+            "points": 4
+          },
+          {
+            "label": "カ",
+            "points": 2
+          },
+          {
+            "label": "キ",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰア(1)",
+            "points": 1
+          },
+          {
+            "label": "Ⅰア(2)",
+            "points": 1
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰエ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰオ",
+            "points": 3
+          },
+          {
+            "label": "Ⅱカ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱキ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱク",
+            "points": 2
+          },
+          {
+            "label": "Ⅱケ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱコ",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰア",
+            "points": 2
+          },
+          {
+            "label": "Ⅰイ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰウ",
+            "points": 4
+          },
+          {
+            "label": "Ⅱエ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱオ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱカ",
+            "points": 3
+          },
+          {
+            "label": "Ⅱキ",
+            "points": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2018,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "問題冊子（アトリエファクトリー）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/physics/2018.html"
+      },
+      {
+        "name": "Ｚ会 2018年度物理の個別試験分析",
+        "url": "https://www.zkai.co.jp/todai-exam/bunseki/butsuri-2018/"
+      },
+      {
+        "name": "大学受験.net 河合塾・駿台・代ゼミの解答速報比較",
+        "url": "https://xn--uor96jk2b0z7i.net/?p=3027"
+      }
+    ],
+    "notes": "講評と問題冊子を照合し、解答数、計算や記述に必要な手順に応じて、各大問20点で自己採点用に推定しました。",
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(4)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(4)",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ(4)",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(4)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(5)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2018,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "問題冊子（アトリエファクトリー）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/chemistry/2018.html"
+      },
+      {
+        "name": "Ｚ会 2018年度化学の個別試験分析",
+        "url": "https://www.zkai.co.jp/todai-exam/bunseki/kagaku-2018/"
+      }
+    ],
+    "notes": "講評と問題冊子を照合し、解答数、計算や記述に必要な手順に応じて、各大問20点で自己採点用に推定しました。",
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 1
+          },
+          {
+            "label": "イ",
+            "points": 1
+          },
+          {
+            "label": "ウ",
+            "points": 1
+          },
+          {
+            "label": "エ",
+            "points": 2
+          },
+          {
+            "label": "オ",
+            "points": 3
+          },
+          {
+            "label": "カ",
+            "points": 2
+          },
+          {
+            "label": "キ",
+            "points": 2
+          },
+          {
+            "label": "ク",
+            "points": 2
+          },
+          {
+            "label": "ケ",
+            "points": 3
+          },
+          {
+            "label": "コ",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 2
+          },
+          {
+            "label": "イ",
+            "points": 2
+          },
+          {
+            "label": "ウ",
+            "points": 2
+          },
+          {
+            "label": "エ",
+            "points": 2
+          },
+          {
+            "label": "オ",
+            "points": 2
+          },
+          {
+            "label": "カ",
+            "points": 1
+          },
+          {
+            "label": "キ",
+            "points": 3
+          },
+          {
+            "label": "ク",
+            "points": 2
+          },
+          {
+            "label": "ケ",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ ア",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ イ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ ウ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ エ",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ オ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅱ カ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ キ",
+            "points": 1,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ク",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ケ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ コ",
+            "points": 4,
+            "section": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2019,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "問題冊子（アトリエファクトリー）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/physics/2019.html"
+      },
+      {
+        "name": "Ｚ会 2019年度物理の個別試験分析",
+        "url": "https://www.zkai.co.jp/todai-exam/bunseki/butsuri-2019/"
+      },
+      {
+        "name": "大学受験.net 河合塾・駿台・代ゼミの解答速報比較",
+        "url": "https://xn--uor96jk2b0z7i.net/?p=3572"
+      }
+    ],
+    "notes": "講評と問題冊子を照合し、解答数、計算や記述に必要な手順に応じて、各大問20点で自己採点用に推定しました。",
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 4
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 6
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 5
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 5
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 4
+          },
+          {
+            "label": "Ⅲ",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 1
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(4)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(5)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(4)",
+            "points": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2019,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "問題冊子（アトリエファクトリー）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/chemistry/2019.html"
+      },
+      {
+        "name": "Ｚ会 2019年度化学の個別試験分析",
+        "url": "https://www.zkai.co.jp/todai-exam/bunseki/kagaku-2019/"
+      }
+    ],
+    "notes": "講評と問題冊子を照合し、解答数、計算や記述に必要な手順に応じて、各大問20点で自己採点用に推定しました。",
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 2
+          },
+          {
+            "label": "イ",
+            "points": 1
+          },
+          {
+            "label": "ウ",
+            "points": 1
+          },
+          {
+            "label": "エ",
+            "points": 2
+          },
+          {
+            "label": "オ",
+            "points": 3
+          },
+          {
+            "label": "カ",
+            "points": 2
+          },
+          {
+            "label": "キ",
+            "points": 3
+          },
+          {
+            "label": "ク",
+            "points": 2
+          },
+          {
+            "label": "ケ",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ ア",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ イ",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ ウ",
+            "points": 3,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ エ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ オ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅱ カ",
+            "points": 1,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ キ",
+            "points": 1,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ク",
+            "points": 1,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ケ",
+            "points": 1,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ コ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ サ",
+            "points": 4,
+            "section": 2
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ ア",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ イ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ ウ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ エ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ オ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅱ カ",
+            "points": 1,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ キ",
+            "points": 1,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ク",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ケ",
+            "points": 1,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ コ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ サ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ シ",
+            "points": 2,
+            "section": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2020,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "問題冊子（アトリエファクトリー）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/physics/2020.html"
+      },
+      {
+        "name": "Ｚ会 2020年度物理の個別試験分析",
+        "url": "https://www.zkai.co.jp/todai-exam/bunseki/butsuri-2020/"
+      },
+      {
+        "name": "学習のトリセツ 設問別の配点案",
+        "url": "https://torisetudy.com/?p=1381"
+      }
+    ],
+    "notes": "学習のトリセツの設問別推定配点を基に、問題冊子の番号に合わせました。",
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ(1) ア",
+            "points": 1
+          },
+          {
+            "label": "Ⅰ(1) イ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰ(1) ウ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰ(1) エ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰ(1) オ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰ(1) カ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ(1) ア",
+            "points": 1
+          },
+          {
+            "label": "Ⅰ(1) イ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰ(1) ウ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰ(1) エ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰ(1) オ",
+            "points": 1
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(4)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(5)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ カ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱ キ",
+            "points": 1
+          },
+          {
+            "label": "Ⅱ ク",
+            "points": 1
+          },
+          {
+            "label": "Ⅱ ケ",
+            "points": 1
+          },
+          {
+            "label": "Ⅲ",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ W₁",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ W₂",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ W₃",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(4)",
+            "points": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2020,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "問題冊子（アトリエファクトリー）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/chemistry/2020.html"
+      },
+      {
+        "name": "Ｚ会 2020年度化学の個別試験分析",
+        "url": "https://www.zkai.co.jp/todai-exam/bunseki/kagaku-2020/"
+      }
+    ],
+    "notes": "講評と問題冊子を照合し、解答数、計算や記述に必要な手順に応じて、各大問20点で自己採点用に推定しました。",
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ ア",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ イ",
+            "points": 3,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ ウ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ エ",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ オ",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ カ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅱ キ",
+            "points": 1,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ク",
+            "points": 1,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ケ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ コ",
+            "points": 4,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ サ",
+            "points": 2,
+            "section": 2
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ ア",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ イ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ ウ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ エ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ オ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ カ",
+            "points": 3,
+            "section": 1
+          },
+          {
+            "label": "Ⅱ キ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ク",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ケ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ コ",
+            "points": 2,
+            "section": 2
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ ア",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ イ",
+            "points": 3,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ ウ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ エ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ オ",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅱ カ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ キ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ク",
+            "points": 3,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ケ",
+            "points": 1,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ コ",
+            "points": 2,
+            "section": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2021,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "問題冊子（アトリエファクトリー）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/physics/2021.html"
+      },
+      {
+        "name": "Ｚ会 2021年度物理の個別試験分析",
+        "url": "https://www.zkai.co.jp/todai-exam/bunseki/butsuri-2021/"
+      },
+      {
+        "name": "鷗州塾 2021年度物理の講評",
+        "url": "https://www.oshu-juku.jp/valuable_info/valuable_info_38415/"
+      },
+      {
+        "name": "学習のトリセツ 設問別の配点案",
+        "url": "https://torisetudy.com/?p=2078"
+      }
+    ],
+    "notes": "学習のトリセツの設問別推定配点を基に、問題冊子の番号に合わせました。",
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ ア",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ イ",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ ウ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(4)",
+            "points": 1
+          },
+          {
+            "label": "Ⅲ(5)",
+            "points": 1
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 1
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 1
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(4)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(5)",
+            "points": 1
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(4)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(5)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 1
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(3)",
+            "points": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2021,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "問題冊子（アトリエファクトリー）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/chemistry/2021.html"
+      },
+      {
+        "name": "Ｚ会 2021年度化学の個別試験分析",
+        "url": "https://www.zkai.co.jp/todai-exam/bunseki/kagaku-2021/"
+      },
+      {
+        "name": "鷗州塾 2021年度化学の講評",
+        "url": "https://www.oshu-juku.jp/valuable_info/valuable_info_38417/"
+      }
+    ],
+    "notes": "講評と問題冊子を照合し、解答数、計算や記述に必要な手順に応じて、各大問20点で自己採点用に推定しました。",
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ ア",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ イ",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ ウ",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ エ",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ オ",
+            "points": 3,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ カ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅱ キ",
+            "points": 1,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ク",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ケ",
+            "points": 3,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ コ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ サ",
+            "points": 2,
+            "section": 2
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ ア",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ イ",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ ウ",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ エ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ オ",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ カ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ キ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅱ ク",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ケ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ コ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ サ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ シ",
+            "points": 2,
+            "section": 2
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ ア",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ イ",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ ウ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ エ",
+            "points": 3,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ オ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅱ カ",
+            "points": 1,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ キ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ク",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ケ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ コ",
+            "points": 3,
+            "section": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2022,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "問題冊子（アトリエファクトリー）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/physics/2022.html"
+      },
+      {
+        "name": "Ｚ会 2022年度物理の個別試験分析",
+        "url": "https://www.zkai.co.jp/todai-exam/bunseki/butsuri-2022/"
+      },
+      {
+        "name": "学習のトリセツ 設問別の配点案",
+        "url": "https://torisetudy.com/?p=2437"
+      }
+    ],
+    "notes": "学習のトリセツの設問別推定配点を基に、問題冊子の番号に合わせました。",
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 4
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(4)",
+            "points": 4
+          },
+          {
+            "label": "Ⅲ ア",
+            "points": 1
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 4
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(4)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(5)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 5
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 4
+          },
+          {
+            "label": "Ⅰ(4)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2022,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "問題冊子（アトリエファクトリー）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/chemistry/2022.html"
+      },
+      {
+        "name": "Ｚ会 2022年度化学の個別試験分析",
+        "url": "https://www.zkai.co.jp/todai-exam/bunseki/kagaku-2022/"
+      },
+      {
+        "name": "駿台 2022年度東大入試問題研究会の再現答案採点",
+        "url": "https://www2.sundai.ac.jp/study-group/sundai-todai-medical/files/2022-07/2022-07-chemistry.pdf"
+      }
+    ],
+    "notes": "駿台の再現答案採点を基に、第3問Ⅰは資料の小問配点と中問合計に差があるため、穴埋め3個のオを3点として10点にそろえました。",
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ ア",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ イ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ ウ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ エ",
+            "points": 3,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ オ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅱ カ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ キ",
+            "points": 4,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ク",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ケ",
+            "points": 2,
+            "section": 2
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ ア",
+            "points": 3,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ イ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ ウ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ エ",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ オ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅱ カ",
+            "points": 3,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ キ",
+            "points": 1,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ク",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ケ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ コ",
+            "points": 2,
+            "section": 2
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ ア",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ イ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ ウ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ エ",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ オ",
+            "points": 3,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ カ",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅱ キ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ク",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ケ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ コ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ サ",
+            "points": 1,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ シ",
+            "points": 1,
+            "section": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2023,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "問題冊子（アトリエファクトリー）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/physics/2023.html"
+      },
+      {
+        "name": "Ｚ会 2023年度物理の個別試験分析",
+        "url": "https://www.zkai.co.jp/todai-exam/bunseki/butsuri-2023/"
+      },
+      {
+        "name": "河合塾 2023年度物理の分析",
+        "url": "https://www.kawai-juku.ac.jp/nyushi/honshi/23/t01-41c.pdf"
+      },
+      {
+        "name": "学習のトリセツ 設問別の配点案",
+        "url": "https://torisetudy.com/?p=4374"
+      }
+    ],
+    "notes": "学習のトリセツの設問別推定配点を基に、問題冊子の番号に合わせました。",
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 6
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 4
+          },
+          {
+            "label": "Ⅰ(4)",
+            "points": 4
+          },
+          {
+            "label": "Ⅰ(5)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(3)",
+            "points": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2023,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "問題冊子（アトリエファクトリー）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/chemistry/2023.html"
+      },
+      {
+        "name": "Ｚ会 2023年度化学の個別試験分析",
+        "url": "https://www.zkai.co.jp/todai-exam/bunseki/kagaku-2023/"
+      },
+      {
+        "name": "河合塾 2023年度化学の分析",
+        "url": "https://www.kawai-juku.ac.jp/nyushi/honshi/23/t01-42c.pdf"
+      },
+      {
+        "name": "駿台 2023年度東大入試問題研究会の再現答案採点",
+        "url": "https://www2.sundai.ac.jp/study-group/sundai-todai-2023/archives/files/2023-chemistry.pdf"
+      }
+    ],
+    "notes": "駿台の再現答案採点を基にしました。第2問Ⅱのケは、資料の解答欄の1点を採用し、中問合計10点に合わせています。",
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ ア",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ イ",
+            "points": 4,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ ウ",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ エ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ オ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅱ カ",
+            "points": 1,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ キ",
+            "points": 1,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ク",
+            "points": 1,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ケ",
+            "points": 4,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ コ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ サ",
+            "points": 1,
+            "section": 2
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ ア",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ イ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ ウ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ エ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ オ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅱ カ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ キ",
+            "points": 1,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ク",
+            "points": 4,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ケ",
+            "points": 1,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ コ",
+            "points": 2,
+            "section": 2
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ ア",
+            "points": 3,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ イ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ ウ",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ エ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ オ",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅱ カ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ キ",
+            "points": 1,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ク",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ケ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ コ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ サ",
+            "points": 2,
+            "section": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2024,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "問題冊子（アトリエファクトリー）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/physics/2024.html"
+      },
+      {
+        "name": "Ｚ会 2024年度物理の個別試験分析",
+        "url": "https://www.zkai.co.jp/todai-exam/bunseki/butsuri-2024/"
+      },
+      {
+        "name": "河合塾 2024年度物理の分析",
+        "url": "https://www.kawai-juku.ac.jp/nyushi/honshi/24/t01-41c.pdf"
+      },
+      {
+        "name": "UTaisaku-Web 得点開示に基づく配点案",
+        "url": "https://todai.info/juken/data/2024/kaiji_6.php#haiten"
+      }
+    ],
+    "notes": "得点開示に基づくUTaisaku-Webの配点案を参照し、同じ小問に含まれる複数の解答はまとめました。",
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(4)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(5)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(6)",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(4)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(4)",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(4)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(4)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(5)",
+            "points": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2024,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "問題冊子（アトリエファクトリー）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/chemistry/2024.html"
+      },
+      {
+        "name": "Ｚ会 2024年度化学の個別試験分析",
+        "url": "https://www.zkai.co.jp/todai-exam/bunseki/kagaku-2024/"
+      },
+      {
+        "name": "河合塾 2024年度化学の分析",
+        "url": "https://www.kawai-juku.ac.jp/nyushi/honshi/24/t01-42c.pdf"
+      },
+      {
+        "name": "駿台 2024年度東大入試問題研究会の再現答案採点",
+        "url": "https://www2.sundai.ac.jp/study-group/sundai-todai-2024/files/2024/2024-chemistry.pdf"
+      }
+    ],
+    "notes": "駿台の再現答案採点を基にしました。第1問は資料の中問配点（Ⅰ11点・Ⅱ9点）を使い、小問には解答の分量に応じて配点しました。",
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ ア",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ イ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ ウ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ エ",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ オ",
+            "points": 3,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ カ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅱ キ",
+            "points": 3,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ク",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ケ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ コ",
+            "points": 2,
+            "section": 2
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ ア",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ イ",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ ウ",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ エ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ オ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ カ",
+            "points": 1,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ キ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅱ ク",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ケ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ コ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ サ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ シ",
+            "points": 2,
+            "section": 2
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ ア",
+            "points": 4,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ イ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ ウ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅰ エ",
+            "points": 2,
+            "section": 1
+          },
+          {
+            "label": "Ⅱ オ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ カ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ キ",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ク",
+            "points": 2,
+            "section": 2
+          },
+          {
+            "label": "Ⅱ ケ",
+            "points": 2,
+            "section": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2025,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "問題冊子（アトリエファクトリー）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/physics/2025.html"
+      },
+      {
+        "name": "Ｚ会 2025年度物理の個別試験分析",
+        "url": "https://www.zkai.co.jp/todai-exam/bunseki/butsuri-2025/"
+      },
+      {
+        "name": "河合塾 2025年度物理の分析",
+        "url": "https://www.kawai-juku.ac.jp/nyushi/honshi/25/t01-41c.pdf"
+      },
+      {
+        "name": "UTaisaku-Web 得点開示に基づく配点案",
+        "url": "https://todai.info/juken/data/2025/kaiji_6.php#haiten"
+      }
+    ],
+    "notes": "得点開示に基づくUTaisaku-Webの配点案を参照し、同じ小問に含まれる複数の解答はまとめました。",
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 1
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 1
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 4
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 4
+          },
+          {
+            "label": "Ⅲ(3)",
+            "points": 4
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 1
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(4)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ",
+            "points": 5
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 1
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 1
+          },
+          {
+            "label": "Ⅰ(4)",
+            "points": 4
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 5
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2025,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "問題冊子（アトリエファクトリー）",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/chemistry/2025.html"
+      },
+      {
+        "name": "Ｚ会 2025年度化学の個別試験分析",
+        "url": "https://www.zkai.co.jp/todai-exam/bunseki/kagaku-2025/"
+      },
+      {
+        "name": "河合塾 2025年度化学の分析",
+        "url": "https://www.kawai-juku.ac.jp/nyushi/honshi/25/t01-42c.pdf"
+      },
+      {
+        "name": "代々木ゼミナール 2025年度化学の概評",
+        "url": "https://sokuho.yozemi.ac.jp/sokuho/k_mondaitokaitou/1/pdf/tokyo_zenki_kagaku_gaihyou.pdf"
+      }
+    ],
+    "notes": "講評と問題冊子を照合し、解答数、計算や記述に必要な手順に応じて、各大問20点で自己採点用に推定しました。",
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 2
+          },
+          {
+            "label": "イ",
+            "points": 2
+          },
+          {
+            "label": "ウ",
+            "points": 1
+          },
+          {
+            "label": "エ",
+            "points": 2
+          },
+          {
+            "label": "オ",
+            "points": 1
+          },
+          {
+            "label": "カ",
+            "points": 3
+          },
+          {
+            "label": "キ",
+            "points": 3
+          },
+          {
+            "label": "ク",
+            "points": 1
+          },
+          {
+            "label": "ケ",
+            "points": 2
+          },
+          {
+            "label": "コ",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 2
+          },
+          {
+            "label": "イ",
+            "points": 2
+          },
+          {
+            "label": "ウ",
+            "points": 2
+          },
+          {
+            "label": "エ",
+            "points": 1
+          },
+          {
+            "label": "オ",
+            "points": 2
+          },
+          {
+            "label": "カ",
+            "points": 1
+          },
+          {
+            "label": "キ",
+            "points": 1
+          },
+          {
+            "label": "ク",
+            "points": 2
+          },
+          {
+            "label": "ケ",
+            "points": 2
+          },
+          {
+            "label": "コ",
+            "points": 2
+          },
+          {
+            "label": "サ",
+            "points": 3
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "ア",
+            "points": 1
+          },
+          {
+            "label": "イ",
+            "points": 4
+          },
+          {
+            "label": "ウ",
+            "points": 2
+          },
+          {
+            "label": "エ",
+            "points": 1
+          },
+          {
+            "label": "オ",
+            "points": 2
+          },
+          {
+            "label": "カ",
+            "points": 2
+          },
+          {
+            "label": "キ",
+            "points": 2
+          },
+          {
+            "label": "ク",
+            "points": 3
+          },
+          {
+            "label": "ケ",
+            "points": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2026,
+    "subject": "physics",
+    "sources": [
+      {
+        "name": "アトリエファクトリー 2026年度物理の問題・解説",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/physics/2026.html"
+      },
+      {
+        "name": "学習のトリセツ 2026年度物理の問題分析・推定配点",
+        "url": "https://torisetudy.com/?p=8549"
+      },
+      {
+        "name": "東京大学 令和8年度の試験問題・出題意図",
+        "url": "https://www.u-tokyo.ac.jp/ja/admissions/undergraduate/e02_07_25.html"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "Ⅰ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(4)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅲ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ(3)",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "Ⅰ",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅲ",
+            "points": 2
+          },
+          {
+            "label": "Ⅳ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅳ(2)",
+            "points": 3
+          },
+          {
+            "label": "Ⅳ(3)",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "Ⅰ(1)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(3)",
+            "points": 3
+          },
+          {
+            "label": "Ⅰ(4)",
+            "points": 2
+          },
+          {
+            "label": "Ⅰ(5)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(1)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(2)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(3)",
+            "points": 2
+          },
+          {
+            "label": "Ⅱ(4)",
+            "points": 2
+          }
+        ]
+      }
+    ],
+    "notes": "学習のトリセツが公開した小問別の推定配点を採用しました。リンク先では部分点の推定も確認できます。"
+  },
+  {
+    "year": 2026,
+    "subject": "chemistry",
+    "sources": [
+      {
+        "name": "アトリエファクトリー 2026年度化学の問題・解説",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/chemistry/2026.html"
+      },
+      {
+        "name": "StudyTree 2026年度化学の大問別解説",
+        "url": "https://studytree.co/articles/tokyo-u-chemistry-r8-daimon-kaisetsu/"
+      },
+      {
+        "name": "東京大学 令和8年度の試験問題・出題意図",
+        "url": "https://www.u-tokyo.ac.jp/ja/admissions/undergraduate/e02_07_25.html"
+      }
+    ],
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "問ア",
+            "points": 2
+          },
+          {
+            "label": "問イ",
+            "points": 2
+          },
+          {
+            "label": "問ウ",
+            "points": 2
+          },
+          {
+            "label": "問エ",
+            "points": 2
+          },
+          {
+            "label": "問オ",
+            "points": 2
+          },
+          {
+            "label": "問カ",
+            "points": 2
+          },
+          {
+            "label": "問キ",
+            "points": 2
+          },
+          {
+            "label": "問ク",
+            "points": 2
+          },
+          {
+            "label": "問ケ",
+            "points": 2
+          },
+          {
+            "label": "問コ",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "問ア",
+            "points": 2
+          },
+          {
+            "label": "問イ",
+            "points": 2
+          },
+          {
+            "label": "問ウ",
+            "points": 2
+          },
+          {
+            "label": "問エ",
+            "points": 3
+          },
+          {
+            "label": "問オ",
+            "points": 3
+          },
+          {
+            "label": "問カ",
+            "points": 3
+          },
+          {
+            "label": "問キ",
+            "points": 3
+          },
+          {
+            "label": "問ク",
+            "points": 2
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "問ア",
+            "points": 2
+          },
+          {
+            "label": "問イ",
+            "points": 2
+          },
+          {
+            "label": "問ウ",
+            "points": 2
+          },
+          {
+            "label": "問エ",
+            "points": 2
+          },
+          {
+            "label": "問オ",
+            "points": 2
+          },
+          {
+            "label": "問カ",
+            "points": 3
+          },
+          {
+            "label": "問キ",
+            "points": 3
+          },
+          {
+            "label": "問ク",
+            "points": 2
+          },
+          {
+            "label": "問ケ",
+            "points": 2
+          }
+        ]
+      }
+    ],
+    "notes": "設問数と解答に必要な作業量をもとに、大問各20点の範囲で小問に配分しました。"
+  }
+]

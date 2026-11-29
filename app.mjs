@@ -1,0 +1,239 @@
+import { examKey, firstYear, indexRubrics, itemKey, lastYear, localDate, subjects, tally } from './marking.mjs';
+import { saveResult } from './study-atlas.mjs';
+
+const get = id => document.getElementById(id);
+const setText = (id, text) => { get(id).textContent = text; };
+const yearSelect = get('year');
+const subjectButtons = document.querySelectorAll('[data-subject]');
+const sheet = get('sheet');
+const dialog = get('save-dialog');
+const form = get('save-form');
+const tokenField = form.elements.token;
+const dateField = form.elements.date;
+const selectedByExam = new Map();
+const draftsKey = 'marking-system-drafts-v1';
+const viewKey = 'marking-system-view-v1';
+const rate = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 1 });
+let rubrics;
+let activeSubject = 'physics';
+let rubric;
+let selected;
+let questionViews = [];
+let busy = false;
+
+function readStorage(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+  catch { return fallback; }
+}
+
+function writeStorage(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); }
+  catch { /* Selection remains available in memory. */ }
+}
+
+const view = readStorage(viewKey, {});
+const drafts = readStorage(draftsKey, {});
+if (drafts && typeof drafts === 'object') {
+  for (const [key, values] of Object.entries(drafts)) {
+    if (Array.isArray(values)) selectedByExam.set(key, new Set(values.filter(value => typeof value === 'string')));
+  }
+}
+
+function rememberView() {
+  writeStorage(viewKey, { year: Number(yearSelect.value), subject: activeSubject, theme: document.documentElement.dataset.theme });
+}
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const button = get('theme');
+  button.textContent = theme === 'dark' ? '☀' : '☾';
+  button.setAttribute('aria-label', theme === 'dark' ? 'ライトモードに切り替え' : 'ダークモードに切り替え');
+}
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function storeSelection() {
+  writeStorage(draftsKey, Object.fromEntries([...selectedByExam].map(([key, values]) => [key, [...values]])));
+}
+
+function showScore() {
+  const result = tally(rubric, selected);
+  setText('score', result.score);
+  setText('score-max', ' / ' + result.max + '点');
+  setText('rate', rate.format(result.score * 100 / result.max) + '%');
+  setText('marked-count', '正解 ' + result.marked + ' / ' + result.count + ' 小問');
+  get('reset').disabled = !result.marked;
+  result.questions.forEach((question, index) => {
+    const { subtotal, segment } = questionViews[index];
+    subtotal.textContent = question.score + ' / ' + question.max + '点';
+    segment.style.width = (question.score * 100 / result.max) + '%';
+  });
+  return result;
+}
+
+function renderQuestion(question, index) {
+  const section = element('section', 'question');
+  const heading = element('div', 'question-heading');
+  const title = element('h3', '', question.label);
+  title.id = 'question-' + index;
+  section.setAttribute('aria-labelledby', title.id);
+  const subtotal = element('span', 'question-score');
+  const segment = element('span');
+  heading.append(title, subtotal);
+  const items = element('div', 'items');
+  const checkboxes = [];
+  for (const item of question.items) {
+    const key = itemKey(index, item.label);
+    const label = element('label', 'item');
+    const input = element('input');
+    input.type = 'checkbox';
+    input.checked = selected.has(key);
+    input.setAttribute('aria-label', question.label + ' ' + item.label + '、' + item.points + '点');
+    input.addEventListener('change', () => {
+      if (input.checked) selected.add(key);
+      else selected.delete(key);
+      storeSelection();
+      setText('save-status', '');
+      showScore();
+    });
+    const tile = element('span', 'tile');
+    const itemName = element('span', 'item-name');
+    const icon = element('span', 'state-icon');
+    icon.setAttribute('aria-hidden', 'true');
+    itemName.append(icon, document.createTextNode(item.label));
+    tile.append(itemName, element('small', '', item.points + '点'));
+    label.append(input, tile);
+    items.append(label);
+    checkboxes.push(input);
+  }
+  section.append(heading, items);
+  return { section, subtotal, segment, checkboxes };
+}
+
+function setExam() {
+  const key = examKey(Number(yearSelect.value), activeSubject);
+  rubric = rubrics.get(key);
+  setText('save-status', '');
+  for (const button of subjectButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.subject === activeSubject));
+  }
+  rememberView();
+  sheet.hidden = !rubric;
+  get('load-state').hidden = !!rubric;
+  if (!rubric) {
+    setText('load-state', 'この年度・科目の採点基準を利用できません。');
+    get('source-list').replaceChildren();
+    get('rubric-notes').hidden = true;
+    return;
+  }
+  selected = selectedByExam.get(key) ?? new Set();
+  selectedByExam.set(key, selected);
+  const validKeys = new Set(rubric.questions.flatMap((question, index) => question.items.map(item => itemKey(index, item.label))));
+  for (const label of selected) {
+    if (!validKeys.has(label)) selected.delete(label);
+  }
+  questionViews = rubric.questions.map(renderQuestion);
+  get('questions').replaceChildren(...questionViews.map(question => question.section));
+  get('meter').replaceChildren(...questionViews.map(question => question.segment));
+  setText('exam-title', rubric.year + '年度 ' + subjects[activeSubject] + 'の得点');
+  const sources = rubric.sources.map(source => {
+    const li = element('li');
+    const link = element('a', '', source.name);
+    link.href = source.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    li.append(link);
+    return li;
+  });
+  get('source-list').replaceChildren(...sources);
+  get('rubric-notes').hidden = !rubric.notes;
+  setText('rubric-notes', rubric.notes ?? '');
+  showScore();
+}
+
+get('theme').addEventListener('click', () => {
+  setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  rememberView();
+});
+setTheme(view.theme === 'light' ? 'light' : 'dark');
+
+get('reset').addEventListener('click', () => {
+  if (!window.confirm('この年度・科目で選んだ小問をすべて解除しますか？')) return;
+  selected.clear();
+  for (const question of questionViews) question.checkboxes.forEach(input => { input.checked = false; });
+  storeSelection();
+  setText('save-status', '');
+  showScore();
+});
+
+document.querySelector('a[href="#references"]').addEventListener('click', () => { get('references').open = true; });
+get('open-save').addEventListener('click', () => {
+  const result = tally(rubric, selected);
+  setText('save-result', result.year + '年度 ' + subjects[result.subject] + ' ' + result.score + ' / ' + result.max + '点');
+  setText('dialog-status', '');
+  tokenField.value = '';
+  form.elements.target.value = 'scores';
+  dateField.value ||= localDate();
+  get('confirm-zero').hidden = result.score !== 0;
+  form.elements.confirmZero.required = result.score === 0;
+  form.elements.confirmZero.checked = false;
+  dialog.showModal();
+});
+get('cancel-save').addEventListener('click', () => dialog.close());
+dialog.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
+dialog.addEventListener('close', () => { tokenField.value = ''; });
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (busy) return;
+  const token = tokenField.value;
+  const date = dateField.value;
+  const target = form.elements.target.value;
+  const result = tally(rubric, selected);
+  tokenField.value = '';
+  busy = true;
+  const controls = [...form.querySelectorAll('button, input, select')];
+  controls.forEach(control => { control.disabled = true; });
+  setText('dialog-status', 'Study Atlas に保存しています。');
+  try {
+    const record = await saveResult(token, result, date, { target });
+    const destination = target === 'paper' ? '過去問埋め' : '過去問・模試';
+    const saved = result.year + '年度 ' + subjects[result.subject] + 'の自己採点を「' + destination + '」に保存しました。';
+    setText('save-status', saved + (record.date && record.date !== date ? ' 理科レコードの日付は既存の ' + record.date + ' です。' : ''));
+    dialog.close();
+  } catch (error) {
+    setText('dialog-status', error instanceof TypeError ? 'GitHub に接続できませんでした。通信状態を確認し、トークンを入れ直してください。' : error.message);
+  } finally {
+    busy = false;
+    controls.forEach(control => { control.disabled = false; });
+  }
+});
+
+for (let year = lastYear; year >= firstYear; year--) {
+  const option = element('option', '', year + '年度');
+  option.value = year;
+  yearSelect.append(option);
+}
+yearSelect.value = Number.isInteger(view.year) && view.year >= firstYear && view.year <= lastYear ? view.year : lastYear;
+if (Object.hasOwn(subjects, view.subject)) activeSubject = view.subject;
+try {
+  const response = await fetch('./data/rubrics.json');
+  if (!response.ok) throw Error('採点基準を読み込めませんでした。ページを再読み込みしてください。');
+  rubrics = indexRubrics(await response.json());
+  yearSelect.addEventListener('change', setExam);
+  for (const button of subjectButtons) {
+    button.addEventListener('click', () => {
+      activeSubject = button.dataset.subject;
+      setExam();
+    });
+  }
+  setExam();
+} catch (error) {
+  yearSelect.disabled = true;
+  subjectButtons.forEach(button => { button.disabled = true; });
+  setText('load-state', error instanceof TypeError ? '採点基準を読み込めませんでした。ページを再読み込みしてください。' : error.message);
+}
