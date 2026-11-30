@@ -20,7 +20,10 @@ const draftsKey = 'marking-system-drafts-v1';
 const timesKey = 'marking-system-times-v1';
 const viewKey = 'marking-system-view-v1';
 const rate = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 1 });
+const scienceStreams = ['理科一類', '理科二類', '理科三類'];
 let rubrics;
+let averages;
+let averagesLoading = false;
 let activeSubject = 'physics';
 let rubric;
 let selected;
@@ -74,6 +77,78 @@ function element(tag, className, text) {
   if (text !== undefined) node.textContent = text;
   return node;
 }
+
+function sourceLink(source) {
+  const link = element('a', '', source.name);
+  link.href = source.url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+
+function averageTable(title, scores, source, digits) {
+  const table = element('table', 'admission-table');
+  const caption = element('caption', '', title);
+  const body = element('tbody');
+  for (const [index, stream] of scienceStreams.entries()) {
+    const row = element('tr');
+    const name = element('th', '', stream);
+    name.scope = 'row';
+    row.append(name, element('td', '', Number.isFinite(scores[index]) ? scores[index].toFixed(digits) + '点' : '資料なし'));
+    body.append(row);
+  }
+  table.append(caption, body);
+  const attribution = element('p', 'admission-source');
+  attribution.append('出典　', sourceLink(source));
+  const group = element('div');
+  group.append(table, attribution);
+  return group;
+}
+
+function renderAverages() {
+  if (!rubric || averages === undefined) return;
+  const target = get('admission-results');
+  if (!averages) {
+    target.replaceChildren(element('p', '', '平均点データを読み込めませんでした。'));
+    return;
+  }
+  const { year, subject } = rubric;
+  const subjectData = averages.subjects[year];
+  const subjectTitle = subjects[subject];
+  const entries = [];
+  if (subjectData) {
+    entries.push(averageTable(subjectTitle + '（60点満点・開示集計）', subjectData[subject],
+      subjectData.source, 1));
+    entries.push(element('p', '', '個人成績の提供者を対象とした集計です。'));
+  } else {
+    entries.push(element('p', '', year + '年度の' + subjectTitle + 'の合格者平均点は、出典を確認できる資料がありません。'));
+  }
+  const { years, source, official } = averages.totals;
+  const total = years[year];
+  if (total) {
+    const totalSource = official.years.includes(year) ? official.source : source;
+    entries.push(averageTable('総合点（550点満点・共通テスト等の換算点を含む）',
+      total, totalSource, 4));
+  } else {
+    entries.push(element('p', '', '総合平均点も出典を確認できる資料がありません。'));
+  }
+  target.replaceChildren(...entries);
+}
+
+get('admission-averages').addEventListener('toggle', async event => {
+  if (!event.currentTarget.open || averages || averagesLoading) return;
+  averagesLoading = true;
+  try {
+    const response = await fetch('./data/admission-averages.json');
+    if (!response.ok) throw Error();
+    averages = await response.json();
+  } catch {
+    averages = null;
+  } finally {
+    averagesLoading = false;
+  }
+  renderAverages();
+});
 
 function storeSelection() {
   writeStorage(draftsKey, Object.fromEntries([...selectedByExam].map(([key, values]) => [key, [...values]])));
@@ -250,13 +325,10 @@ function setExam() {
   get('questions').replaceChildren(...questionViews.map(question => question.section));
   get('meter').replaceChildren(...questionViews.map(question => question.segment));
   setText('exam-title', rubric.year + '年度 ' + subjects[activeSubject] + 'の得点');
+  renderAverages();
   const sources = rubric.sources.map(source => {
     const li = element('li');
-    const link = element('a', '', source.name);
-    link.href = source.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    li.append(link);
+    li.append(sourceLink(source));
     return li;
   });
   get('source-list').replaceChildren(...sources);

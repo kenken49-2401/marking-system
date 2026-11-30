@@ -31,7 +31,7 @@ jobs:
         run: |
           mkdir -p site/data
           cp index.html styles.css app.mjs marking.mjs study-atlas.mjs device-token.mjs site/
-          cp data/rubrics.json site/data/
+          cp data/rubrics.json data/admission-averages.json site/data/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

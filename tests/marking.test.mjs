@@ -4,6 +4,30 @@ import { test } from 'node:test';
 import { indexRubrics, itemKey, restoreSelection, tally } from '../marking.mjs';
 import { addResult } from '../study-atlas.mjs';
 
+test('admission averages retain separate subject and total scales and attributed sources', async () => {
+  const { subjects, totals } = JSON.parse(await readFile(new URL('../data/admission-averages.json', import.meta.url), 'utf8'));
+  const checkSource = ({ name, url }) => {
+    assert.ok(name.trim());
+    assert.equal(new URL(url).protocol, 'https:');
+  };
+  for (const { physics, chemistry, source } of Object.values(subjects)) {
+    checkSource(source);
+    for (const scores of [physics, chemistry]) {
+      assert.equal(scores.length, 3);
+      assert.ok(scores.every(score => Number.isFinite(score) && score > 0 && score <= 60));
+    }
+  }
+  checkSource(totals.source);
+  checkSource(totals.official.source);
+  assert.equal(Object.keys(totals.years).length, 26);
+  for (const scores of Object.values(totals.years)) {
+    assert.equal(scores.length, 3);
+    assert.ok(scores.every(score => Number.isFinite(score) && score > 60 && score <= 550));
+  }
+  assert.deepEqual(subjects[2019].chemistry, [38.5, 37.2, 42.6]);
+  assert.deepEqual(totals.years[2026], [332.1105, 326.4965, 377.7881]);
+});
+
 test('every year and subject has a cited, 60-point rubric', async () => {
   const data = JSON.parse(await readFile(new URL('../data/rubrics.json', import.meta.url), 'utf8'));
   const rubrics = indexRubrics(data);
