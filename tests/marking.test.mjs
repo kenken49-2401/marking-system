@@ -11,14 +11,8 @@ test('every year and subject has a cited, 60-point rubric', async () => {
   for (const rubric of rubrics.values()) {
     for (const question of rubric.questions) {
       assert.equal(question.items.reduce((sum, item) => sum + item.points, 0), 20);
-      const points = new Set(question.items.map(item => item.points));
-      if (rubric.subject === 'chemistry') assert.ok(!points.has(1) || !points.has(4));
-      const groups = Map.groupBy(question.items, item => item.section);
-      const sparsePhysics = rubric.subject === 'physics' && question.items.length === 4;
-      for (const items of groups.values()) {
-        const scores = items.map(item => item.points);
-        assert.ok(Math.max(...scores) <= (sparsePhysics ? 6 : 4));
-        assert.ok(Math.max(...scores) - Math.min(...scores) <= (sparsePhysics ? 2 : 1));
+      for (const item of question.items) {
+        if (item.points >= 5) assert.ok(item.weightNote?.trim(), rubric.year + ' ' + rubric.subject + ' ' + question.label + ' ' + item.label);
       }
     }
     const none = tally(rubric, new Map());
@@ -33,18 +27,21 @@ test('every year and subject has a cited, 60-point rubric', async () => {
   }
 });
 
-test('restores correct and partial drafts and computes separate counts', async () => {
+test('2019 mechanics reflects the single projection and the eight answer fields', async () => {
   const data = JSON.parse(await readFile(new URL('../data/rubrics.json', import.meta.url), 'utf8'));
-  const rubric = indexRubrics(data).get('2005:physics');
-  const previous = new Map([[itemKey(1, 'Ⅰ'), true], [itemKey(1, 'Ⅳ'), 2], [itemKey(1, 'Ⅱ'), 0.5]]);
+  const rubric = indexRubrics(data).get('2019:physics');
+  const question = rubric.questions[0];
+  assert.equal(question.items.find(item => item.label === 'Ⅱ(1)').points, 1);
+  assert.equal(question.items.find(item => item.label === 'Ⅱ(2)').points, 6);
+  const previous = new Map([[itemKey(0, 'Ⅱ(1)'), true], [itemKey(0, 'Ⅱ(2)'), 3], [itemKey(0, 'Ⅰ(1)'), 0.5]]);
   const restored = restoreSelection(rubric, previous);
-  assert.deepEqual(restored, new Map([[itemKey(1, 'Ⅰ'), true], [itemKey(1, 'Ⅳ'), 2]]));
-  const result = tally(rubric, restored);
-  assert.equal(result.score, 7);
-  assert.equal(result.questions[1].items.at(-1).score, 2);
+  assert.deepEqual(restored, new Map([[itemKey(0, 'Ⅱ(1)'), true], [itemKey(0, 'Ⅱ(2)'), 3]]));
+  const result = tally(rubric, restored, [18, null, 9.5]);
+  assert.equal(result.score, 4);
   assert.equal(result.marked, 1);
   assert.equal(result.partial, 1);
   const { record } = addResult({ scores: [] }, result, '2026-11-29', () => 'fixture');
-  assert.equal(record.questions[1].selfscore, 7);
-  assert.deepEqual(record.questions[1].subparts.at(-1), { name: 'Ⅳ', max: 4, score: 2 });
+  assert.deepEqual(record.questions.map(question => question.minutes), [18, undefined, undefined]);
+  assert.equal(record.questions[0].selfscore, 4);
+  assert.deepEqual(record.questions[0].subparts.find(item => item.name === 'Ⅱ(2)'), { name: 'Ⅱ(2)', max: 6, score: 3 });
 });

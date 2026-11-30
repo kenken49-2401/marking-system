@@ -61,7 +61,7 @@ export function restoreSelection(rubric, previous) {
   return selected;
 }
 
-export function tally(rubric, selected) {
+export function tally(rubric, selected, minutes = []) {
   const questions = rubric.questions.map((question, index) => {
     const items = question.items.map(item => {
       const mark = selected.get(itemKey(index, item.label));
@@ -76,7 +76,8 @@ export function tally(rubric, selected) {
       name: subjects[rubric.subject] + (index + 1),
       max: items.reduce((sum, item) => sum + item.max, 0),
       score: items.reduce((sum, item) => sum + item.score, 0),
-      items
+      items,
+      ...(Number.isSafeInteger(minutes[index]) && minutes[index] > 0 ? { minutes: minutes[index] } : {})
     };
   });
   return {

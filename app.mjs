@@ -1,5 +1,6 @@
 import { examKey, firstYear, indexRubrics, itemKey, lastYear, localDate, restoreSelection, subjects, tally } from './marking.mjs';
 import { saveResult } from './study-atlas.mjs';
+import { forgetToken, loadToken, storeToken } from './device-token.mjs';
 
 const get = id => document.getElementById(id);
 const setText = (id, text) => { get(id).textContent = text; };
@@ -12,17 +13,22 @@ const partialDialog = get('partial-dialog');
 const partialForm = get('partial-form');
 const tokenField = form.elements.token;
 const dateField = form.elements.date;
+const openSave = get('open-save');
+const forgetButton = get('forget-token');
 const selectedByExam = new Map();
 const draftsKey = 'marking-system-drafts-v1';
+const timesKey = 'marking-system-times-v1';
 const viewKey = 'marking-system-view-v1';
 const rate = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 1 });
 let rubrics;
 let activeSubject = 'physics';
 let rubric;
 let selected;
+let minutes;
 let questionViews = [];
 let editingItem;
 let busy = false;
+let rememberedToken = '';
 
 function readStorage(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
@@ -36,6 +42,8 @@ function writeStorage(key, value) {
 
 const view = readStorage(viewKey, {});
 const drafts = readStorage(draftsKey, {});
+const storedTimes = readStorage(timesKey, {});
+const savedTimes = typeof storedTimes === 'object' && !Array.isArray(storedTimes) ? storedTimes : {};
 if (drafts && typeof drafts === 'object') {
   for (const [key, values] of Object.entries(drafts)) {
     if (!Array.isArray(values)) continue;
@@ -114,6 +122,8 @@ function openPartial(question, item, key, render) {
   const mark = selected.get(key) ?? 0;
   const partial = item.partial;
   setText('partial-item', question.label + ' ' + item.label + '（' + item.points + '点満点）');
+  setText('partial-weight-note', item.weightNote ?? '');
+  get('partial-weight-note').hidden = !item.weightNote;
   const custom = typeof mark === 'number' && mark > 0 && !partial.some(tier => tier.points === mark);
   const choices = [partialChoice('0', '0点', '加点できる途中過程や答えが確認できない。', mark === 0)];
   choices.push(...partial.map(tier => partialChoice(String(tier.points), tier.points + '点', tier.criterion, mark === tier.points)));
@@ -153,7 +163,28 @@ function renderQuestion(question, index) {
   section.setAttribute('aria-labelledby', title.id);
   const subtotal = element('span', 'question-score');
   const segment = element('span');
-  heading.append(title, subtotal);
+  const timeLabel = element('label', 'question-time', '所要時間');
+  const timeInput = element('input');
+  timeInput.type = 'number';
+  timeInput.min = 1;
+  timeInput.step = 1;
+  timeInput.inputMode = 'numeric';
+  timeInput.placeholder = '—';
+  timeInput.setAttribute('aria-label', question.label + 'の所要時間（分）');
+  timeInput.value = minutes[index] ?? '';
+  timeLabel.append(timeInput, element('span', '', '分'));
+  timeInput.addEventListener('input', () => {
+    const entered = timeInput.valueAsNumber;
+    timeInput.setCustomValidity(Number.isInteger(entered) && !Number.isSafeInteger(entered) ?
+      '所要時間が大きすぎます。' : '');
+    if (!timeInput.validity.valid) return;
+    minutes[index] = Number.isFinite(entered) ? entered : null;
+    writeStorage(timesKey, savedTimes);
+    setText('save-status', '');
+  });
+  const actions = element('div', 'question-actions');
+  actions.append(timeLabel, subtotal);
+  heading.append(title, actions);
   const items = element('div', 'items');
   const renderItems = [];
   for (const item of question.items) {
@@ -191,7 +222,7 @@ function renderQuestion(question, index) {
     renderItems.push(render);
   }
   section.append(heading, items);
-  return { section, subtotal, segment, renderItems };
+  return { section, subtotal, segment, renderItems, timeInput };
 }
 
 function setExam() {
@@ -212,6 +243,9 @@ function setExam() {
   }
   selected = restoreSelection(rubric, selectedByExam.get(key) ?? new Map());
   selectedByExam.set(key, selected);
+  const saved = savedTimes[key];
+  minutes = Array.isArray(saved) ? saved.map(value => Number.isSafeInteger(value) && value > 0 ? value : null) : [];
+  savedTimes[key] = minutes;
   questionViews = rubric.questions.map(renderQuestion);
   get('questions').replaceChildren(...questionViews.map(question => question.section));
   get('meter').replaceChildren(...questionViews.map(question => question.segment));
@@ -246,12 +280,34 @@ get('reset').addEventListener('click', () => {
   showScore();
 });
 
+function updateTokenStatus(message = '') {
+  const saved = !!rememberedToken;
+  tokenField.required = !saved;
+  tokenField.placeholder = saved ? '保存済み。変更する場合のみ入力' : '';
+  forgetButton.hidden = !saved;
+  const status = message || (saved ? 'このブラウザーに保存したトークンを使います。' : '');
+  get('token-status').hidden = !status;
+  setText('token-status', status);
+}
+
 document.querySelector('a[href="#references"]').addEventListener('click', () => { get('references').open = true; });
-get('open-save').addEventListener('click', () => {
-  const result = tally(rubric, selected);
+openSave.addEventListener('click', async () => {
+  if (questionViews.some(({ timeInput }) => !timeInput.reportValidity())) return;
+  openSave.disabled = true;
+  try {
+    rememberedToken = await loadToken();
+    updateTokenStatus();
+  } catch {
+    rememberedToken = '';
+    updateTokenStatus('このブラウザーのトークン保存先を読み込めません。トークンを入力してください。');
+  } finally {
+    openSave.disabled = false;
+  }
+  const result = tally(rubric, selected, minutes);
   setText('save-result', result.year + '年度 ' + subjects[result.subject] + ' ' + result.score + ' / ' + result.max + '点');
   setText('dialog-status', '');
   tokenField.value = '';
+  form.elements.rememberToken.checked = true;
   form.elements.target.value = 'scores';
   dateField.value ||= localDate();
   get('confirm-zero').hidden = result.score !== 0;
@@ -259,29 +315,56 @@ get('open-save').addEventListener('click', () => {
   form.elements.confirmZero.checked = false;
   dialog.showModal();
 });
-get('cancel-save').addEventListener('click', () => dialog.close());
+forgetButton.addEventListener('click', async () => {
+  if (busy) return;
+  busy = true;
+  forgetButton.disabled = true;
+  try {
+    await forgetToken();
+    rememberedToken = '';
+    updateTokenStatus('このブラウザーから保存したトークンを削除しました。');
+    tokenField.focus();
+  } catch {
+    updateTokenStatus('保存したトークンを削除できませんでした。');
+  } finally {
+    busy = false;
+    forgetButton.disabled = false;
+  }
+});
+get('cancel-save').addEventListener('click', () => { if (!busy) dialog.close(); });
 dialog.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
-dialog.addEventListener('close', () => { tokenField.value = ''; });
+dialog.addEventListener('close', () => {
+  tokenField.value = '';
+  rememberedToken = '';
+});
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (busy) return;
-  const token = tokenField.value;
+  const entered = tokenField.value.trim();
+  const token = entered || rememberedToken;
+  const remember = form.elements.rememberToken.checked;
   const date = dateField.value;
   const target = form.elements.target.value;
-  const result = tally(rubric, selected);
-  tokenField.value = '';
+  const result = tally(rubric, selected, minutes);
   busy = true;
   const controls = [...form.querySelectorAll('button, input, select')];
   controls.forEach(control => { control.disabled = true; });
   setText('dialog-status', 'Study Atlas に保存しています。');
   try {
     const record = await saveResult(token, result, date, { target });
+    let tokenStatus = '';
+    try {
+      if (remember && entered) await storeToken(token);
+      if (!remember && rememberedToken) await forgetToken();
+    } catch {
+      tokenStatus = remember ? ' このブラウザーにトークンを記憶できませんでした。' : ' 保存したトークンを削除できませんでした。';
+    }
     const destination = target === 'paper' ? '過去問埋め' : '過去問・模試';
     const saved = result.year + '年度 ' + subjects[result.subject] + 'の自己採点を「' + destination + '」に保存しました。';
-    setText('save-status', saved + (record.date && record.date !== date ? ' 理科レコードの日付は既存の ' + record.date + ' です。' : ''));
+    setText('save-status', saved + (record.date && record.date !== date ? ' 理科レコードの日付は既存の ' + record.date + ' です。' : '') + tokenStatus);
     dialog.close();
   } catch (error) {
-    setText('dialog-status', error instanceof TypeError ? 'GitHub に接続できませんでした。通信状態を確認し、トークンを入れ直してください。' : error.message);
+    setText('dialog-status', error instanceof TypeError ? 'GitHub に接続できませんでした。通信状態を確認してください。' : error.message);
   } finally {
     busy = false;
     controls.forEach(control => { control.disabled = false; });

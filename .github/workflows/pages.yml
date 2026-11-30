@@ -30,7 +30,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p site/data
-          cp index.html styles.css app.mjs marking.mjs study-atlas.mjs site/
+          cp index.html styles.css app.mjs marking.mjs study-atlas.mjs device-token.mjs site/
           cp data/rubrics.json site/data/
       - uses: actions/upload-pages-artifact@v3
         with:

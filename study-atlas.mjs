@@ -9,6 +9,7 @@ const validSha = sha => /^[a-f0-9]{40}$/.test(sha ?? '');
 const subjectNames = Object.values(subjects);
 const scienceNames = subjectNames.flatMap(subject => [1, 2, 3].map(index => subject + index));
 const chemistrySplits = scienceNames.filter(name => name.startsWith('化学')).flatMap(name => [name + 'Ⅰ', name + 'Ⅱ']);
+const hasMinutes = question => Number.isSafeInteger(question.minutes) && question.minutes > 0;
 
 function normalizeExam(name) {
   return name.normalize('NFKC').replace(/[\s・:()]/g, '').replace(/東大/g, '東京大学').replace(/年度|年/g, '');
@@ -38,6 +39,7 @@ function markedQuestion(prior, item, date) {
     tags: prior?.tags ?? [],
     score: ownScore ? item.score : prior.score,
     selfscore: item.score,
+    ...(hasMinutes(item) ? { minutes: item.minutes } : {}),
     ...(ownScore ? { subparts: item.items } : {}),
     markingSystem: { date, score: item.score, ownsScore: ownScore, ownsSelfscore: ownSelfscore }
   };
@@ -116,41 +118,48 @@ export function addResult(data, result, date, makeId = () => crypto.randomUUID()
     subjectTags: prior?.subjectTags ?? []
   };
   if (scoreComplete && (record.score < 0 || record.score > max)) throw Error('既存の理科の得点が満点の範囲外です。');
-  return {
-    data: { ...data, scores: prior ? data.scores.map(entry => entry === prior ? record : entry) : [...data.scores, record] },
-    record
-  };
+  let updated = { ...data, scores: prior ? data.scores.map(entry => entry === prior ? record : entry) : [...data.scores, record] };
+  const splitTimes = result.questions.filter(question => hasMinutes(question) && annotated.has(question.name + 'Ⅰ'));
+  if (splitTimes.length) {
+    updated = updatePaper(updated, result.year, splitTimes, makeId,
+      (previous, question) => ({ ...previous, minutes: question.minutes })).data;
+  }
+  return { data: updated, record };
 }
 
-export function addPaperResult(data, result, date, makeId = () => crypto.randomUUID()) {
+function updatePaper(data, year, questions, makeId, update) {
   const papers = data.pastPapers ?? [];
   if (!Array.isArray(papers)) throw Error('Study Atlas の過去問埋めの形式を確認してください。');
-  const matches = papers.filter(paper => paper?.subject === '理科' && paper.year === result.year &&
+  const matches = papers.filter(paper => paper?.subject === '理科' && paper.year === year &&
     typeof paper.exam === 'string' && normalizeExam(paper.exam) === '東京大学前期');
   if (matches.length > 1) throw Error('過去問埋めに同じ年度の理科が複数あります。記録を確認してください。');
   const [prior] = matches;
   const resultsByQuestion = { ...prior?.resultsByQuestion };
-  for (const question of result.questions) {
-    const previous = resultsByQuestion[question.name];
-    if (previous?.score != null && previous.score !== question.score &&
-        previous.markingSystem?.score !== previous.score) {
-      throw Error(question.name + 'には過去問埋めの得点が記録されています。Study Atlas で内容を確認してください。');
-    }
-    if (previous?.score === question.score) continue;
-    resultsByQuestion[question.name] = {
-      ...previous, score: question.score, markingSystem: { score: question.score, date }
-    };
+  for (const question of questions) {
+    resultsByQuestion[question.name] = update(resultsByQuestion[question.name], question);
   }
   const record = {
     id: prior?.id ?? makeId(),
     exam: '東京大学前期',
     subject: '理科',
-    year: result.year,
+    year,
     statuses: {},
     ...prior,
     resultsByQuestion
   };
   return { data: { ...data, pastPapers: prior ? papers.map(paper => paper === prior ? record : paper) : [...papers, record] }, record };
+}
+
+export function addPaperResult(data, result, date, makeId = () => crypto.randomUUID()) {
+  return updatePaper(data, result.year, result.questions, makeId, (previous, question) => {
+    if (previous?.score != null && previous.score !== question.score &&
+        previous.markingSystem?.score !== previous.score) {
+      throw Error(question.name + 'には過去問埋めの得点が記録されています。Study Atlas で内容を確認してください。');
+    }
+    const time = hasMinutes(question) ? { minutes: question.minutes } : {};
+    if (previous?.score === question.score) return { ...previous, ...time };
+    return { ...previous, ...time, score: question.score, markingSystem: { score: question.score, date } };
+  });
 }
 
 async function requireOk(response, message) {

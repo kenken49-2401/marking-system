@@ -18,7 +18,7 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 4,
+            "points": 3,
             "partial": [
               {
                 "points": 2,
@@ -68,7 +68,7 @@
           },
           {
             "label": "Ⅱ(3)",
-            "points": 3,
+            "points": 4,
             "partial": []
           }
         ]
@@ -78,7 +78,7 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 4,
+            "points": 3,
             "partial": [
               {
                 "points": 2,
@@ -128,13 +128,14 @@
           },
           {
             "label": "Ⅲ",
-            "points": 4,
+            "points": 5,
             "partial": [
               {
                 "points": 2,
                 "criterion": "電流・電荷を消去して誘電率と透磁率の積に帰着している"
               }
-            ]
+            ],
+            "weightNote": "電流・電荷を消去し、誘電率と透磁率の積へまとめる導出を評価する。"
           }
         ]
       },
@@ -234,13 +235,14 @@
         "items": [
           {
             "label": "ア",
-            "points": 4,
+            "points": 5,
             "partial": [
               {
                 "points": 2,
                 "criterion": "鉄を生じる二つの反応式のうち一つが合っている"
               }
-            ]
+            ],
+            "weightNote": "二つの反応式を別々に完成させる設問。"
           },
           {
             "label": "イ",
@@ -264,23 +266,19 @@
           },
           {
             "label": "エ",
-            "points": 4,
-            "partial": [
-              {
-                "points": 2,
-                "criterion": "炭素の混入が融点の低下と関係することを挙げている"
-              }
-            ]
+            "points": 2,
+            "partial": []
           },
           {
             "label": "オ",
-            "points": 4,
+            "points": 5,
             "partial": [
               {
                 "points": 2,
                 "criterion": "炭素量を求め、CO と CO₂ に等分する関係を示している"
               }
-            ]
+            ],
+            "weightNote": "炭素量を求めたうえで、CO と CO₂ への等分関係も示す。"
           }
         ]
       },
@@ -319,12 +317,12 @@
           },
           {
             "label": "エ",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
             "label": "オ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 2,
@@ -334,7 +332,7 @@
           },
           {
             "label": "カ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 2,
@@ -354,13 +352,8 @@
           },
           {
             "label": "ク",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "赤色沈殿が滴定の当量点の目印になると述べている"
-              }
-            ]
+            "points": 1,
+            "partial": []
           }
         ]
       },
@@ -379,27 +372,17 @@
           },
           {
             "label": "イ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "回収に用いるフラスコ番号を正しく選んでいる"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "ウ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "ソーダ石灰が水も吸収しうることを示している"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "エ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -424,7 +407,7 @@
           },
           {
             "label": "キ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -564,13 +547,8 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 3,
-            "partial": [
-              {
-                "points": 2,
-                "criterion": "誘導電流の向きが合っている"
-              }
-            ]
+            "points": 2,
+            "partial": []
           },
           {
             "label": "Ⅰ(2)",
@@ -584,7 +562,7 @@
           },
           {
             "label": "Ⅱ(1)",
-            "points": 4,
+            "points": 3,
             "partial": [
               {
                 "points": 2,
@@ -594,13 +572,8 @@
           },
           {
             "label": "Ⅱ(2)",
-            "points": 3,
-            "partial": [
-              {
-                "points": 2,
-                "criterion": "向かい合う辺の力が打ち消し合うと示している"
-              }
-            ]
+            "points": 2,
+            "partial": []
           },
           {
             "label": "Ⅲ(1)",
@@ -614,13 +587,14 @@
           },
           {
             "label": "Ⅲ(2)",
-            "points": 3,
+            "points": 6,
             "partial": [
               {
                 "points": 2,
                 "criterion": "失った位置エネルギーが電流による発熱になることを、電気抵抗またはジュール熱と結びつけている"
               }
-            ]
+            ],
+            "weightNote": "コイルの関係式から電流を出し、磁束変化と合わせて条件を導く複数段階を含む。"
           }
         ]
       },
@@ -629,7 +603,7 @@
         "items": [
           {
             "label": "Ⅰ",
-            "points": 4,
+            "points": 3,
             "partial": [
               {
                 "points": 2,
@@ -669,13 +643,14 @@
           },
           {
             "label": "Ⅴ",
-            "points": 4,
+            "points": 5,
             "partial": [
               {
                 "points": 2,
                 "criterion": "二つの光源が作る明線と暗線の位置が一致する条件を示している"
               }
-            ]
+            ],
+            "weightNote": "赤と緑の明線条件と、二光源で位置が一致する条件を組み合わせる。"
           }
         ]
       }
@@ -706,7 +681,7 @@
           },
           {
             "label": "イ",
-            "points": 4,
+            "points": 3,
             "partial": [
               {
                 "points": 2,
@@ -726,13 +701,14 @@
           },
           {
             "label": "エ",
-            "points": 4,
+            "points": 5,
             "partial": [
               {
                 "points": 2,
                 "criterion": "二つの平衡式と水のイオン積を使って濃度を表している"
               }
-            ]
+            ],
+            "weightNote": "二つの平衡関係と水のイオン積から複数濃度をつなぐ。"
           },
           {
             "label": "オ",
@@ -771,13 +747,8 @@
           },
           {
             "label": "ウ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "炭酸ナトリウムの水溶液と、粘性が生じる例との違いを化学的に述べている"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "エ",
@@ -811,7 +782,7 @@
           },
           {
             "label": "キ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -861,13 +832,8 @@
           },
           {
             "label": "ウ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "低級脂肪酸のほうが高極性と判定している"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "エ",
@@ -891,7 +857,7 @@
           },
           {
             "label": "カ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 2,
@@ -901,7 +867,7 @@
           },
           {
             "label": "キ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 2,
@@ -911,13 +877,8 @@
           },
           {
             "label": "ク",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "B・C から A がもつ結合または置換基を一つ正しく特定している"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "ケ",
@@ -982,7 +943,7 @@
           },
           {
             "label": "Ⅰ(4)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 2,
@@ -992,13 +953,8 @@
           },
           {
             "label": "Ⅰ(5)",
-            "points": 3,
-            "partial": [
-              {
-                "points": 2,
-                "criterion": "二つの支点が交互に滑ると述べている"
-              }
-            ]
+            "points": 2,
+            "partial": []
           },
           {
             "label": "Ⅱ(1)",
@@ -1027,13 +983,8 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 3,
-            "partial": [
-              {
-                "points": 2,
-                "criterion": "電流が増加する向きが合っている"
-              }
-            ]
+            "points": 2,
+            "partial": []
           },
           {
             "label": "Ⅰ(2)",
@@ -1057,7 +1008,7 @@
           },
           {
             "label": "Ⅰ(4)(a)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -1152,7 +1103,7 @@
           },
           {
             "label": "Ⅱ(3)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 2,
@@ -1172,13 +1123,8 @@
           },
           {
             "label": "Ⅲ(2)",
-            "points": 3,
-            "partial": [
-              {
-                "points": 2,
-                "criterion": "液体による圧力差と液面の高さの関係を式にしている"
-              }
-            ]
+            "points": 2,
+            "partial": []
           }
         ]
       }
@@ -1199,23 +1145,13 @@
         "items": [
           {
             "label": "ア",
-            "points": 3,
-            "partial": [
-              {
-                "points": 2,
-                "criterion": "液体の生成熱を蒸発熱で補正している"
-              }
-            ]
+            "points": 2,
+            "partial": []
           },
           {
             "label": "イ",
-            "points": 3,
-            "partial": [
-              {
-                "points": 2,
-                "criterion": "温度・圧力の片方について、変化の向きと理由が合っている"
-              }
-            ]
+            "points": 2,
+            "partial": []
           },
           {
             "label": "ウ",
@@ -1239,23 +1175,25 @@
           },
           {
             "label": "オ",
-            "points": 4,
+            "points": 5,
             "partial": [
               {
                 "points": 2,
                 "criterion": "水素・二酸化炭素の分圧と体積の関係式の一方が合っている"
               }
-            ]
+            ],
+            "weightNote": "水素と二酸化炭素の分圧・体積関係をそれぞれ扱う。"
           },
           {
             "label": "カ",
-            "points": 4,
+            "points": 5,
             "partial": [
               {
                 "points": 2,
                 "criterion": "二酸化炭素の液相・気相への分配と全圧の関係を式にしている"
               }
-            ]
+            ],
+            "weightNote": "液相・気相への分配と全圧の関係を併せて表す。"
           }
         ]
       },
@@ -1264,17 +1202,12 @@
         "items": [
           {
             "label": "ア",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "反応に入るイオンの化学式が合っている"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "イ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -1284,7 +1217,7 @@
           },
           {
             "label": "ウ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 2,
@@ -1314,23 +1247,13 @@
           },
           {
             "label": "カ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "錯体 A の化学式が合っている"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "キ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "陽イオンの価数が合っている"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "ク",
@@ -1344,7 +1267,7 @@
           },
           {
             "label": "ケ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -1379,13 +1302,8 @@
           },
           {
             "label": "ウ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "抽出溶媒が水と混ざりにくい必要を示している"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "エ",
@@ -1399,27 +1317,17 @@
           },
           {
             "label": "オ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "有効な検出法を一つ挙げている"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "カ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "元素の質量百分率から原子数比を求めている"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "キ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 2,
@@ -1429,13 +1337,14 @@
           },
           {
             "label": "ク",
-            "points": 3,
+            "points": 5,
             "partial": [
               {
                 "points": 2,
                 "criterion": "油脂 A・B のうち一方の構造式が合っている"
               }
-            ]
+            ],
+            "weightNote": "油脂 A と B の構造式をそれぞれ決定する。"
           }
         ]
       }
@@ -1510,7 +1419,7 @@
           },
           {
             "label": "Ⅱ(3)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 2,
@@ -1520,13 +1429,8 @@
           },
           {
             "label": "Ⅲ",
-            "points": 3,
-            "partial": [
-              {
-                "points": 2,
-                "criterion": "B の1周期あたりの平均速度が重心速度と示している"
-              }
-            ]
+            "points": 2,
+            "partial": []
           }
         ]
       },
@@ -1535,7 +1439,7 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -1555,7 +1459,7 @@
           },
           {
             "label": "Ⅱ(1)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 2,
@@ -1580,12 +1484,12 @@
           },
           {
             "label": "Ⅲ(b)",
-            "points": 3,
+            "points": 2,
             "partial": []
           },
           {
             "label": "Ⅲ(c)",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
@@ -1610,13 +1514,8 @@
           },
           {
             "label": "Ⅰ(2)",
-            "points": 3,
-            "partial": [
-              {
-                "points": 2,
-                "criterion": "直接波・反射波の経路長の片方が合っている"
-              }
-            ]
+            "points": 2,
+            "partial": []
           },
           {
             "label": "Ⅰ(3)",
@@ -1640,13 +1539,14 @@
           },
           {
             "label": "Ⅰ(5)",
-            "points": 3,
+            "points": 5,
             "partial": [
               {
                 "points": 2,
                 "criterion": "二本の節線が軸と交差する位置を求めている"
               }
-            ]
+            ],
+            "weightNote": "節線二本それぞれの軸との交点を、干渉条件から求める。"
           },
           {
             "label": "Ⅱ(1)",
@@ -1660,13 +1560,8 @@
           },
           {
             "label": "Ⅱ(2)",
-            "points": 3,
-            "partial": [
-              {
-                "points": 2,
-                "criterion": "流れがあるときの波長と、最初の節までの距離の関係が合っている"
-              }
-            ]
+            "points": 2,
+            "partial": []
           }
         ]
       }
@@ -1721,7 +1616,7 @@
           },
           {
             "label": "エ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 2,
@@ -1731,13 +1626,8 @@
           },
           {
             "label": "オ",
-            "points": 3,
-            "partial": [
-              {
-                "points": 2,
-                "criterion": "発熱量と温度上昇のうち一方を求めている"
-              }
-            ]
+            "points": 2,
+            "partial": []
           },
           {
             "label": "カ",
@@ -1766,17 +1656,12 @@
         "items": [
           {
             "label": "ア",
-            "points": 3,
-            "partial": [
-              {
-                "points": 2,
-                "criterion": "アンモニウムイオンからアンモニアが発生する部分の反応式が合っている"
-              }
-            ]
+            "points": 2,
+            "partial": []
           },
           {
             "label": "イ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 2,
@@ -1796,7 +1681,7 @@
           },
           {
             "label": "エ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 2,
@@ -1816,13 +1701,8 @@
           },
           {
             "label": "カ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "亜硫酸の酸化またはヨウ素の還元の半反応式が合っている"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "キ",
@@ -1871,12 +1751,12 @@
           },
           {
             "label": "エ",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
             "label": "オ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -1886,7 +1766,7 @@
           },
           {
             "label": "カ",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
@@ -1921,7 +1801,7 @@
           },
           {
             "label": "サ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -2017,13 +1897,8 @@
         "items": [
           {
             "label": "Ⅰ",
-            "points": 3,
-            "partial": [
-              {
-                "points": 2,
-                "criterion": "電場の仕事を運動エネルギーの増加と置いている"
-              }
-            ]
+            "points": 2,
+            "partial": []
           },
           {
             "label": "Ⅱ(1)",
@@ -2037,7 +1912,7 @@
           },
           {
             "label": "Ⅱ(2)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 2,
@@ -2067,7 +1942,7 @@
           },
           {
             "label": "Ⅳ(2)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 2,
@@ -2077,13 +1952,8 @@
           },
           {
             "label": "Ⅳ(3)",
-            "points": 3,
-            "partial": [
-              {
-                "points": 2,
-                "criterion": "偏向に伴い進行方向の速度が増す符号を示している"
-              }
-            ]
+            "points": 2,
+            "partial": []
           }
         ]
       },
@@ -2122,23 +1992,19 @@
           },
           {
             "label": "Ⅲ(1)",
-            "points": 3,
-            "partial": [
-              {
-                "points": 2,
-                "criterion": "気体2の温度と圧力が一定なので体積が一定となることを示している"
-              }
-            ]
+            "points": 2,
+            "partial": []
           },
           {
             "label": "Ⅲ(2)",
-            "points": 4,
+            "points": 5,
             "partial": [
               {
                 "points": 2,
                 "criterion": "気体1の定圧変化で圧力と体積の増分を求めている"
               }
-            ]
+            ],
+            "weightNote": "気体1の定圧変化について圧力と体積の増分をともに求める。"
           },
           {
             "label": "Ⅲ(3)",
@@ -2183,13 +2049,8 @@
           },
           {
             "label": "イ",
-            "points": 3,
-            "partial": [
-              {
-                "points": 2,
-                "criterion": "分子自体の体積が無視できず、自由に動ける体積が減ると述べている"
-              }
-            ]
+            "points": 2,
+            "partial": []
           },
           {
             "label": "ウ",
@@ -2203,17 +2064,12 @@
           },
           {
             "label": "エ",
-            "points": 3,
-            "partial": [
-              {
-                "points": 2,
-                "criterion": "単位格子に含まれる酸素分子数を求めている"
-              }
-            ]
+            "points": 2,
+            "partial": []
           },
           {
             "label": "オ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 2,
@@ -2233,7 +2089,7 @@
           },
           {
             "label": "キ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 2,
@@ -2273,13 +2129,8 @@
           },
           {
             "label": "エ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "陰極・陽極の反応式の片方が合っている"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "オ",
@@ -2298,23 +2149,19 @@
           },
           {
             "label": "キ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "二つの反応式のうち一方で物質量比を求めている"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "ク",
-            "points": 2,
+            "points": 5,
             "partial": [
               {
                 "points": 1,
                 "criterion": "Cu とチオ硫酸ナトリウムの各物質量を W、M、C、V で表している"
               }
-            ]
+            ],
+            "weightNote": "Cu とチオ硫酸ナトリウム双方の物質量を未知量で表す。"
           },
           {
             "label": "ケ",
@@ -2328,13 +2175,8 @@
           },
           {
             "label": "コ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "化学式からモル質量を x と y の式で示している"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "サ",
@@ -2474,73 +2316,74 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
-                "points": 2,
+                "points": 1,
                 "criterion": "半径 r より内側にある地球の質量を求めている"
               }
             ]
           },
           {
             "label": "Ⅰ(2)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
-                "points": 2,
+                "points": 1,
                 "criterion": "中心向きで変位に比例する復元力から角振動数を求めている"
               }
             ]
           },
           {
             "label": "Ⅱ(1)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
-                "points": 2,
+                "points": 1,
                 "criterion": "C を通る二つの時刻を単振動の式で求めている"
               }
             ]
           },
           {
             "label": "Ⅱ(2)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
-                "points": 2,
+                "points": 1,
                 "criterion": "等質量で同じ速さの二球が逆向きに進むとして、運動量保存を示している"
               }
             ]
           },
           {
             "label": "Ⅲ(1)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "衝突直前の二球の速さを C での位置から求めている"
               }
             ]
           },
           {
             "label": "Ⅲ(2)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "衝突直後の重心が C に静止し、そこから単振動すると示している"
               }
             ]
           },
           {
             "label": "Ⅲ(3)",
-            "points": 3,
+            "points": 5,
             "partial": [
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "衝突後の重心運動と重心からの相対運動を分け、相対速度が反発係数で変化すると示している"
               }
-            ]
+            ],
+            "weightNote": "衝突後の重心運動と相対運動を分け、反発係数を用いて長時間後の運動まで判定する。"
           }
         ]
       },
@@ -2549,7 +2392,7 @@
         "items": [
           {
             "label": "Ⅰ",
-            "points": 5,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -2557,21 +2400,13 @@
               },
               {
                 "points": 2,
-                "criterion": "電流と磁場の向きから、円板が接線方向の力を受けると示している"
-              },
-              {
-                "points": 3,
-                "criterion": "円板の回転方向が合っているが、力の向きの根拠がない"
-              },
-              {
-                "points": 4,
-                "criterion": "回転方向と力の向きが合っているが、電流と磁場から力を決める説明が不十分"
+                "criterion": "次のいずれかを満たす。電流と磁場の向きから、円板が接線方向の力を受けると示している／円板の回転方向が合っているが、力の向きの根拠がない／回転方向と力の向きが合っているが、電流と磁場から力を決める説明が不十分"
               }
             ]
           },
           {
             "label": "Ⅱ",
-            "points": 5,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -2583,17 +2418,13 @@
               },
               {
                 "points": 3,
-                "criterion": "検流計を流れる電流の向きが合っているが、根拠がない"
-              },
-              {
-                "points": 4,
-                "criterion": "検流計の電流方向と円板内の起電力の向きが合っているが、磁気力の向きを決める説明が不十分"
+                "criterion": "次のいずれかを満たす。検流計を流れる電流の向きが合っているが、根拠がない／検流計の電流方向と円板内の起電力の向きが合っているが、磁気力の向きを決める説明が不十分"
               }
             ]
           },
           {
             "label": "Ⅲ",
-            "points": 6,
+            "points": 7,
             "partial": [
               {
                 "points": 1,
@@ -2604,32 +2435,34 @@
                 "criterion": "速度に比例する微小区間の起電力、または磁束の時間変化率を正しく立式している"
               },
               {
-                "points": 3,
+                "points": 4,
                 "criterion": "起電力が ωB に比例すると導いているが、係数の算定が不十分"
               },
               {
-                "points": 4,
+                "points": 5,
                 "criterion": "係数まで合っているが、積分または掃く面積から係数を得る説明が不十分"
               }
-            ]
+            ],
+            "weightNote": "半径に応じた速度を起電力に積分し、係数を含む式を導く。"
           },
           {
             "label": "Ⅳ",
-            "points": 4,
+            "points": 6,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "円板の回転で逆向きの起電力が生じると述べている"
               },
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "電池の電圧から逆起電力 bωB を引いた回路の関係を示している"
               },
               {
-                "points": 3,
+                "points": 4,
                 "criterion": "定常時の電流がゼロになる理由を述べているが、立式が不十分"
               }
-            ]
+            ],
+            "weightNote": "逆起電力を回路式に組み込み、定常電流がゼロとなる条件まで結ぶ。"
           }
         ]
       },
@@ -2638,7 +2471,7 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 5,
+            "points": 6,
             "partial": [
               {
                 "points": 1,
@@ -2649,14 +2482,15 @@
                 "criterion": "落下距離 L と通過速度の関係式が合っている"
               },
               {
-                "points": 3,
+                "points": 4,
                 "criterion": "速さかド・ブロイ波長の片方が合っている"
               },
               {
-                "points": 4,
+                "points": 5,
                 "criterion": "通過速度と λ=h/(mv) の関係は正しいが、波長の最終整理に誤りがある"
               }
-            ]
+            ],
+            "weightNote": "落下の運動から速さとド・ブロイ波長の双方を求める。"
           },
           {
             "label": "Ⅰ(2)",
@@ -2696,11 +2530,12 @@
                 "points": 4,
                 "criterion": "グラフの山形と t₀ での最大が合っているが、端の挙動または軸の表示が不十分"
               }
-            ]
+            ],
+            "weightNote": "時刻と通過速度を結び、縞間隔の変化とグラフを決める。"
           },
           {
             "label": "Ⅱ",
-            "points": 6,
+            "points": 5,
             "partial": [
               {
                 "points": 1,
@@ -2718,7 +2553,8 @@
                 "points": 4,
                 "criterion": "選択したグラフは正しく、落下による飛行時間の伸び方の変化を説明しているが、横速度差と縞間隔のつながりが不足している"
               }
-            ]
+            ],
+            "weightNote": "通過後の加速を含む飛行時間から縞間隔の変化を説明しグラフを選ぶ。"
           }
         ]
       }
@@ -2743,13 +2579,8 @@
         "items": [
           {
             "label": "ア",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "長い炭化水素鎖かカルボキシ基の、膜での向きの片方が合っている"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "イ",
@@ -2833,10 +2664,10 @@
           },
           {
             "label": "コ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "解離による全物質量の増加と光の吸収の増加の片方を説明している"
               }
             ]
@@ -2888,23 +2719,18 @@
           },
           {
             "label": "オ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "水酸化アルミニウムの両性を利用してアルミニウムを溶解・分離すると示している"
               }
             ]
           },
           {
             "label": "カ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "水溶液で陰極に水素が発生することを示している"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "キ",
@@ -2953,10 +2779,10 @@
           },
           {
             "label": "イ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "A が酸無水物であると特定している"
               }
             ]
@@ -2983,10 +2809,10 @@
           },
           {
             "label": "オ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "C・D の構造式の片方が合っている"
               }
             ]
@@ -3003,20 +2829,20 @@
           },
           {
             "label": "キ",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
-                "points": 2,
+                "points": 1,
                 "criterion": "分子内または分子間水素結合のうち一方を、該当する構造と沸点差に結びつけている"
               }
             ]
           },
           {
             "label": "ク",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
-                "points": 2,
+                "points": 1,
                 "criterion": "ベンゼン中で安息香酸が二量体を作ると指摘している"
               }
             ]
@@ -3048,10 +2874,10 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
-                "points": 2,
+                "points": 1,
                 "criterion": "恒星と惑星が重心の反対側にあると示している"
               }
             ]
@@ -3108,10 +2934,10 @@
           },
           {
             "label": "Ⅱ(3)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "距離か周期の片方を求めている"
               }
             ]
@@ -3133,10 +2959,10 @@
           },
           {
             "label": "Ⅰ(2)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
-                "points": 2,
+                "points": 1,
                 "criterion": "定常状態でコイルの誘導起電力をゼロと置いている"
               }
             ]
@@ -3163,10 +2989,10 @@
           },
           {
             "label": "Ⅱ(3)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "誘導起電力にランプの電圧とコイルの抵抗による電圧降下を含めている"
               }
             ]
@@ -3295,7 +3121,7 @@
         "items": [
           {
             "label": "ア",
-            "points": 3,
+            "points": 2,
             "partial": []
           },
           {
@@ -3340,10 +3166,10 @@
           },
           {
             "label": "カ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "鉛の酸化で生じた熱から、融点に達するまでに必要な熱量を差し引いている"
               }
             ]
@@ -3355,23 +3181,13 @@
         "items": [
           {
             "label": "ア",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "反応物と生成物が合っているが係数に誤りがある"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "イ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "金属製のるつぼはケイ素に不純物を混ぜるおそれがあることを挙げている"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "ウ",
@@ -3435,20 +3251,20 @@
           },
           {
             "label": "ケ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "沈殿または溶液に残るイオンの片方の分類が合っている"
               }
             ]
           },
           {
             "label": "コ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "酸化アルミニウムまたは酸化鉄の質量を沈殿の操作に即して求めている"
               }
             ]
@@ -3490,10 +3306,10 @@
           },
           {
             "label": "エ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "A・B・C の構造式のうち二つが合っている"
               }
             ]
@@ -3510,10 +3326,10 @@
           },
           {
             "label": "カ",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
-                "points": 2,
+                "points": 1,
                 "criterion": "二重結合の炭素とそれに直接結合する原子が同一平面にあると示している"
               }
             ]
@@ -3551,10 +3367,10 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "糸の左右の張力の成分を、箱を元の位置に戻す力として足している"
               }
             ]
@@ -3601,7 +3417,7 @@
           },
           {
             "label": "Ⅱ(4)",
-            "points": 4,
+            "points": 3,
             "partial": [
               {
                 "points": 2,
@@ -3616,7 +3432,7 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 4,
+            "points": 3,
             "partial": [
               {
                 "points": 2,
@@ -3636,20 +3452,20 @@
           },
           {
             "label": "Ⅰ(3)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "誘導起電力の区間から電流値または時間区間を正しく求めている"
               }
             ]
           },
           {
             "label": "Ⅱ(1)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "電流が流れる輪の数か、輪一つあたりの発熱率の片方を求めている"
               }
             ]
@@ -3666,7 +3482,7 @@
           },
           {
             "label": "Ⅲ",
-            "points": 4,
+            "points": 3,
             "partial": [
               {
                 "points": 2,
@@ -3802,10 +3618,10 @@
           },
           {
             "label": "オ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "酢酸の電離度を用いて濃度と電離平衡の式を立てている"
               }
             ]
@@ -3832,10 +3648,10 @@
           },
           {
             "label": "ク",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
-                "points": 2,
+                "points": 1,
                 "criterion": "いずれか一方の塩について、計算値と表の値を比較できている"
               }
             ]
@@ -3952,20 +3768,20 @@
         "items": [
           {
             "label": "ア",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "二酸化炭素と水の量から、試料に含まれる炭素・水素の量を求めている"
               }
             ]
           },
           {
             "label": "イ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "D・E・F のうち二つの構造式が合っている"
               }
             ]
@@ -3992,23 +3808,18 @@
           },
           {
             "label": "オ",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
-                "points": 2,
+                "points": 1,
                 "criterion": "呈色反応から I が芳香環を持つと判断している"
               }
             ]
           },
           {
             "label": "カ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "黒色沈殿から J が硫黄を含むと判断している"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "キ",
@@ -4043,10 +3854,10 @@
         "items": [
           {
             "label": "Ⅰ",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
-                "points": 2,
+                "points": 1,
                 "criterion": "ばねが自然長になるまでの時間が単振動の4分の1周期と示している"
               }
             ]
@@ -4093,13 +3904,14 @@
           },
           {
             "label": "Ⅳ",
-            "points": 4,
+            "points": 5,
             "partial": [
               {
                 "points": 2,
                 "criterion": "初めに最大の力を加え、その後は力を加えずに等速とする方針を示している"
               }
-            ]
+            ],
+            "weightNote": "最大力を加える時間とその後の運動を比較し、指定条件を満たす方針を選ぶ。"
           }
         ]
       },
@@ -4284,10 +4096,10 @@
           },
           {
             "label": "ウ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "中和熱から氷を全て融かすのに必要な熱を差し引いている"
               }
             ]
@@ -4304,13 +4116,8 @@
           },
           {
             "label": "オ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "氷では水素結合によって隙間の多い構造ができると述べている"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "カ",
@@ -4369,20 +4176,20 @@
           },
           {
             "label": "ウ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "平衡定数の式を使い、三ヨウ化物イオン濃度をヨウ素濃度と結びつけている"
               }
             ]
           },
           {
             "label": "エ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "水層と四塩化炭素層について、ヨウ素の物質収支を立てている"
               }
             ]
@@ -4419,23 +4226,13 @@
           },
           {
             "label": "ク",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "尿素の加水分解で生じる生成物が合っているが係数に誤りがある"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "ケ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "酸化数の変化を使って、一酸化窒素とアンモニアの反応への寄与を示している"
-              }
-            ]
+            "points": 1,
+            "partial": []
           }
         ]
       },
@@ -4444,13 +4241,8 @@
         "items": [
           {
             "label": "ア",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "元素分析値から三元素の原子数比を求めている"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "イ",
@@ -4484,20 +4276,15 @@
           },
           {
             "label": "オ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "アルデヒドを生じる候補の骨格のうち一つを示している"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "カ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "ケトンを生じる候補の骨格のうち一つを示している"
               }
             ]
@@ -4524,10 +4311,10 @@
           },
           {
             "label": "ケ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "還元により異なる向きのヒドロキシ基をもつ生成物ができると示している"
               }
             ]
@@ -4573,13 +4360,8 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "二物体を一体として静止時の力のつり合いを立てた"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰ(2)",
@@ -4633,21 +4415,22 @@
           },
           {
             "label": "Ⅱ(3)",
-            "points": 3,
+            "points": 5,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "再接触時刻・座標・グラフのいずれかが正しい"
               },
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "再接触時刻・座標・グラフのうち二つが正しい"
               }
-            ]
+            ],
+            "weightNote": "再接触時刻・位置に加え、区間ごとの運動を位置グラフに示す。"
           },
           {
             "label": "Ⅱ(4)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -4662,7 +4445,7 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -4672,7 +4455,7 @@
           },
           {
             "label": "Ⅰ(2)",
-            "points": 4,
+            "points": 5,
             "partial": [
               {
                 "points": 1,
@@ -4682,7 +4465,8 @@
                 "points": 2,
                 "criterion": "重力と磁力の向きを正しくとった合力の式を立てた"
               }
-            ]
+            ],
+            "weightNote": "誘導電流を算出したうえで重力・磁力の向きを含む合力式を立てる。"
           },
           {
             "label": "Ⅰ(3)",
@@ -4745,7 +4529,7 @@
           },
           {
             "label": "Ⅱ",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -4795,7 +4579,7 @@
           },
           {
             "label": "Ⅵ(2)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -4830,20 +4614,15 @@
         "items": [
           {
             "label": "Ⅰア",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "鉄イオンの電子配置からK・L・M殻の電子数のうち二つを正しく示した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰイ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "鉄の質量と酸化鉄の質量を化学量論で結び付けた"
               }
             ]
@@ -4860,10 +4639,10 @@
           },
           {
             "label": "Ⅰエ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "必要な反応式を組み合わせて電子を消去した"
               }
             ]
@@ -4890,33 +4669,23 @@
           },
           {
             "label": "Ⅱキ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "アルカンの完全燃焼でO₂の係数を正しくそろえた"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱク",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "燃える前後の結合の種類と本数から燃焼熱の式を立てた"
               }
             ]
           },
           {
             "label": "Ⅱケ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "分解反応のエネルギー関係を燃焼熱と結び付けた"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱコ",
@@ -4945,48 +4714,43 @@
           },
           {
             "label": "Ⅰイ",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
             "label": "Ⅰウ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "H₂S・HS⁻・S²⁻の濃度を全硫化水素量に結び付けた"
               }
             ]
           },
           {
             "label": "Ⅰエ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "CuS・FeSの沈殿条件の一方を正しく示した"
               }
             ]
           },
           {
             "label": "Ⅰオ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "FeSの溶解度積からS²⁻濃度の上限を求めた"
               }
             ]
           },
           {
             "label": "Ⅰカ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "蒸発操作で取り除く成分を正しく特定した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰキ",
@@ -5000,30 +4764,20 @@
           },
           {
             "label": "Ⅱク",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "銅の平均原子量を同位体存在比の加重平均で表した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱケ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "AgとBrの同位体存在比の積で組成の比を表した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱコ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "混合後の銀の同位体比と加えた銀の量の収支を立てた"
               }
             ]
@@ -5035,20 +4789,20 @@
         "items": [
           {
             "label": "Ⅰア",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "実験結果からEのOH基の数と炭素骨格の一方を正しく絞った"
               }
             ]
           },
           {
             "label": "Ⅰイ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "Aについて環状構造と加水分解生成物の制約を反映した"
               }
             ]
@@ -5099,25 +4853,16 @@
           },
           {
             "label": "Ⅱキ",
+            "points": 1,
+            "partial": []
+          },
+          {
+            "label": "Ⅱク",
             "points": 2,
             "partial": [
               {
                 "points": 1,
-                "criterion": "投影式O・Pの一方が正しい"
-              }
-            ]
-          },
-          {
-            "label": "Ⅱク",
-            "points": 3,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "投影式Q・R・Sのうち一つが正しい"
-              },
-              {
-                "points": 2,
-                "criterion": "投影式Q・R・Sのうち二つが正しい"
+                "criterion": "次のいずれかを満たす。投影式Q・R・Sのうち一つが正しい／投影式Q・R・Sのうち二つが正しい"
               }
             ]
           },
@@ -5166,7 +4911,7 @@
         "items": [
           {
             "label": "Ⅰ",
-            "points": 4,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -5175,10 +4920,6 @@
               {
                 "points": 2,
                 "criterion": "垂直抗力が負にならない条件を最高点の速さで表した"
-              },
-              {
-                "points": 3,
-                "criterion": "エネルギー保存で離脱条件を出発高さに結び付けた"
               }
             ]
           },
@@ -5202,7 +4943,8 @@
                 "points": 4,
                 "criterion": "共通速度に離脱しない条件を適用しh₂の不等式まで立てた"
               }
-            ]
+            ],
+            "weightNote": "衝突前の速さ・衝突後の共通速度を求め、離脱条件を高さの不等式にするため。"
           },
           {
             "label": "Ⅲ(1)",
@@ -5224,11 +4966,12 @@
                 "points": 4,
                 "criterion": "Bの速さに離脱条件を適用しh₃の不等式まで立てた"
               }
-            ]
+            ],
+            "weightNote": "運動量保存と反発条件から速度を求め、さらに離脱条件を高さに結び付けるため。"
           },
           {
             "label": "Ⅲ(2)",
-            "points": 6,
+            "points": 7,
             "partial": [
               {
                 "points": 1,
@@ -5239,14 +4982,15 @@
                 "criterion": "R以上の上りで動摩擦の仕事を高さの変化から表した"
               },
               {
-                "points": 3,
+                "points": 4,
                 "criterion": "最高点の高さまたは到達後に静止することとその根拠の一方を正しく示した"
               },
               {
-                "points": 4,
+                "points": 5,
                 "criterion": "最高点の高さを正しく示し、重力の斜面方向成分と最大静止摩擦力を比較した"
               }
-            ]
+            ],
+            "weightNote": "区間別の摩擦仕事、到達する最高点、静止条件までを求めるため。"
           }
         ]
       },
@@ -5255,7 +4999,7 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 4,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -5283,17 +5027,17 @@
           },
           {
             "label": "Ⅰ(3)",
-            "points": 4,
+            "points": 2,
             "partial": [
               {
-                "points": 2,
+                "points": 1,
                 "criterion": "磁力の向きが正しい"
               }
             ]
           },
           {
             "label": "Ⅱ(1)",
-            "points": 4,
+            "points": 5,
             "partial": [
               {
                 "points": 1,
@@ -5303,21 +5047,23 @@
                 "points": 2,
                 "criterion": "誘導起電力を含む回路式に等電位条件を入れた"
               }
-            ]
+            ],
+            "weightNote": "等電位条件を起電力を含む回路式に組み込み、条件を確定するため。"
           },
           {
             "label": "Ⅱ(2)",
-            "points": 4,
+            "points": 6,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "等速時に磁力とその他の力がつり合う条件を立てた"
               },
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "等速時の電流を誘導起電力と関連付けた"
               }
-            ]
+            ],
+            "weightNote": "磁力と他の力のつり合いから、等速条件と電流を結び付けるため。"
           }
         ]
       },
@@ -5378,7 +5124,7 @@
           },
           {
             "label": "Ⅲ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -5402,15 +5148,11 @@
           },
           {
             "label": "Ⅳ(2)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
                 "criterion": "うなりの振動数に2 Hzを代入して速さを解く式を立てた"
-              },
-              {
-                "points": 2,
-                "criterion": "速さの数値は正しいが有効数字を誤った"
               }
             ]
           }
@@ -5798,14 +5540,14 @@
           },
           {
             "label": "Ⅰ(5)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
                 "criterion": "離脱後に水平方向の運動量が保存されると示した"
               },
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "棒が水平の瞬間の二物体の速度を正しく関係付けた"
               }
             ]
@@ -5826,7 +5568,7 @@
           },
           {
             "label": "Ⅱ",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -5841,7 +5583,7 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 4,
+            "points": 3,
             "partial": [
               {
                 "points": 2,
@@ -5851,7 +5593,7 @@
           },
           {
             "label": "Ⅰ(2)",
-            "points": 4,
+            "points": 5,
             "partial": [
               {
                 "points": 1,
@@ -5861,7 +5603,8 @@
                 "points": 2,
                 "criterion": "P1とP2の電位に加え、静電エネルギーと仕事の一方が正しい"
               }
-            ]
+            ],
+            "weightNote": "二点の電位に加え、静電エネルギーと電池の仕事も求めるため。"
           },
           {
             "label": "Ⅰ(3)",
@@ -5879,7 +5622,7 @@
           },
           {
             "label": "Ⅰ(4)",
-            "points": 4,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -5893,7 +5636,7 @@
           },
           {
             "label": "Ⅱ",
-            "points": 4,
+            "points": 5,
             "partial": [
               {
                 "points": 1,
@@ -5903,7 +5646,8 @@
                 "points": 2,
                 "criterion": "最後の二点の電位の一方が正しい"
               }
-            ]
+            ],
+            "weightNote": "切替ごとの電位関係を整理し、最後の二点の電位まで求めるため。"
           }
         ]
       },
@@ -5946,7 +5690,7 @@
           },
           {
             "label": "Ⅱ(1)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -5956,10 +5700,10 @@
           },
           {
             "label": "Ⅱ(2)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "温度低下を判定するための圧力・体積の関係を示した"
               }
             ]
@@ -6454,7 +6198,7 @@
           },
           {
             "label": "Ⅰ(3)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -6474,14 +6218,14 @@
           },
           {
             "label": "Ⅱ(2)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
                 "criterion": "三抵抗回路で枝電流の関係を立てた"
               },
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "PQ間に関係する閉回路の電圧式も立てた"
               }
             ]
@@ -6517,14 +6261,14 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
                 "criterion": "Pから各スリットへの距離を式で表した"
               },
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "距離の平方根を一次近似した"
               }
             ]
@@ -6551,7 +6295,7 @@
           },
           {
             "label": "Ⅱ(2)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -6943,14 +6687,14 @@
           },
           {
             "label": "Ⅰ(2)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
                 "criterion": "小球1・2の速さの一方が正しい"
               },
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "二球間の運動量保存と反発条件を立てた"
               }
             ]
@@ -6967,21 +6711,21 @@
           },
           {
             "label": "Ⅰ(4)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
                 "criterion": "衝突後から再衝突までをばね上の運動と自由運動に分けた"
               },
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "いずれかの区間の時間が正しい"
               }
             ]
           },
           {
             "label": "Ⅱ(1)",
-            "points": 4,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -6995,7 +6739,7 @@
           },
           {
             "label": "Ⅱ(2)",
-            "points": 4,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -7014,7 +6758,7 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -7034,7 +6778,7 @@
           },
           {
             "label": "Ⅰ(3)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -7113,7 +6857,7 @@
           },
           {
             "label": "Ⅱ(1)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -7157,14 +6901,14 @@
           },
           {
             "label": "Ⅲ(2)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
                 "criterion": "境界上の入射点Yを幾何的に特定した"
               },
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "横波がXに届く条件を屈折角で表した"
               }
             ]
@@ -7537,21 +7281,21 @@
           },
           {
             "label": "(3)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
                 "criterion": "単振動の中心と角振動数を正しく示した"
               },
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "振動の位相から点A到達時刻を求める式を立てた"
               }
             ]
           },
           {
             "label": "(4)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -7561,27 +7305,22 @@
           },
           {
             "label": "(5)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
                 "criterion": "初速度の水平・鉛直成分を表した"
               },
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "水平面に達する時刻を正しく表した"
               }
             ]
           },
           {
             "label": "(6)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "sの式にxの指定値を代入し角度を比較できる形にした"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "(7)",
@@ -7644,7 +7383,7 @@
           },
           {
             "label": "Ⅱ(3)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -7654,42 +7393,33 @@
           },
           {
             "label": "Ⅲ(1)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "V1・V2の一方が正しい"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅲ(2)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "二つの電圧の和を使い抵抗の式を立てた"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅲ(3)",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
             "label": "Ⅲ(4)",
-            "points": 3,
+            "points": 5,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "I・V1・V2のうち一つが正しい"
               },
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "I・V1・V2のうち二つが正しい"
               }
-            ]
+            ],
+            "weightNote": "複数の電圧を求めたうえで電流を決定するため。"
           }
         ]
       },
@@ -7698,7 +7428,7 @@
         "items": [
           {
             "label": "(1)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -7708,7 +7438,7 @@
           },
           {
             "label": "(2)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -7732,7 +7462,7 @@
           },
           {
             "label": "(4)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -7742,21 +7472,22 @@
           },
           {
             "label": "(5)",
-            "points": 4,
+            "points": 6,
             "partial": [
               {
-                "points": 1,
+                "points": 2,
                 "criterion": "点光源からスリットへの距離も光路差に入れた"
               },
               {
-                "points": 2,
+                "points": 3,
                 "criterion": "R′の位置を定める光路差条件を立てた"
               }
-            ]
+            ],
+            "weightNote": "光源からの距離差も含めて光路差条件を立て、位置を決めるため。"
           },
           {
             "label": "(6)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -8156,13 +7887,8 @@
           },
           {
             "label": "Ⅱ(1)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "二球を一系として外力を重力だけとした"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱ(2)",
@@ -8196,7 +7922,7 @@
           },
           {
             "label": "Ⅱ(5)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -8225,7 +7951,7 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -8255,7 +7981,7 @@
           },
           {
             "label": "Ⅲ",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -8265,17 +7991,12 @@
           },
           {
             "label": "Ⅳ(1)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "全棒を系として磁力の和を打ち消した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅳ(2)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -8289,12 +8010,12 @@
           },
           {
             "label": "Ⅳ(3)",
-            "points": 3,
+            "points": 4,
             "partial": []
           },
           {
             "label": "Ⅳ(4)",
-            "points": 2,
+            "points": 3,
             "partial": []
           }
         ]
@@ -8304,13 +8025,8 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "静止時の容器に対する浮力・重力のつり合いを立てた"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰ(2)",
@@ -8334,7 +8050,7 @@
           },
           {
             "label": "Ⅱ(2)",
-            "points": 2,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -8344,21 +8060,17 @@
           },
           {
             "label": "Ⅲ(1)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
                 "criterion": "容器全体の浮力と重力のつり合いを立てた"
-              },
-              {
-                "points": 2,
-                "criterion": "気体体積と圧力を深さhに結び付けた"
               }
             ]
           },
           {
             "label": "Ⅲ(2)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -8372,15 +8084,11 @@
           },
           {
             "label": "Ⅳ(1)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
                 "criterion": "圧縮時の気体状態を体積と温度で書いた"
-              },
-              {
-                "points": 2,
-                "criterion": "断熱過程で内部エネルギー変化と仕事を結んだ"
               }
             ]
           },
@@ -8425,13 +8133,8 @@
         "items": [
           {
             "label": "Ⅰア",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "四つの空欄のうち二つ以上が正しい"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰイ",
@@ -8465,7 +8168,7 @@
           },
           {
             "label": "Ⅰオ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -8475,13 +8178,8 @@
           },
           {
             "label": "Ⅱカ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "e・fに入る式の一方が正しい"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱキ",
@@ -8515,7 +8213,7 @@
           },
           {
             "label": "Ⅱコ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -8540,7 +8238,7 @@
           },
           {
             "label": "Ⅰイ",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
@@ -8615,7 +8313,7 @@
           },
           {
             "label": "Ⅱシ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -8650,13 +8348,8 @@
           },
           {
             "label": "Ⅰウ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "反応に不足が生じる原因となる反応を示した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰエ",
@@ -8680,13 +8373,8 @@
           },
           {
             "label": "Ⅰカ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "条件を満たすBの候補構造を一つ以上正しく示した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱキ",
@@ -8700,7 +8388,7 @@
           },
           {
             "label": "Ⅱケ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -8725,7 +8413,7 @@
           },
           {
             "label": "Ⅱシ",
-            "points": 1,
+            "points": 2,
             "partial": []
           }
         ]
@@ -8807,22 +8495,17 @@
           },
           {
             "label": "Ⅱ(3)",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
             "label": "Ⅲ(1)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "小球2が浮き上がる条件をゴムの張力と重力で表した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅲ(2)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -8836,7 +8519,7 @@
           },
           {
             "label": "Ⅲ(3)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -8865,27 +8548,17 @@
           },
           {
             "label": "Ⅰ(2)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "抵抗の消費電力を実効電流で表した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰ(3)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "共振時にリアクタンスの差がゼロとなると示した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰ(4)",
-            "points": 3,
+            "points": 5,
             "partial": [
               {
                 "points": 1,
@@ -8895,7 +8568,8 @@
                 "points": 2,
                 "criterion": "二式から角周波数の差と自己インダクタンスを結び付けた"
               }
-            ]
+            ],
+            "weightNote": "半値の二つの角周波数から差と自己インダクタンスまで求めるため、二条件の整理が必要。"
           },
           {
             "label": "Ⅱ(1)",
@@ -8909,27 +8583,17 @@
           },
           {
             "label": "Ⅱ(2)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "円運動の条件から共振条件を示した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱ(3)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "電場の力の速度方向成分と速度の積を示した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱ(4)",
-            "points": 3,
+            "points": 5,
             "partial": [
               {
                 "points": 1,
@@ -8939,7 +8603,8 @@
                 "points": 2,
                 "criterion": "二周波数の差を質量に結び付けた"
               }
-            ]
+            ],
+            "weightNote": "半値条件と共振条件を結び、周波数差から質量を決める複数段階の導出。"
           }
         ]
       },
@@ -8948,33 +8613,18 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 3,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "振動数と領域Bでの波長の一方が正しい"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰ(2)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "速度と水深・重力加速度の次元から指数を比較した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰ(3)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "Qの位置を鏡像の関係で特定した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰ(4)",
@@ -8992,7 +8642,7 @@
           },
           {
             "label": "Ⅰ(5)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -9006,7 +8656,7 @@
           },
           {
             "label": "Ⅱ(1)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -9026,7 +8676,7 @@
           },
           {
             "label": "Ⅱ(3)",
-            "points": 3,
+            "points": 5,
             "partial": [
               {
                 "points": 1,
@@ -9036,7 +8686,8 @@
                 "points": 2,
                 "criterion": "逆位相を満たす整数条件を示した"
               }
-            ]
+            ],
+            "weightNote": "直接波と反射波の経路差を求め、逆位相の整数条件まで特定する。"
           }
         ]
       }
@@ -9074,7 +8725,7 @@
           },
           {
             "label": "Ⅰイ",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -9084,7 +8735,7 @@
           },
           {
             "label": "Ⅰウ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -9108,13 +8759,8 @@
           },
           {
             "label": "Ⅱオ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "水分子間の水素結合を沸点に結び付けた"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱカ",
@@ -9142,7 +8788,7 @@
           },
           {
             "label": "Ⅱク",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -9175,23 +8821,13 @@
           },
           {
             "label": "Ⅰイ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "単位格子の一辺と隣り合う原子間距離の比を示した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰウ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "ホウ素・窒素と炭素の価電子の配置の違いを示した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰエ",
@@ -9205,7 +8841,7 @@
           },
           {
             "label": "Ⅰオ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -9235,7 +8871,7 @@
           },
           {
             "label": "Ⅱク",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -9264,7 +8900,7 @@
         "items": [
           {
             "label": "Ⅰア",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
@@ -9289,7 +8925,7 @@
           },
           {
             "label": "Ⅰエ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -9304,23 +8940,13 @@
           },
           {
             "label": "Ⅱカ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "二つの空欄の一方が正しい"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱキ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "該当するアミノ酸を一つ以上正しく選んだ"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱク",
@@ -9334,7 +8960,7 @@
           },
           {
             "label": "Ⅱケ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -9344,7 +8970,7 @@
           },
           {
             "label": "Ⅱコ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -9383,17 +9009,12 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "ばねの弾性エネルギーと重力による位置エネルギーを結んだ"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰ(2)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -9435,7 +9056,7 @@
           },
           {
             "label": "Ⅱ(3)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -9463,15 +9084,11 @@
           },
           {
             "label": "Ⅲ(2)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
                 "criterion": "上の積木と下の積木に働く摩擦を区別した"
-              },
-              {
-                "points": 2,
-                "criterion": "着目すべき積木のモーメントの式を立てた"
               }
             ]
           }
@@ -9482,13 +9099,8 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "導体棒が磁場を横切るときの誘導起電力を求めた"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰ(2)",
@@ -9540,7 +9152,7 @@
           },
           {
             "label": "Ⅱ(3)",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
@@ -9565,7 +9177,7 @@
           },
           {
             "label": "Ⅲ(3)",
-            "points": 2,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -9580,7 +9192,7 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -9590,7 +9202,7 @@
           },
           {
             "label": "Ⅰ(2)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -9600,7 +9212,7 @@
           },
           {
             "label": "Ⅱ",
-            "points": 4,
+            "points": 5,
             "partial": [
               {
                 "points": 1,
@@ -9610,11 +9222,12 @@
                 "points": 2,
                 "criterion": "弁を開いた後の物質量と体積の保存を圧力算出に用いた"
               }
-            ]
+            ],
+            "weightNote": "弁を開く前後の状態と物質量・体積保存を順に用いて圧力を求める。"
           },
           {
             "label": "Ⅲ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -9628,7 +9241,7 @@
           },
           {
             "label": "Ⅳ(1)",
-            "points": 4,
+            "points": 5,
             "partial": [
               {
                 "points": 1,
@@ -9638,11 +9251,12 @@
                 "points": 2,
                 "criterion": "A・B間の仕事の相殺を利用した"
               }
-            ]
+            ],
+            "weightNote": "気体A・Bそれぞれの内部エネルギー変化を出し、仕事の相殺も使う。"
           },
           {
             "label": "Ⅳ(2)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -9685,7 +9299,7 @@
         "items": [
           {
             "label": "ア",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -9695,7 +9309,7 @@
           },
           {
             "label": "イ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -9709,7 +9323,7 @@
           },
           {
             "label": "ウ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -9723,7 +9337,7 @@
           },
           {
             "label": "エ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -9751,27 +9365,18 @@
           },
           {
             "label": "カ",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
                 "criterion": "窒素含有率と平均分子量を用いて一分子中のNの数の式を立てた"
-              },
-              {
-                "points": 2,
-                "criterion": "窒素原子数の数値は正しいが有効数字を誤った"
               }
             ]
           },
           {
             "label": "キ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "高分子中の親水性基と水の相互作用に触れた"
-              }
-            ]
+            "points": 1,
+            "partial": []
           }
         ]
       },
@@ -9785,7 +9390,7 @@
           },
           {
             "label": "Ⅰア(2)",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
@@ -9825,13 +9430,8 @@
           },
           {
             "label": "Ⅱカ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "該当する窒素酸化物の酸化数を一つ以上正しく求めた"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱキ",
@@ -9840,7 +9440,7 @@
           },
           {
             "label": "Ⅱク",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -9860,7 +9460,7 @@
           },
           {
             "label": "Ⅱコ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -9895,7 +9495,7 @@
           },
           {
             "label": "Ⅰウ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -9909,7 +9509,7 @@
           },
           {
             "label": "Ⅱエ",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -9919,13 +9519,8 @@
           },
           {
             "label": "Ⅱオ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "触媒の有無で反応速度または平衡時の生成量がどう変わるかを一方正しく示した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱカ",
@@ -9943,7 +9538,7 @@
           },
           {
             "label": "Ⅱキ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -9976,7 +9571,7 @@
         "url": "https://xn--uor96jk2b0z7i.net/?p=3027"
       }
     ],
-    "notes": "参考資料の設問構成と配点案を確認し、小問間の差を抑える方式で再配分しました。",
+    "notes": "参考資料の設問構成と配点案を確認し、解答の数と必要な手順を踏まえて再配分しました。",
     "questions": [
       {
         "label": "第1問",
@@ -9997,13 +9592,8 @@
           },
           {
             "label": "Ⅰ(2)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "水平運動量保存から台と小球の速度を関係づけた"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰ(3)",
@@ -10017,7 +9607,7 @@
           },
           {
             "label": "Ⅰ(4)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -10031,17 +9621,12 @@
           },
           {
             "label": "Ⅱ(1)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "台の座標系で重力と慣性力の合力を求めた"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱ(2)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -10079,13 +9664,8 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 3,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "片側の金属板がつくる電場を求めた"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰ(2)",
@@ -10099,7 +9679,7 @@
           },
           {
             "label": "Ⅰ(3)",
-            "points": 3,
+            "points": 5,
             "partial": [
               {
                 "points": 1,
@@ -10109,7 +9689,8 @@
                 "points": 2,
                 "criterion": "静電気力の一次の変化を求めた"
               }
-            ]
+            ],
+            "weightNote": "変位後の力の式から一次の変化まで求める必要がある。"
           },
           {
             "label": "Ⅱ(1)",
@@ -10123,7 +9704,7 @@
           },
           {
             "label": "Ⅱ(2)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -10151,15 +9732,11 @@
           },
           {
             "label": "Ⅱ(4)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
                 "criterion": "単振動の運動方程式を立てた"
-              },
-              {
-                "points": 2,
-                "criterion": "復元力の係数と質量から角振動数を求めた"
               }
             ]
           }
@@ -10180,17 +9757,12 @@
           },
           {
             "label": "Ⅱ(1)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "液体の体積保存を式で表した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱ(2)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -10281,24 +9853,24 @@
         "url": "https://www.zkai.co.jp/todai-exam/bunseki/kagaku-2018/"
       }
     ],
-    "notes": "問題冊子と講評で設問を確認し、小問間の差を抑える方式で配分しました。",
+    "notes": "問題冊子と講評で設問を確認し、解答の数と必要な手順を踏まえて配分しました。",
     "questions": [
       {
         "label": "第1問",
         "items": [
           {
             "label": "ア",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
             "label": "イ",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
             "label": "ウ",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
@@ -10313,7 +9885,7 @@
           },
           {
             "label": "オ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -10333,7 +9905,7 @@
           },
           {
             "label": "キ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -10343,7 +9915,7 @@
           },
           {
             "label": "ク",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -10353,7 +9925,7 @@
           },
           {
             "label": "ケ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -10363,13 +9935,8 @@
           },
           {
             "label": "コ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "環状ジペプチドの骨格が正しい"
-              }
-            ]
+            "points": 1,
+            "partial": []
           }
         ]
       },
@@ -10398,13 +9965,8 @@
           },
           {
             "label": "ウ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "融点が最も高い化合物またはイオン間の引力による理由の一方が正しい"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "エ",
@@ -10428,12 +9990,12 @@
           },
           {
             "label": "カ",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
             "label": "キ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -10457,7 +10019,7 @@
           },
           {
             "label": "ケ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -10476,14 +10038,9 @@
         "items": [
           {
             "label": "Ⅰ ア",
-            "points": 2,
+            "points": 1,
             "section": 1,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "反応前後の物質量または電離の関係を立式した"
-              }
-            ]
+            "partial": []
           },
           {
             "label": "Ⅰ イ",
@@ -10498,7 +10055,7 @@
           },
           {
             "label": "Ⅰ ウ",
-            "points": 2,
+            "points": 3,
             "section": 1,
             "partial": [
               {
@@ -10537,7 +10094,7 @@
           },
           {
             "label": "Ⅱ キ",
-            "points": 2,
+            "points": 1,
             "section": 2,
             "partial": []
           },
@@ -10565,7 +10122,7 @@
           },
           {
             "label": "Ⅱ コ",
-            "points": 3,
+            "points": 4,
             "section": 2,
             "partial": [
               {
@@ -10599,7 +10156,7 @@
         "url": "https://xn--uor96jk2b0z7i.net/?p=3572"
       }
     ],
-    "notes": "参考資料の設問構成と配点案を確認し、小問間の差を抑える方式で再配分しました。",
+    "notes": "各設問の要求数と、解答に必要な独立した立式・推論段階に応じて配点。",
     "questions": [
       {
         "label": "第1問",
@@ -10610,11 +10167,15 @@
             "partial": [
               {
                 "points": 1,
-                "criterion": "時刻t₁の台車の速度を求めた"
+                "criterion": "加速区間ごとの台車の速度を扱う式を立てた。"
               },
               {
                 "points": 2,
-                "criterion": "次の区間への速度のつながりを正しく扱った"
+                "criterion": "時刻 t₁ の速度か、全区間の移動距離の一方を正しく求めた。"
+              },
+              {
+                "points": 3,
+                "criterion": "時刻 t₁ の速度が正しく、各区間の移動距離を合わせる式も正しい。"
               }
             ]
           },
@@ -10638,7 +10199,7 @@
           },
           {
             "label": "Ⅰ(3)",
-            "points": 4,
+            "points": 5,
             "partial": [
               {
                 "points": 1,
@@ -10652,35 +10213,40 @@
                 "points": 3,
                 "criterion": "切り替え時の位置と速度を求めた"
               }
-            ]
+            ],
+            "weightNote": "切替時点の位置・速度から、後続区間の運動までつなぐ。"
           },
           {
             "label": "Ⅱ(1)",
-            "points": 4,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "重力か慣性力の棒に垂直な成分を符号込みで求めた"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱ(2)",
-            "points": 4,
+            "points": 6,
             "partial": [
               {
                 "points": 1,
-                "criterion": "台車の加速中のつり合い条件を立てた"
+                "criterion": "上の内訳で1点分の解答が正しい。"
               },
               {
                 "points": 2,
-                "criterion": "前半の半周期の条件を立てた"
+                "criterion": "上の内訳で2点分の解答が正しい。"
               },
               {
                 "points": 3,
-                "criterion": "後半の半周期の条件を立てた"
+                "criterion": "上の内訳で3点分の解答が正しい。"
+              },
+              {
+                "points": 4,
+                "criterion": "上の内訳で4点分の解答が正しい。"
+              },
+              {
+                "points": 5,
+                "criterion": "上の内訳で5点分の解答が正しい。"
               }
-            ]
+            ],
+            "weightNote": "二つの半周期の運動を扱う。ア・イとエ・オはそれぞれ両方正解で1点。ウと i・ii・iii は各1点。"
           }
         ]
       },
@@ -10689,7 +10255,7 @@
         "items": [
           {
             "label": "Ⅰ",
-            "points": 4,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -10699,7 +10265,7 @@
           },
           {
             "label": "Ⅱ(1)",
-            "points": 4,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -10708,16 +10274,12 @@
               {
                 "points": 2,
                 "criterion": "全体の電流を求めた"
-              },
-              {
-                "points": 3,
-                "criterion": "素子1個にかかる電圧を求めた"
               }
             ]
           },
           {
             "label": "Ⅱ(2)",
-            "points": 4,
+            "points": 5,
             "partial": [
               {
                 "points": 1,
@@ -10731,11 +10293,12 @@
                 "points": 3,
                 "criterion": "保存する電荷・移動する電荷を区別した"
               }
-            ]
+            ],
+            "weightNote": "初期電荷の分配から、放電後の電荷と発熱分配を求める。"
           },
           {
             "label": "Ⅱ(3)",
-            "points": 4,
+            "points": 5,
             "partial": [
               {
                 "points": 1,
@@ -10749,11 +10312,12 @@
                 "points": 3,
                 "criterion": "2成分を加えて電源電流を表した"
               }
-            ]
+            ],
+            "weightNote": "抵抗・コンデンサー電流の位相を扱い、電源電流を合成する。"
           },
           {
             "label": "Ⅲ",
-            "points": 4,
+            "points": 5,
             "partial": [
               {
                 "points": 1,
@@ -10767,7 +10331,8 @@
                 "points": 3,
                 "criterion": "誘電率と抵抗率のうち一方を得た"
               }
-            ]
+            ],
+            "weightNote": "無電流条件から二つの平衡式を立て、媒質の値まで導く。"
           }
         ]
       },
@@ -10825,13 +10390,8 @@
           },
           {
             "label": "Ⅱ(1)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "平面極限として曲率の項を消した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱ(2)",
@@ -10859,7 +10419,7 @@
           },
           {
             "label": "Ⅱ(4)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -10884,7 +10444,7 @@
         "url": "https://www.zkai.co.jp/todai-exam/bunseki/kagaku-2019/"
       }
     ],
-    "notes": "問題冊子と講評で設問を確認し、小問間の差を抑える方式で配分しました。",
+    "notes": "各設問の要求数と、解答に必要な独立した立式・推論段階に応じて配点。",
     "questions": [
       {
         "label": "第1問",
@@ -10901,12 +10461,12 @@
           },
           {
             "label": "イ",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
             "label": "ウ",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
@@ -10955,7 +10515,7 @@
           },
           {
             "label": "ク",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -10965,7 +10525,7 @@
           },
           {
             "label": "ケ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -10995,7 +10555,7 @@
           },
           {
             "label": "Ⅰ イ",
-            "points": 2,
+            "points": 1,
             "section": 1,
             "partial": []
           },
@@ -11023,7 +10583,7 @@
           },
           {
             "label": "Ⅰ オ",
-            "points": 2,
+            "points": 3,
             "section": 1,
             "partial": [
               {
@@ -11216,7 +10776,7 @@
         "url": "https://torisetudy.com/?p=1381"
       }
     ],
-    "notes": "参考資料の設問構成と配点案を確認し、小問間の差を抑える方式で再配分しました。",
+    "notes": "各設問の要求数と、解答に必要な独立した立式・推論段階に応じて配点。",
     "questions": [
       {
         "label": "第1問",
@@ -11253,27 +10813,17 @@
           },
           {
             "label": "Ⅰ(2)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "力と加速度を運動方程式で関係づけた"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰ(3)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "2つの円弧の間で力がした仕事が等しいと示した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱ(1)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -11303,7 +10853,7 @@
           },
           {
             "label": "Ⅲ(2)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -11398,18 +10948,13 @@
           },
           {
             "label": "Ⅱ ケ",
-            "points": 1,
+            "points": 2,
             "partial": []
           },
           {
             "label": "Ⅲ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "2つの導体棒の到達速さの比が正しい"
-              }
-            ]
+            "points": 1,
+            "partial": []
           }
         ]
       },
@@ -11418,43 +10963,23 @@
         "items": [
           {
             "label": "Ⅰ W₁",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "操作①が定圧であることを使い、圧力と体積変化の積を立式"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰ W₂",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "操作②の温度一定の条件を仕事の式に反映した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰ W₃",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "操作③での圧力と体積変化を正しく対応させた"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱ(1)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "単原子理想気体の内部エネルギーを温度で表した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱ(2)",
@@ -11478,7 +11003,7 @@
           },
           {
             "label": "Ⅲ(1)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -11488,7 +11013,7 @@
           },
           {
             "label": "Ⅲ(2)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -11498,7 +11023,7 @@
           },
           {
             "label": "Ⅲ(3)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -11508,7 +11033,7 @@
           },
           {
             "label": "Ⅲ(4)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -11533,7 +11058,7 @@
         "url": "https://www.zkai.co.jp/todai-exam/bunseki/kagaku-2020/"
       }
     ],
-    "notes": "問題冊子と講評で設問を確認し、小問間の差を抑える方式で配分しました。",
+    "notes": "各設問の要求数と、解答に必要な独立した立式・推論段階に応じて配点。",
     "questions": [
       {
         "label": "第1問",
@@ -11713,14 +11238,9 @@
           },
           {
             "label": "Ⅱ ク",
-            "points": 2,
+            "points": 1,
             "section": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "直線形・折れ線形の判定で、非共有電子対を考慮し、候補の過半を正しく選んだ"
-              }
-            ]
+            "partial": []
           },
           {
             "label": "Ⅱ ケ",
@@ -11735,7 +11255,7 @@
           },
           {
             "label": "Ⅱ コ",
-            "points": 2,
+            "points": 3,
             "section": 2,
             "partial": [
               {
@@ -11751,7 +11271,7 @@
         "items": [
           {
             "label": "Ⅰ ア",
-            "points": 2,
+            "points": 3,
             "section": 1,
             "partial": [
               {
@@ -11795,7 +11315,7 @@
           },
           {
             "label": "Ⅰ オ",
-            "points": 2,
+            "points": 1,
             "section": 1,
             "partial": []
           },
@@ -11874,7 +11394,7 @@
         "url": "https://torisetudy.com/?p=2078"
       }
     ],
-    "notes": "参考資料の設問構成と配点案を確認し、小問間の差を抑える方式で再配分しました。",
+    "notes": "各設問の要求数と、解答に必要な独立した立式・推論段階に応じて配点。",
     "questions": [
       {
         "label": "第1問",
@@ -11901,13 +11421,8 @@
           },
           {
             "label": "Ⅰ ウ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "求める速度の成分または向きを円の接線から正しく定めた"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱ(1)",
@@ -11951,7 +11466,7 @@
           },
           {
             "label": "Ⅲ(3)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -12006,13 +11521,8 @@
           },
           {
             "label": "Ⅰ(3)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "電圧一定の条件を示した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱ(1)",
@@ -12026,13 +11536,8 @@
           },
           {
             "label": "Ⅱ(2)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "切替前の電荷を正しく整理した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅲ(1)",
@@ -12046,7 +11551,7 @@
           },
           {
             "label": "Ⅲ(2)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -12056,7 +11561,7 @@
           },
           {
             "label": "Ⅲ(3)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -12151,7 +11656,7 @@
           },
           {
             "label": "Ⅲ(1)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -12161,13 +11666,8 @@
           },
           {
             "label": "Ⅲ(2)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "左右の光による力の違いを、小角近似を使って正しく立式"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅲ(3)",
@@ -12195,14 +11695,14 @@
         "url": "https://www.oshu-juku.jp/valuable_info/valuable_info_38417/"
       }
     ],
-    "notes": "問題冊子と講評で設問を確認し、小問間の差を抑える方式で配分しました。",
+    "notes": "各設問の要求数と、解答に必要な独立した立式・推論段階に応じて配点。",
     "questions": [
       {
         "label": "第1問",
         "items": [
           {
             "label": "Ⅰ ア",
-            "points": 2,
+            "points": 3,
             "section": 1,
             "partial": [
               {
@@ -12242,14 +11742,9 @@
           },
           {
             "label": "Ⅰ カ",
-            "points": 2,
+            "points": 1,
             "section": 1,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "空欄a〜cのうち2個が正しい"
-              }
-            ]
+            "partial": []
           },
           {
             "label": "Ⅱ キ",
@@ -12259,14 +11754,9 @@
           },
           {
             "label": "Ⅱ ク",
-            "points": 2,
+            "points": 1,
             "section": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "還元生成物と塩化スズを正しく式に含めた"
-              }
-            ]
+            "partial": []
           },
           {
             "label": "Ⅱ ケ",
@@ -12292,7 +11782,7 @@
           },
           {
             "label": "Ⅱ サ",
-            "points": 2,
+            "points": 3,
             "section": 2,
             "partial": [
               {
@@ -12387,18 +11877,13 @@
           },
           {
             "label": "Ⅱ コ",
-            "points": 2,
+            "points": 1,
             "section": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "過酸化水素と水の熱化学方程式のうち一方が正しい"
-              }
-            ]
+            "partial": []
           },
           {
             "label": "Ⅱ サ",
-            "points": 2,
+            "points": 3,
             "section": 2,
             "partial": [
               {
@@ -12544,14 +12029,14 @@
         "url": "https://torisetudy.com/?p=2437"
       }
     ],
-    "notes": "参考資料の設問構成と配点案を確認し、小問間の差を抑える方式で再配分しました。",
+    "notes": "各設問の要求数と、解答に必要な独立した立式・推論段階に応じて配点。",
     "questions": [
       {
         "label": "第1問",
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -12575,15 +12060,11 @@
           },
           {
             "label": "Ⅱ(1)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
                 "criterion": "地球と月について重心回りの円運動を立式"
-              },
-              {
-                "points": 2,
-                "criterion": "軌道半径の比を正しく求めた"
               }
             ]
           },
@@ -12599,7 +12080,7 @@
           },
           {
             "label": "Ⅱ(3)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -12609,7 +12090,7 @@
           },
           {
             "label": "Ⅱ(4)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -12682,13 +12163,8 @@
           },
           {
             "label": "Ⅱ(3)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "ダイオードが逆方向となり電流が流れないことを示した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱ(4)",
@@ -12717,7 +12193,7 @@
           },
           {
             "label": "Ⅲ(2)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -12732,7 +12208,7 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -12746,7 +12222,7 @@
           },
           {
             "label": "Ⅰ(2)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -12756,7 +12232,7 @@
           },
           {
             "label": "Ⅰ(3)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -12770,7 +12246,7 @@
           },
           {
             "label": "Ⅰ(4)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -12780,23 +12256,13 @@
           },
           {
             "label": "Ⅱ(1)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "ピストンが気体にする仕事を微小変化で表した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱ(2)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "状態方程式を用いて圧力の微小変化を立式"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅲ(1)",
@@ -12839,7 +12305,7 @@
         "url": "https://www2.sundai.ac.jp/study-group/sundai-todai-medical/files/2022-07/2022-07-chemistry.pdf"
       }
     ],
-    "notes": "駿台の再現答案採点を設問と中問の確認に使用し、Ⅰ・Ⅱの合計を保って小問間の点差を抑えました。",
+    "notes": "各設問の要求数と、解答に必要な独立した立式・推論段階に応じて配点。",
     "questions": [
       {
         "label": "第1問",
@@ -12863,18 +12329,13 @@
           },
           {
             "label": "Ⅰ ウ",
-            "points": 2,
+            "points": 1,
             "section": 1,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "融点が低い方と分子の形状による理由のうち一方が正しい"
-              }
-            ]
+            "partial": []
           },
           {
             "label": "Ⅰ エ",
-            "points": 2,
+            "points": 3,
             "section": 1,
             "partial": [
               {
@@ -12896,7 +12357,7 @@
           },
           {
             "label": "Ⅱ カ",
-            "points": 3,
+            "points": 2,
             "section": 2,
             "partial": [
               {
@@ -12907,7 +12368,7 @@
           },
           {
             "label": "Ⅱ キ",
-            "points": 3,
+            "points": 4,
             "section": 2,
             "partial": [
               {
@@ -12960,7 +12421,7 @@
           },
           {
             "label": "Ⅰ イ",
-            "points": 2,
+            "points": 3,
             "section": 1,
             "partial": [
               {
@@ -12971,24 +12432,19 @@
           },
           {
             "label": "Ⅰ ウ",
-            "points": 2,
+            "points": 1,
             "section": 1,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "吸熱・発熱の判定または熱量の大きさの一方が正しい"
-              }
-            ]
+            "partial": []
           },
           {
             "label": "Ⅰ エ",
-            "points": 2,
+            "points": 1,
             "section": 1,
             "partial": []
           },
           {
             "label": "Ⅰ オ",
-            "points": 2,
+            "points": 3,
             "section": 1,
             "partial": [
               {
@@ -13010,7 +12466,7 @@
           },
           {
             "label": "Ⅱ キ",
-            "points": 2,
+            "points": 1,
             "section": 2,
             "partial": []
           },
@@ -13027,7 +12483,7 @@
           },
           {
             "label": "Ⅱ ケ",
-            "points": 2,
+            "points": 3,
             "section": 2,
             "partial": [
               {
@@ -13105,18 +12561,13 @@
           },
           {
             "label": "Ⅱ キ",
-            "points": 2,
+            "points": 1,
             "section": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "空欄dが正しい、または空欄e・fが両方正しい"
-              }
-            ]
+            "partial": []
           },
           {
             "label": "Ⅱ ク",
-            "points": 2,
+            "points": 3,
             "section": 2,
             "partial": [
               {
@@ -13184,36 +12635,28 @@
         "url": "https://torisetudy.com/?p=4374"
       }
     ],
-    "notes": "参考資料の設問構成と配点案を確認し、小問間の差を抑える方式で再配分しました。",
+    "notes": "設問ごとの独立した答案要求数と、式・構造決定に必要な作業量に応じて配点。",
     "questions": [
       {
         "label": "第1問",
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
-                "criterion": "向心力と磁場によるローレンツ力を等置した"
-              },
-              {
-                "points": 2,
-                "criterion": "円軌道の半径を図の位置関係から定めた"
+                "criterion": "次のいずれかを満たす。向心力と磁場によるローレンツ力を等置した／円軌道の半径を図の位置関係から定めた"
               }
             ]
           },
           {
             "label": "Ⅰ(2)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
-                "criterion": "円運動の周期を求めた"
-              },
-              {
-                "points": 2,
-                "criterion": "小窓に至る時間と半減期を関係づけた"
+                "criterion": "次のいずれかを満たす。円運動の周期を求めた／小窓に至る時間と半減期を関係づけた"
               }
             ]
           },
@@ -13237,25 +12680,34 @@
           },
           {
             "label": "Ⅱ(1)",
-            "points": 4,
+            "points": 6,
             "partial": [
               {
                 "points": 1,
-                "criterion": "空欄6個のうち1個が正しい"
+                "criterion": "空欄ア～カのうち1個が正しい"
               },
               {
                 "points": 2,
-                "criterion": "空欄6個のうち2個が正しい"
+                "criterion": "空欄ア～カのうち2個が正しい"
               },
               {
                 "points": 3,
-                "criterion": "空欄6個のうち3個が正しい"
+                "criterion": "空欄ア～カのうち3個が正しい"
+              },
+              {
+                "points": 4,
+                "criterion": "空欄ア～カのうち4個が正しい"
+              },
+              {
+                "points": 5,
+                "criterion": "空欄ア～カのうち5個が正しい"
               }
-            ]
+            ],
+            "weightNote": "空欄ア～カの6式をそれぞれ独立に求める設問なので、1式につき1点とした。"
           },
           {
             "label": "Ⅱ(2)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -13265,7 +12717,7 @@
           },
           {
             "label": "Ⅱ(3)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -13280,23 +12732,13 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 3,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "磁場中の導線に生じる動起電力を正しく立式"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰ(2)",
-            "points": 3,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "波長と振動数の関係を用いて波数を表した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰ(3)",
@@ -13314,7 +12756,7 @@
           },
           {
             "label": "Ⅰ(4)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -13348,7 +12790,7 @@
           },
           {
             "label": "Ⅱ(2)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -13358,7 +12800,7 @@
           },
           {
             "label": "Ⅱ(3)",
-            "points": 2,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -13387,15 +12829,11 @@
           },
           {
             "label": "Ⅰ(2)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
-                "criterion": "風船の表面積の微小変化を立式"
-              },
-              {
-                "points": 2,
-                "criterion": "表面積の微小変化を求めた"
+                "criterion": "次のいずれかを満たす。風船の表面積の微小変化を立式／表面積の微小変化を求めた"
               }
             ]
           },
@@ -13459,7 +12897,7 @@
           },
           {
             "label": "Ⅲ(3)",
-            "points": 2,
+            "points": 3,
             "partial": []
           }
         ]
@@ -13487,14 +12925,14 @@
         "url": "https://www2.sundai.ac.jp/study-group/sundai-todai-2023/archives/files/2023-chemistry.pdf"
       }
     ],
-    "notes": "駿台の再現答案採点を設問と中問の確認に使用し、Ⅰ・Ⅱの合計を保って小問間の点差を抑えました。",
+    "notes": "設問ごとの独立した答案要求数と、式・構造決定に必要な作業量に応じて配点。",
     "questions": [
       {
         "label": "第1問",
         "items": [
           {
             "label": "Ⅰ ア",
-            "points": 2,
+            "points": 1,
             "section": 1,
             "partial": []
           },
@@ -13511,7 +12949,7 @@
           },
           {
             "label": "Ⅰ ウ",
-            "points": 2,
+            "points": 1,
             "section": 1,
             "partial": []
           },
@@ -13528,24 +12966,25 @@
           },
           {
             "label": "Ⅰ オ",
-            "points": 2,
+            "points": 4,
             "section": 1,
             "partial": [
               {
                 "points": 1,
                 "criterion": "オゾン分解と酸化処理の結果を用いて、化合物Aの主な骨格または置換位置を正しく決めた"
               }
-            ]
+            ],
+            "weightNote": "実験1～8を合わせて化合物Aの構造式を決定する最終設問で、他の構造同定より統合する情報が多いため4点とした。"
           },
           {
             "label": "Ⅱ カ",
-            "points": 2,
+            "points": 1,
             "section": 2,
             "partial": []
           },
           {
             "label": "Ⅱ キ",
-            "points": 2,
+            "points": 1,
             "section": 2,
             "partial": []
           },
@@ -13557,7 +12996,7 @@
           },
           {
             "label": "Ⅱ ケ",
-            "points": 2,
+            "points": 3,
             "section": 2,
             "partial": [
               {
@@ -13579,7 +13018,7 @@
           },
           {
             "label": "Ⅱ サ",
-            "points": 1,
+            "points": 2,
             "section": 2,
             "partial": []
           }
@@ -13645,7 +13084,7 @@
           },
           {
             "label": "Ⅱ カ",
-            "points": 2,
+            "points": 3,
             "section": 2,
             "partial": [
               {
@@ -13656,24 +13095,25 @@
           },
           {
             "label": "Ⅱ キ",
-            "points": 2,
+            "points": 1,
             "section": 2,
             "partial": []
           },
           {
             "label": "Ⅱ ク",
-            "points": 2,
+            "points": 3,
             "section": 2,
             "partial": [
               {
                 "points": 1,
                 "criterion": "3段階と全体の反応式のうち1本が正しい"
               }
-            ]
+            ],
+            "weightNote": "TiCl4生成、TiCl4還元、MgCl2溶融塩電解の3式に加え、全体反応式も独立に記述するため4点とした。"
           },
           {
             "label": "Ⅱ ケ",
-            "points": 2,
+            "points": 1,
             "section": 2,
             "partial": []
           },
@@ -13695,18 +13135,13 @@
         "items": [
           {
             "label": "Ⅰ ア",
-            "points": 2,
+            "points": 1,
             "section": 1,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "a・b、c・d、eの3組のうち1組が正しい"
-              }
-            ]
+            "partial": []
           },
           {
             "label": "Ⅰ イ",
-            "points": 2,
+            "points": 3,
             "section": 1,
             "partial": [
               {
@@ -13717,7 +13152,7 @@
           },
           {
             "label": "Ⅰ ウ",
-            "points": 2,
+            "points": 1,
             "section": 1,
             "partial": []
           },
@@ -13734,24 +13169,19 @@
           },
           {
             "label": "Ⅰ オ",
-            "points": 1,
+            "points": 2,
             "section": 1,
             "partial": []
           },
           {
             "label": "Ⅱ カ",
-            "points": 2,
+            "points": 1,
             "section": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "空欄hの語句または図に基づく理由の一方が正しい"
-              }
-            ]
+            "partial": []
           },
           {
             "label": "Ⅱ キ",
-            "points": 1,
+            "points": 2,
             "section": 2,
             "partial": []
           },
@@ -13779,18 +13209,13 @@
           },
           {
             "label": "Ⅱ コ",
-            "points": 2,
+            "points": 1,
             "section": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "数値の大小の判定かその理由の一方が正しい"
-              }
-            ]
+            "partial": []
           },
           {
             "label": "Ⅱ サ",
-            "points": 2,
+            "points": 3,
             "section": 2,
             "partial": [
               {
@@ -13824,7 +13249,7 @@
         "url": "https://todai.info/juken/data/2024/kaiji_6.php#haiten"
       }
     ],
-    "notes": "参考資料の設問構成と配点案を確認し、小問間の差を抑える方式で再配分しました。",
+    "notes": "設問ごとに独立して求める結果の数と、立式・構造決定・計算に必要な作業量を基準に配点。",
     "questions": [
       {
         "label": "第1問",
@@ -13851,13 +13276,8 @@
           },
           {
             "label": "Ⅱ(1)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "物体とベルトの相対速度から動摩擦の向きを正しく決めた"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱ(2)",
@@ -13871,13 +13291,8 @@
           },
           {
             "label": "Ⅲ(1)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "物体Bに作用する力のつり合いを立式"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅲ(2)",
@@ -13891,7 +13306,7 @@
           },
           {
             "label": "Ⅲ(3)",
-            "points": 2,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -13901,7 +13316,7 @@
           },
           {
             "label": "Ⅲ(4)",
-            "points": 2,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -13911,23 +13326,13 @@
           },
           {
             "label": "Ⅲ(5)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "時刻t₁以降のBの単振動の初期条件を決めた"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅲ(6)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "物体Aに必要な摩擦力と最大静止摩擦力を比較した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           }
         ]
       },
@@ -13936,23 +13341,13 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "板と誘電体の境界での電場を正しく求めた"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰ(2)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "スイッチを閉じたときの電極の電位の条件を正しく式にした"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰ(3)",
@@ -14004,7 +13399,7 @@
           },
           {
             "label": "Ⅱ(3)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -14018,7 +13413,7 @@
           },
           {
             "label": "Ⅱ(4)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -14037,33 +13432,18 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "音波の移動距離を発生時刻t₁における音源の位置から求めた"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰ(2)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "連続する波面の到達時刻の差を立式"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰ(3)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "反射波が音源に戻るまでの経路長と移動時間を関係づけた"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰ(4)",
@@ -14101,7 +13481,7 @@
           },
           {
             "label": "Ⅱ(3)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -14115,7 +13495,7 @@
           },
           {
             "label": "Ⅱ(4)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -14125,7 +13505,7 @@
           },
           {
             "label": "Ⅱ(5)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -14158,7 +13538,7 @@
         "url": "https://www2.sundai.ac.jp/study-group/sundai-todai-2024/files/2024/2024-chemistry.pdf"
       }
     ],
-    "notes": "駿台の再現答案採点を設問と中問の確認に使用し、Ⅰ・Ⅱの合計を保って小問間の点差を抑えました。",
+    "notes": "設問ごとに独立して求める結果の数と、立式・構造決定・計算に必要な作業量を基準に配点。",
     "questions": [
       {
         "label": "第1問",
@@ -14171,14 +13551,9 @@
           },
           {
             "label": "Ⅰ イ",
-            "points": 2,
+            "points": 1,
             "section": 1,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "凝縮した水がフラスコに戻ること、または加水分解で平衡が移動することの一方を述べた"
-              }
-            ]
+            "partial": []
           },
           {
             "label": "Ⅰ ウ",
@@ -14199,7 +13574,7 @@
           },
           {
             "label": "Ⅰ オ",
-            "points": 2,
+            "points": 3,
             "section": 1,
             "partial": [
               {
@@ -14247,7 +13622,7 @@
           },
           {
             "label": "Ⅱ ケ",
-            "points": 2,
+            "points": 3,
             "section": 2,
             "partial": [
               {
@@ -14258,14 +13633,9 @@
           },
           {
             "label": "Ⅱ コ",
-            "points": 2,
+            "points": 1,
             "section": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "炭素骨格・官能基が正しく、立体配置の一部が正しい"
-              }
-            ]
+            "partial": []
           }
         ]
       },
@@ -14450,7 +13820,7 @@
           },
           {
             "label": "Ⅱ カ",
-            "points": 2,
+            "points": 3,
             "section": 2,
             "partial": [
               {
@@ -14461,14 +13831,9 @@
           },
           {
             "label": "Ⅱ キ",
-            "points": 2,
+            "points": 1,
             "section": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "電離定数またはその選択理由の一方が正しい"
-              }
-            ]
+            "partial": []
           },
           {
             "label": "Ⅱ ク",
@@ -14517,7 +13882,7 @@
         "url": "https://todai.info/juken/data/2025/kaiji_6.php#haiten"
       }
     ],
-    "notes": "参考資料の設問構成と配点案を確認し、小問間の差を抑える方式で再配分しました。",
+    "notes": "設問ごとに独立して求める結果の数と、立式・構造決定・計算に必要な作業量を基準に配点。",
     "questions": [
       {
         "label": "第1問",
@@ -14529,7 +13894,7 @@
           },
           {
             "label": "Ⅰ(2)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -14539,22 +13904,17 @@
           },
           {
             "label": "Ⅱ(1)",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
             "label": "Ⅱ(2)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "物体全体をまとめ、床からの垂直抗力の和を立式"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱ(3)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -14578,21 +13938,17 @@
           },
           {
             "label": "Ⅲ(2)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
-                "criterion": "おもりの運動を加速座標系で扱った"
-              },
-              {
-                "points": 2,
-                "criterion": "慣性力を正しく表した"
+                "criterion": "次のいずれかを満たす。おもりの運動を加速座標系で扱った／慣性力を正しく表した"
               }
             ]
           },
           {
             "label": "Ⅲ(3)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -14611,22 +13967,17 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
             "label": "Ⅰ(2)",
-            "points": 3,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "ソレノイドの左右の半分による中心の磁場が等しいと示した"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱ(1)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -14664,12 +14015,13 @@
           },
           {
             "label": "Ⅱ(4)",
-            "points": 3,
-            "partial": []
+            "points": 5,
+            "partial": [],
+            "weightNote": "9種類の素子を個別に吟味し、設問Ⅱ(2)と同じ力のグラフになる全ての番号を選ぶため5点とした。"
           },
           {
             "label": "Ⅲ",
-            "points": 3,
+            "points": 5,
             "partial": [
               {
                 "points": 1,
@@ -14679,7 +14031,8 @@
                 "points": 2,
                 "criterion": "円形コイルBを貫く磁束の増減を正しく判定"
               }
-            ]
+            ],
+            "weightNote": "円形コイルCの軸上磁場の空間変化を用い、誘導電流と棒に働く力の向き・大きさの変化をグラフにまとめる設問のため5点とした。"
           }
         ]
       },
@@ -14688,7 +14041,7 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
@@ -14698,17 +14051,17 @@
           },
           {
             "label": "Ⅰ(2)",
-            "points": 3,
-            "partial": []
-          },
-          {
-            "label": "Ⅰ(3)",
             "points": 2,
             "partial": []
           },
           {
-            "label": "Ⅰ(4)",
+            "label": "Ⅰ(3)",
             "points": 3,
+            "partial": []
+          },
+          {
+            "label": "Ⅰ(4)",
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -14783,20 +14136,15 @@
         "url": "https://sokuho.yozemi.ac.jp/sokuho/k_mondaitokaitou/1/pdf/tokyo_zenki_kagaku_gaihyou.pdf"
       }
     ],
-    "notes": "問題冊子と講評で設問を確認し、小問間の差を抑える方式で配分しました。",
+    "notes": "設問ごとに独立して求める結果の数と、立式・構造決定・計算に必要な作業量を基準に配点。",
     "questions": [
       {
         "label": "第1問",
         "items": [
           {
             "label": "ア",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "同じ族のなかで分子量が増えると分散力が大きくなることを使った"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "イ",
@@ -14815,7 +14163,7 @@
           },
           {
             "label": "エ",
-            "points": 2,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -14825,12 +14173,12 @@
           },
           {
             "label": "オ",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
             "label": "カ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -14840,7 +14188,7 @@
           },
           {
             "label": "キ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -14855,23 +14203,13 @@
           },
           {
             "label": "ケ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "臨界点の温度と圧力を状態方程式に入れ、理想気体としての密度を立式"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "コ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "液相と気相について対象となるエネルギーの違いを述べた"
-              }
-            ]
+            "points": 1,
+            "partial": []
           }
         ]
       },
@@ -14900,17 +14238,12 @@
           },
           {
             "label": "ウ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "塩化銀とクロム酸銀の沈殿条件のいずれかを溶解度積で立式"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "エ",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
@@ -14925,12 +14258,12 @@
           },
           {
             "label": "カ",
-            "points": 1,
+            "points": 3,
             "partial": []
           },
           {
             "label": "キ",
-            "points": 1,
+            "points": 3,
             "partial": []
           },
           {
@@ -14955,23 +14288,13 @@
           },
           {
             "label": "コ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "条件1・2のうち一方の駆動力について説明が正しい"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "サ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "会合体の形成を実験で与えられた量と関係づけた"
-              }
-            ]
+            "points": 1,
+            "partial": []
           }
         ]
       },
@@ -14980,7 +14303,7 @@
         "items": [
           {
             "label": "ア",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
@@ -15009,7 +14332,7 @@
           },
           {
             "label": "エ",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
@@ -15044,7 +14367,7 @@
           },
           {
             "label": "ク",
-            "points": 3,
+            "points": 5,
             "partial": [
               {
                 "points": 1,
@@ -15054,7 +14377,8 @@
                 "points": 2,
                 "criterion": "結合順序に加え、電離状態または立体配置の一方が正しい"
               }
-            ]
+            ],
+            "weightNote": "反応系列と構造・立体化学の条件から、アルキンKと生成物L・M・N・O・Rの6構造式を決定するため5点とした。"
           },
           {
             "label": "ケ",
@@ -15093,13 +14417,8 @@
         "items": [
           {
             "label": "Ⅰ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "水平方向の運動方程式と、静止摩擦力の上限を示している。"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱ(1)",
@@ -15117,21 +14436,17 @@
           },
           {
             "label": "Ⅱ(2)",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
-                "criterion": "円運動で必要な摩擦力と垂直抗力を関係づけている。"
-              },
-              {
-                "points": 2,
-                "criterion": "摩擦力の上限を用い、速さの最大値を求める関係を示している。"
+                "criterion": "次のいずれかを満たす。円運動で必要な摩擦力と垂直抗力を関係づけている。／摩擦力の上限を用い、速さの最大値を求める関係を示している。"
               }
             ]
           },
           {
             "label": "Ⅱ(3)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -15165,7 +14480,7 @@
           },
           {
             "label": "Ⅲ(2)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -15194,13 +14509,8 @@
         "items": [
           {
             "label": "Ⅰ",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "棒が微小時間に掃く面積と磁束の変化を関係づけている。"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱ(1)",
@@ -15218,7 +14528,7 @@
           },
           {
             "label": "Ⅱ(2)",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
@@ -15247,7 +14557,7 @@
           },
           {
             "label": "Ⅳ(1)",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -15275,7 +14585,7 @@
           },
           {
             "label": "Ⅳ(3)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -15290,21 +14600,12 @@
         "items": [
           {
             "label": "Ⅰ(1)",
-            "points": 3,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "レンズの式を示し、遠方の物体に対する像の位置を考えている。"
-              },
-              {
-                "points": 2,
-                "criterion": "物体距離が十分大きいとき、像距離が焦点距離に近づくことを示している。"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅰ(2)",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
@@ -15333,17 +14634,12 @@
           },
           {
             "label": "Ⅰ(5)",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "同じ焦点距離を得る際のレンズ系の長さに着目した比較を述べている。"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "Ⅱ(1)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -15353,7 +14649,7 @@
           },
           {
             "label": "Ⅱ(2)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -15363,7 +14659,7 @@
           },
           {
             "label": "Ⅱ(3)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -15373,7 +14669,7 @@
           },
           {
             "label": "Ⅱ(4)",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -15384,7 +14680,7 @@
         ]
       }
     ],
-    "notes": "学習のトリセツの問題分析を設問の確認に使用し、点数は小問間の差を抑える方式で再配分しました。"
+    "notes": "設問ごとに独立して求める結果の数と、立式・構造決定・計算に必要な作業量を基準に配点。"
   },
   {
     "year": 2026,
@@ -15429,7 +14725,7 @@
           },
           {
             "label": "問エ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -15454,7 +14750,7 @@
           },
           {
             "label": "問キ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -15464,7 +14760,7 @@
           },
           {
             "label": "問ク",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
@@ -15479,7 +14775,7 @@
           },
           {
             "label": "問コ",
-            "points": 2,
+            "points": 1,
             "partial": []
           }
         ]
@@ -15489,35 +14785,26 @@
         "items": [
           {
             "label": "問ア",
-            "points": 2,
-            "partial": [
-              {
-                "points": 1,
-                "criterion": "二つの符号付きの値のうち一方を正しく求めている。"
-              }
-            ]
+            "points": 1,
+            "partial": []
           },
           {
             "label": "問イ",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
             "label": "問ウ",
-            "points": 2,
+            "points": 4,
             "partial": []
           },
           {
             "label": "問エ",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
-                "criterion": "イオン交換の平衡条件と物質量保存の関係を示している。"
-              },
-              {
-                "points": 2,
-                "criterion": "平衡条件と物質量保存を用いて、求める量につながる中間結果を示している。"
+                "criterion": "次のいずれかを満たす。イオン交換の平衡条件と物質量保存の関係を示している。／平衡条件と物質量保存を用いて、求める量につながる中間結果を示している。"
               }
             ]
           },
@@ -15537,21 +14824,17 @@
           },
           {
             "label": "問カ",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
-                "criterion": "各装置の平衡への達し方の違いに着目している。"
-              },
-              {
-                "points": 2,
-                "criterion": "平衡を複数段階で考えることと、イオン除去量の違いを結びつけている。"
+                "criterion": "次のいずれかを満たす。各装置の平衡への達し方の違いに着目している。／平衡を複数段階で考えることと、イオン除去量の違いを結びつけている。"
               }
             ]
           },
           {
             "label": "問キ",
-            "points": 3,
+            "points": 4,
             "partial": [
               {
                 "points": 1,
@@ -15565,7 +14848,7 @@
           },
           {
             "label": "問ク",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -15600,7 +14883,7 @@
           },
           {
             "label": "問エ",
-            "points": 2,
+            "points": 1,
             "partial": []
           },
           {
@@ -15615,36 +14898,33 @@
           },
           {
             "label": "問カ",
-            "points": 3,
+            "points": 1,
             "partial": []
           },
           {
             "label": "問キ",
-            "points": 3,
+            "points": 2,
             "partial": [
               {
                 "points": 1,
-                "criterion": "二つの不斉炭素をもつ構造の対称性に着目している。"
-              },
-              {
-                "points": 2,
-                "criterion": "対称性によって重ね合わせられる立体構造があることを説明している。"
+                "criterion": "次のいずれかを満たす。二つの不斉炭素をもつ構造の対称性に着目している。／対称性によって重ね合わせられる立体構造があることを説明している。"
               }
             ]
           },
           {
             "label": "問ク",
-            "points": 2,
+            "points": 5,
             "partial": [
               {
                 "points": 1,
                 "criterion": "指定された六つの化合物のうち三つ以上の構造式を正しく示している。"
               }
-            ]
+            ],
+            "weightNote": "反応列と立体化学の条件をつないでK・L・M・N・O・Rの6構造式を決定するため5点とした。"
           },
           {
             "label": "問ケ",
-            "points": 2,
+            "points": 3,
             "partial": [
               {
                 "points": 1,
@@ -15655,6 +14935,6 @@
         ]
       }
     ],
-    "notes": "問題冊子と講評で設問を確認し、小問間の差を抑える方式で配分しました。"
+    "notes": "設問ごとに独立して求める結果の数と、立式・構造決定・計算に必要な作業量を基準に配点。"
   }
 ]

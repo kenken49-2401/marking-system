@@ -67,7 +67,7 @@
       </section>
       <details class="references" id="references">
         <summary>配点の根拠・参考資料</summary>
-        <p>配点は自己採点用の推定です。大問は各20点、小問は原則1〜4点です。小問が少ない物理の大問では、解答や記述の数に応じて一部を5〜6点にしています。部分点は1点刻みで、答案で確認できる最も高い到達点を一つ選びます。</p>
+        <p>配点は自己採点用の推定です。各大問20点を、求められる答え・図・理由の数と、そこまでに必要な計算や推論の手順に応じて配分しています。部分点は1点刻みです。</p>
         <p id="rubric-notes" hidden></p>
         <ul id="source-list"></ul>
       </details>
@@ -77,6 +77,7 @@
     <form id="partial-form">
       <h2 id="partial-title">部分点</h2>
       <p id="partial-item"></p>
+      <p id="partial-weight-note" hidden></p>
       <fieldset class="partial-choices">
         <legend>点数と基準</legend>
         <div id="partial-options"></div>
@@ -102,9 +103,12 @@
       </label>
       <label>解いた日<input name="date" type="date" required></label>
       <label>Study Atlas の GitHub トークン
-        <input name="token" type="password" required autocomplete="off" spellcheck="false" aria-describedby="token-help">
+        <input name="token" type="password" required autocomplete="off" spellcheck="false" aria-describedby="token-help token-status">
       </label>
       <p id="token-help">Study Atlas の設定で使う、非公開の学習データに読み書きできるトークンを入力してください。</p>
+      <p id="token-status" role="status" hidden></p>
+      <label class="confirm-zero"><input name="rememberToken" type="checkbox" checked> このブラウザーにトークンを保存</label>
+      <button type="button" id="forget-token" class="quiet" hidden>保存したトークンを削除</button>
       <label class="confirm-zero" id="confirm-zero" hidden><input name="confirmZero" type="checkbox"> 0点として記録する</label>
       <p id="dialog-status" role="status"></p>
       <div class="dialog-actions">

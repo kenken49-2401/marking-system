@@ -108,12 +108,16 @@ test('keeps a compatible Atlas chemistry split and its existing official scores'
   ];
   const prior = {
     id: 'split', name: '東京大学前期 2026年度', kind: '過去問', subject: '理科',
-    questions: [{ name: '化学1Ⅰ', max: 8, score: 4 }, { name: '化学1Ⅱ', max: 12, score: 2 }]
+    questions: [{ name: '化学1Ⅰ', max: 8, score: 4, minutes: 6 }, { name: '化学1Ⅱ', max: 12, score: 2 }]
   };
-  const { record } = add({ ...empty, scores: [prior] }, chemistry);
+  chemistry.questions[0].minutes = 17;
+  const { data, record } = add({ ...empty, scores: [prior] }, chemistry);
   assert.deepEqual(record.questions.map(q => [q.name, q.score, q.selfscore]), [
     ['化学1Ⅰ', 4, 5], ['化学1Ⅱ', 2, 0], ['化学2', 3, 3], ['化学3', 0, 0]
   ]);
+  assert.equal(record.questions[0].minutes, 6);
+  assert.equal(record.questions[1].minutes, undefined);
+  assert.deepEqual(data.pastPapers[0].resultsByQuestion['化学1'], { minutes: 17 });
 });
 
 test('records in Past Paper Progress while preserving history and unrelated details', () => {
@@ -127,6 +131,11 @@ test('records in Past Paper Progress while preserving history and unrelated deta
   assert.equal(saved.record.id, record.id);
   assert.equal(saved.record.resultsByQuestion['物理1'].minutes, 21);
   assert.equal(saved.record.resultsByQuestion['物理1'].score, 4);
+  const revised = result();
+  revised.questions[0].minutes = 24;
+  const retimed = addPaperResult(saved.data, revised, date);
+  assert.equal(retimed.record.resultsByQuestion['物理1'].minutes, 24);
+  assert.equal(retimed.record.resultsByQuestion['物理1'].score, 4);
   assert.equal(saved.record.resultsByQuestion['化学1'].score, 10);
   assert.throws(() => addPaperResult(old, result('chemistry'), date), /得点が記録/);
 });

@@ -178,6 +178,9 @@ select {
 .question { padding: 19px 23px 22px; }
 .question + .question { border-top: 1px solid var(--line); }
 .question-heading { margin-bottom: 11px; }
+.question-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px 16px; flex-wrap: wrap; }
+.question-time { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .82rem; }
+.question-time input { width: 60px; padding: 6px; min-height: 36px; text-align: center; }
 .question-heading h3, .save-panel h2, dialog h2 { font-size: 1.05rem; }
 .question-score { color: var(--accent); font-size: 1.15rem; font-weight: 750; white-space: nowrap; }
 .items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(116px, 100%), 1fr)); gap: 8px; }
