@@ -65,9 +65,9 @@ test('2025 math and English support scoring and both Study Atlas destinations', 
     assert.equal(full.max, 120);
     assert.deepEqual(full.questions.map(question => question.name), names);
     assert.deepEqual(full.questions.map(question => question.max),
-      rubric.subject === 'math' ? [20, 20, 20, 20, 20, 20] : [8, 12, 16, 14, 30, 10, 13, 17]);
+      rubric.subject === 'math' ? [20, 20, 20, 20, 20, 20] : [10, 12, 12, 10, 30, 10, 15, 21]);
     if (rubric.subject === 'math') {
-      assert.deepEqual(full.questions[1].items.map(item => item.max), [7, 13]);
+      assert.deepEqual(full.questions[1].items.map(item => item.max), [4, 16]);
       assert.deepEqual(full.questions[5].items.map(item => item.max), [4, 7, 9]);
     }
     const first = rubric.questions[0].items[0];
@@ -90,12 +90,13 @@ test('2025 English can be resaved after revised maxima while protecting independ
   const rubric = indexRubrics(data).get('2025:english');
   const selected = new Map([[itemKey(0, rubric.questions[0].items[0].label), true]]);
   const result = tally(rubric, selected);
-  const oldSummary = { ...result.questions[0], max: 10, score: 10 };
-  const oldResult = { ...result, questions: [oldSummary, ...result.questions.slice(1)] };
+  const oldMaxima = [8, 12, 16, 14, 30, 10, 13, 17];
+  const oldResult = { ...result, questions: result.questions.map((question, index) =>
+    ({ ...question, max: oldMaxima[index], score: index === 0 ? 8 : 0 })) };
   const previous = addResult({ scores: [] }, oldResult, '2026-12-02', () => 'english').data;
   const saved = addResult(previous, result, '2026-12-03');
-  assert.equal(saved.record.questions[0].max, 8);
-  assert.equal(saved.record.selfscore, 8);
+  assert.equal(saved.record.questions[0].max, 10);
+  assert.equal(saved.record.selfscore, 10);
   assert.equal(saved.record.date, '2026-12-02');
   const independent = structuredClone(previous);
   independent.scores[0].questions[0].score = 7;
