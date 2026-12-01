@@ -14941,5 +14941,599 @@
       }
     ],
     "notes": "設問ごとに独立して求める結果の数と、立式・構造決定・計算に必要な作業量を基準に配点。"
+  },
+  {
+    "year": 2025,
+    "subject": "math",
+    "sources": [
+      {
+        "name": "東京大学 2025年度理系数学の問題冊子",
+        "url": "https://www.u-tokyo.ac.jp/content/400287588.pdf"
+      },
+      {
+        "name": "アトリエファクトリー 設問別解説",
+        "url": "https://atelierfactory.jp/exam/u-tokyo/math/2025.html"
+      }
+    ],
+    "notes": "理系数学の試作版です。大問6題を各20点とした自己採点用の推定配点です。",
+    "questions": [
+      {
+        "label": "第1問",
+        "items": [
+          {
+            "label": "(1) 座標",
+            "points": 4,
+            "partial": [
+              {
+                "points": 2,
+                "criterion": "各点を内分する関係を正しく式にした。"
+              }
+            ]
+          },
+          {
+            "label": "(2) 面積",
+            "points": 7,
+            "partial": [
+              {
+                "points": 2,
+                "criterion": "軌跡と線分が囲む範囲を確認した。"
+              },
+              {
+                "points": 4,
+                "criterion": "座標の媒介変数表示を面積の積分に正しく使った。"
+              }
+            ]
+          },
+          {
+            "label": "(3) 曲線の長さ",
+            "points": 9,
+            "partial": [
+              {
+                "points": 3,
+                "criterion": "座標を微分し、弧長の積分を立式した。"
+              },
+              {
+                "points": 6,
+                "criterion": "被積分関数を整理して、指定された範囲の長さを求める形にした。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "第2問",
+        "items": [
+          {
+            "label": "(1) 不等式の証明",
+            "points": 5,
+            "partial": [
+              {
+                "points": 2,
+                "criterion": "両辺の差を関数として、増減か等号の位置を調べた。"
+              }
+            ]
+          },
+          {
+            "label": "(2) 極限",
+            "points": 15,
+            "partial": [
+              {
+                "points": 4,
+                "criterion": "(1)を用いて積分の中の対数に対し、一方の向きの妥当な評価を得た。"
+              },
+              {
+                "points": 8,
+                "criterion": "積分の中身の上限と下限を、定数倍の log x で評価した。"
+              },
+              {
+                "points": 12,
+                "criterion": "両側を積分し、上限と下限が同じ極限に収束することを示した。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "第3問",
+        "items": [
+          {
+            "label": "(1) 面積の表示",
+            "points": 8,
+            "partial": [
+              {
+                "points": 3,
+                "criterion": "図形の辺・角の関係を立式した。"
+              },
+              {
+                "points": 5,
+                "criterion": "外接する長方形の幅と高さを a、b、θ で表した。"
+              }
+            ]
+          },
+          {
+            "label": "(2) 面積の最大値",
+            "points": 12,
+            "partial": [
+              {
+                "points": 4,
+                "criterion": "角度が取りうる範囲を確認した。"
+              },
+              {
+                "points": 8,
+                "criterion": "面積の上界と、それを与える条件を示した。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "第4問",
+        "items": [
+          {
+            "label": "(1) nの上界",
+            "points": 6,
+            "partial": [
+              {
+                "points": 3,
+                "criterion": "平方数となる条件を隣接する平方数や因数の比較に帰着した。"
+              }
+            ]
+          },
+          {
+            "label": "(2) 同値の証明",
+            "points": 14,
+            "partial": [
+              {
+                "points": 4,
+                "criterion": "平方数となる条件から候補を絞る関係を示した。"
+              },
+              {
+                "points": 7,
+                "criterion": "同値のうち一方向を証明した。"
+              },
+              {
+                "points": 11,
+                "criterion": "反対方向も示したが、候補の網羅性や端の扱いに不足がある。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "第5問",
+        "items": [
+          {
+            "label": "(1) 最初の2枚の条件",
+            "points": 7,
+            "partial": [
+              {
+                "points": 3,
+                "criterion": "操作によって最初の2枚に関わる必要条件を示した。"
+              }
+            ]
+          },
+          {
+            "label": "(2) 漸化式",
+            "points": 13,
+            "partial": [
+              {
+                "points": 4,
+                "criterion": "最初の札の置き方で、重複しない場合分けを始めた。"
+              },
+              {
+                "points": 8,
+                "criterion": "一方の場合の個数を短い列の個数に帰着した。"
+              },
+              {
+                "points": 11,
+                "criterion": "先頭の2枚で必要な場合を分けて短い列へ帰着したが、一部の個数や合算に不足がある。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "第6問",
+        "items": [
+          {
+            "label": "(1) 逆数の実部",
+            "points": 4,
+            "partial": [
+              {
+                "points": 2,
+                "criterion": "曲線の条件を逆数の実部を表す式に結び付けた。"
+              }
+            ]
+          },
+          {
+            "label": "(2) 複素数平面の範囲",
+            "points": 9,
+            "partial": [
+              {
+                "points": 3,
+                "criterion": "逆数を実部1の複素数として置いた。"
+              },
+              {
+                "points": 6,
+                "criterion": "和の実部・虚部の条件を導き、境界の形を示した。"
+              }
+            ]
+          },
+          {
+            "label": "(3) 最大値と最小値",
+            "points": 7,
+            "partial": [
+              {
+                "points": 3,
+                "criterion": "逆数の実部と、(2)の境界・領域を対応させた。"
+              },
+              {
+                "points": 5,
+                "criterion": "最大値と最小値の片方を、到達する条件とともに正しく示した。"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "year": 2025,
+    "subject": "english",
+    "sources": [
+      {
+        "name": "河合塾 2025年度英語の解答例",
+        "url": "https://www.kawai-juku.ac.jp/nyushi/honshi/25/t01-11a.pdf"
+      },
+      {
+        "name": "Ｚ会 2025年度東大英語の分析",
+        "url": "https://www.zkai.co.jp/todai-exam/bunseki/eigo-2025/"
+      }
+    ],
+    "notes": "全問を英語で解く場合の試作版です。リスニングは15設問を各2点とし、記述・選択を合わせて120点とする自己採点用の推定配点です。",
+    "questions": [
+      {
+        "label": "第1問A 要約",
+        "items": [
+          {
+            "label": "要約",
+            "points": 10,
+            "partial": [
+              {
+                "points": 3,
+                "criterion": "本文の中心である死の定義の難しさをとらえた。"
+              },
+              {
+                "points": 6,
+                "criterion": "技術の発達と死の定義の関係を説明した。"
+              },
+              {
+                "points": 8,
+                "criterion": "脳科学の発展による今後の影響まで要約したが、字数や表現に不足がある。"
+              }
+            ]
+          }
+        ],
+        "atlasName": "1A"
+      },
+      {
+        "label": "第1問B 文補充・整序",
+        "items": [
+          {
+            "label": "ア (1)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "ア (2)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "ア (3)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "ア (4)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "ア (5)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "イ 語句整序",
+            "points": 2,
+            "partial": []
+          }
+        ],
+        "atlasName": "1B"
+      },
+      {
+        "label": "第2問A 自由英作文",
+        "items": [
+          {
+            "label": "自分の意見と理由",
+            "points": 12,
+            "partial": [
+              {
+                "points": 3,
+                "criterion": "問いに対する立場を英語で明確に示した。"
+              },
+              {
+                "points": 6,
+                "criterion": "意見を支える理由が自然に結び付いている。"
+              },
+              {
+                "points": 9,
+                "criterion": "理由を具体化し論旨は明確だが、語数や表現に不足がある。"
+              }
+            ]
+          }
+        ],
+        "atlasName": "2A"
+      },
+      {
+        "label": "第2問B 和文英訳",
+        "items": [
+          {
+            "label": "下線部の英訳",
+            "points": 10,
+            "partial": [
+              {
+                "points": 3,
+                "criterion": "疑問があっても政治を変えるのは難しいという譲歩と主節を表せた。"
+              },
+              {
+                "points": 6,
+                "criterion": "その判断と土地・家を得ようとする行動の因果まで表せた。"
+              },
+              {
+                "points": 8,
+                "criterion": "返済に何十年かかっても、という関係を含め主要内容を訳せた。"
+              }
+            ]
+          }
+        ],
+        "atlasName": "2B"
+      },
+      {
+        "label": "第3問 リスニング",
+        "items": [
+          {
+            "label": "A (6)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "A (7)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "A (8)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "A (9)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "A (10)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "B (11)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "B (12)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "B (13)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "B (14)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "B (15)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "C (16)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "C (17)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "C (18)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "C (19)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "C (20)",
+            "points": 2,
+            "partial": []
+          }
+        ],
+        "atlasName": "3"
+      },
+      {
+        "label": "第4問A 誤り指摘",
+        "items": [
+          {
+            "label": "(21)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "(22)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "(23)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "(24)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "(25)",
+            "points": 2,
+            "partial": []
+          }
+        ],
+        "atlasName": "4A"
+      },
+      {
+        "label": "第4問B 英文和訳",
+        "items": [
+          {
+            "label": "ア",
+            "points": 5,
+            "partial": [
+              {
+                "points": 2,
+                "criterion": "語り手と聞き手の関係、および発言の大筋を訳せた。"
+              },
+              {
+                "points": 4,
+                "criterion": "場面と発言の関係は正しいが一部の描写に不足がある。"
+              }
+            ]
+          },
+          {
+            "label": "イ",
+            "points": 5,
+            "partial": [
+              {
+                "points": 2,
+                "criterion": "暗黙の理解と両者のつながりを訳せた。"
+              },
+              {
+                "points": 4,
+                "criterion": "後世の聞き手との比較まで伝えたが一部の語句に不足がある。"
+              }
+            ]
+          },
+          {
+            "label": "ウ",
+            "points": 5,
+            "partial": [
+              {
+                "points": 2,
+                "criterion": "獣を捕らえる話と、指導者を追い払う話の対比を訳せた。"
+              },
+              {
+                "points": 4,
+                "criterion": "一部の聞き手が物語の真意を理解する点まで伝えたが一部に不足がある。"
+              }
+            ]
+          }
+        ],
+        "atlasName": "4B"
+      },
+      {
+        "label": "第5問 長文読解",
+        "items": [
+          {
+            "label": "A 抜き出し",
+            "points": 1,
+            "partial": []
+          },
+          {
+            "label": "B 和訳",
+            "points": 3,
+            "partial": [
+              {
+                "points": 1,
+                "criterion": "施しをする余裕がないという条件を訳せた。"
+              },
+              {
+                "points": 2,
+                "criterion": "その代わりにできる範囲で慈善を行うことまで訳せたが、一部の語句に不足がある。"
+              }
+            ]
+          },
+          {
+            "label": "C 内容説明",
+            "points": 3,
+            "partial": [
+              {
+                "points": 1,
+                "criterion": "筆者がラマダーンを幸福な時間ととらえていたことを示した。"
+              },
+              {
+                "points": 2,
+                "criterion": "日中に水を飲んだことを伝統の喪失と感じたという関係を示した。"
+              }
+            ]
+          },
+          {
+            "label": "D (26)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "D (27)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "D (28)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "D (29)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "D (30)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "D (31)",
+            "points": 2,
+            "partial": []
+          },
+          {
+            "label": "D (32)",
+            "points": 2,
+            "partial": []
+          }
+        ],
+        "atlasName": "5"
+      }
+    ]
   }
 ]

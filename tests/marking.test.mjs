@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { indexRubrics, itemKey, restoreSelection, tally } from '../marking.mjs';
-import { addResult } from '../study-atlas.mjs';
+import { indexRubrics, isScience, itemKey, restoreSelection, tally } from '../marking.mjs';
+import { addPaperResult, addResult } from '../study-atlas.mjs';
 
 test('admission averages retain separate subject and total scales and attributed sources', async () => {
   const { subjects, totals } = JSON.parse(await readFile(new URL('../data/admission-averages.json', import.meta.url), 'utf8'));
@@ -28,11 +28,12 @@ test('admission averages retain separate subject and total scales and attributed
   assert.deepEqual(totals.years[2026], [332.1105, 326.4965, 377.7881]);
 });
 
-test('every year and subject has a cited, 60-point rubric', async () => {
+test('every science subject and year has a cited, 60-point rubric', async () => {
   const data = JSON.parse(await readFile(new URL('../data/rubrics.json', import.meta.url), 'utf8'));
   const rubrics = indexRubrics(data);
-  assert.equal(rubrics.size, 54);
-  for (const rubric of rubrics.values()) {
+  const science = [...rubrics.values()].filter(rubric => isScience(rubric.subject));
+  assert.equal(science.length, 54);
+  for (const rubric of science) {
     for (const question of rubric.questions) {
       assert.equal(question.items.reduce((sum, item) => sum + item.points, 0), 20);
       for (const item of question.items) {
@@ -49,6 +50,33 @@ test('every year and subject has a cited, 60-point rubric', async () => {
     assert.equal(all.score, 60);
     assert.equal(all.marked, all.count);
   }
+});
+
+test('2025 math and English support scoring and both Study Atlas destinations', async () => {
+  const data = JSON.parse(await readFile(new URL('../data/rubrics.json', import.meta.url), 'utf8'));
+  const trials = [...indexRubrics(data).values()].filter(rubric => !isScience(rubric.subject));
+  assert.deepEqual(trials.map(({ year, subject }) => [year, subject]), [[2025, 'math'], [2025, 'english']]);
+  let atlas = { scores: [], pastPapers: [] };
+  for (const rubric of trials) {
+    const names = rubric.subject === 'math' ? ['1', '2', '3', '4', '5', '6'] : ['1A', '1B', '2A', '2B', '3', '4A', '4B', '5'];
+    const picked = new Map(rubric.questions.flatMap((question, index) => question.items.map(item => [itemKey(index, item.label), true])));
+    const full = tally(rubric, picked);
+    assert.equal(full.score, 120);
+    assert.equal(full.max, 120);
+    assert.deepEqual(full.questions.map(question => question.name), names);
+    const first = rubric.questions[0].items[0];
+    const partial = tally(rubric, new Map([[itemKey(0, first.label), 1]]), [18]);
+    assert.equal(partial.score, 1);
+    assert.equal(partial.partial, 1);
+    atlas = addResult(atlas, partial, '2026-12-02', () => rubric.subject).data;
+    atlas = addPaperResult(atlas, partial, '2026-12-02', () => rubric.subject).data;
+  }
+  assert.deepEqual(atlas.scores.map(({ subject, max, selfscore }) => [subject, max, selfscore]), [['数学', 120, 1], ['英語', 120, 1]]);
+  assert.deepEqual(atlas.scores.map(record => record.questions[0].minutes), [18, 18]);
+  assert.deepEqual(atlas.pastPapers.map(({ subject, resultsByQuestion }) => {
+    const { score, minutes } = resultsByQuestion[subject === '数学' ? '1' : '1A'];
+    return [subject, score, minutes];
+  }), [['数学', 1, 18], ['英語', 1, 18]]);
 });
 
 test('2019 mechanics reflects the single projection and the eight answer fields', async () => {

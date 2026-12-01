@@ -144,7 +144,7 @@ select {
     linear-gradient(135deg, var(--muted) 50%, transparent 50%) right 11px center / 5px 5px no-repeat,
     var(--tile);
 }
-.segmented { display: flex; gap: 3px; padding: 3px; background: var(--tile); border: 1px solid var(--line); border-radius: 10px; }
+.segmented { display: flex; flex-wrap: wrap; gap: 3px; padding: 3px; background: var(--tile); border: 1px solid var(--line); border-radius: 10px; }
 .segmented button { min-height: 38px; min-width: 65px; border-color: transparent; background: transparent; }
 .segmented button[aria-pressed="true"] { background: var(--accent-bg); color: var(--accent); }
 .marking-card, .references, .notice {
@@ -169,9 +169,9 @@ select {
 .rate { font-size: 1.6rem; color: var(--accent); font-weight: 750; }
 .meter { display: flex; overflow: hidden; height: 9px; border-radius: 8px; margin-top: 13px; background: var(--track); }
 .meter span { transition: width .2s ease; }
-.meter span:nth-child(1) { background: var(--segment-1); }
-.meter span:nth-child(2) { background: var(--segment-2); }
-.meter span:nth-child(3) { background: var(--segment-3); }
+.meter span:nth-child(3n + 1) { background: var(--segment-1); }
+.meter span:nth-child(3n + 2) { background: var(--segment-2); }
+.meter span:nth-child(3n) { background: var(--segment-3); }
 .score-actions { margin-top: 7px; }
 .score-actions p, .quiet { font-size: .875rem; }
 .admission-averages { border-top: 1px solid var(--line); padding-block: 10px 3px; }

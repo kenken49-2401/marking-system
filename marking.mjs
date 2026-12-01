@@ -1,6 +1,8 @@
-export const subjects = { physics: '物理', chemistry: '化学' };
+export const subjects = { physics: '物理', chemistry: '化学', math: '理系数学', english: '英語' };
 export const firstYear = 2000;
 export const lastYear = 2026;
+export const isScience = subject => subject === 'physics' || subject === 'chemistry';
+const questionCounts = { physics: 3, chemistry: 3, math: 6, english: 8 };
 
 export function examKey(year, subject) {
   return year + ':' + subject;
@@ -14,7 +16,7 @@ export function indexRubrics(records, { requireAll = true } = {}) {
     const key = examKey(year, subject);
     if (!Number.isInteger(year) || year < firstYear || year > lastYear ||
         !Object.hasOwn(subjects, subject) || index.has(key) ||
-        !Array.isArray(questions) || questions.length !== 3 ||
+        !Array.isArray(questions) || questions.length !== questionCounts[subject] ||
         !Array.isArray(sources) || !sources.length) {
       throw Error('採点基準の年度・科目・資料を確認してください（' + key + '）。');
     }
@@ -36,10 +38,14 @@ export function indexRubrics(records, { requireAll = true } = {}) {
         throw Error('小問の採点基準が正しくありません（' + key + '）。');
       }
     }
-    if (tally(record, new Map()).max !== 60) throw Error('配点の合計が60点になっていません（' + key + '）。');
+    if (subject === 'english' && questions.map(q => q.atlasName).join(',') !== '1A,1B,2A,2B,3,4A,4B,5') {
+      throw Error('英語の大問番号を確認してください（' + key + '）。');
+    }
+    const max = isScience(subject) ? 60 : 120;
+    if (tally(record, new Map()).max !== max) throw Error('配点の合計が' + max + '点になっていません（' + key + '）。');
     index.set(key, record);
   }
-  if (requireAll && index.size !== (lastYear - firstYear + 1) * Object.keys(subjects).length) {
+  if (requireAll && records.filter(record => isScience(record.subject)).length !== (lastYear - firstYear + 1) * 2) {
     throw Error('登録されていない年度・科目があります。');
   }
   return index;
@@ -73,7 +79,7 @@ export function tally(rubric, selected, minutes = []) {
       };
     });
     return {
-      name: subjects[rubric.subject] + (index + 1),
+      name: isScience(rubric.subject) ? subjects[rubric.subject] + (index + 1) : question.atlasName ?? String(index + 1),
       max: items.reduce((sum, item) => sum + item.max, 0),
       score: items.reduce((sum, item) => sum + item.score, 0),
       items,

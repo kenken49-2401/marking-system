@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="東京大学の二次試験、物理・化学の小問別自己採点。">
-  <title>東大理科 自己採点 | Marking System</title>
+  <meta name="description" content="東京大学の二次試験、物理・化学・理系数学・英語の小問別自己採点。">
+  <title>東大前期 自己採点 | Marking System</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.mjs"></script>
 </head>
@@ -24,7 +24,7 @@
     </header>
     <div class="content">
       <header class="intro" id="marking">
-        <h1>東大理科 自己採点</h1>
+        <h1>東大前期 自己採点</h1>
         <p>正解した小問はチェックし、途中まで解けた小問は「部分点」から採点します。</p>
       </header>
       <div class="controls">
@@ -34,6 +34,8 @@
           <div class="segmented" role="group" aria-labelledby="subject-label">
             <button type="button" data-subject="physics" aria-pressed="true">物理</button>
             <button type="button" data-subject="chemistry" aria-pressed="false">化学</button>
+            <button type="button" data-subject="math" aria-pressed="false">理系数学</button>
+            <button type="button" data-subject="english" aria-pressed="false">英語</button>
           </div>
         </div>
       </div>
@@ -73,7 +75,7 @@
       </section>
       <details class="references" id="references">
         <summary>配点の根拠・参考資料</summary>
-        <p>配点は自己採点用の推定です。各大問20点を、求められる答え・図・理由の数と、そこまでに必要な計算や推論の手順に応じて配分しています。部分点は1点刻みです。</p>
+        <p>配点は自己採点用の推定です。求められる答え・図・理由の数と、そこまでに必要な計算や推論の手順を考慮しています。部分点は1点刻みです。</p>
         <p id="rubric-notes" hidden></p>
         <ul id="source-list"></ul>
       </details>

@@ -1,4 +1,4 @@
-import { subjects } from './marking.mjs';
+import { isScience, subjects } from './marking.mjs';
 
 // Study Atlas's private store and migration guard in anki-synchronizer e3ba6b5.
 const repository = 'https://api.github.com/repos/kenken49-2401/study-atlas-data';
@@ -6,8 +6,8 @@ const contentUrl = repository + '/contents/study-data/study.json';
 const legacyUrl = 'https://api.github.com/repos/kenken49-2401/anki-synchronizer/contents/study-data/study.enc.json?ref=prototype%2Fstudy-data';
 const legacySha = '9c540539d6206131178fbff1d08ed36369c6da38';
 const validSha = sha => /^[a-f0-9]{40}$/.test(sha ?? '');
-const subjectNames = Object.values(subjects);
-const scienceNames = subjectNames.flatMap(subject => [1, 2, 3].map(index => subject + index));
+const scienceNames = [subjects.physics, subjects.chemistry].flatMap(subject => [1, 2, 3].map(index => subject + index));
+const atlasSubject = subject => isScience(subject) ? '理科' : subject === 'math' ? '数学' : subjects[subject];
 const chemistrySplits = scienceNames.filter(name => name.startsWith('化学')).flatMap(name => [name + 'Ⅰ', name + 'Ⅱ']);
 const hasMinutes = question => Number.isSafeInteger(question.minutes) && question.minutes > 0;
 
@@ -15,9 +15,9 @@ function normalizeExam(name) {
   return name.normalize('NFKC').replace(/[\s・:()]/g, '').replace(/東大/g, '東京大学').replace(/年度|年/g, '');
 }
 
-function isExam(record, year) {
+function isExam(record, year, subject) {
   return record?.kind === '過去問' && record.examFormat !== 'common' &&
-    record.subject === '理科' && typeof record.name === 'string' &&
+    record.subject === subject && typeof record.name === 'string' &&
     [String(year), '東京大学前期' + year, year + '東京大学前期', '東京大学' + year, year + '東京大学'].includes(normalizeExam(record.name));
 }
 
@@ -77,37 +77,44 @@ function atlasQuestions(result, previousQuestions) {
 }
 
 export function addResult(data, result, date, makeId = () => crypto.randomUUID()) {
-  const candidates = data.scores.filter(record => isExam(record, result.year));
-  if (candidates.length > 1) throw Error('Study Atlas に同じ年度の理科の記録が複数あります。先に記録を確認してください。');
+  const subject = atlasSubject(result.subject);
+  const science = isScience(result.subject);
+  const candidates = data.scores.filter(record => isExam(record, result.year, subject));
+  if (candidates.length > 1) throw Error('Study Atlas に同じ年度・科目の記録が複数あります。先に記録を確認してください。');
   const [prior] = candidates;
   const questions = prior?.questions ?? [];
   if (prior && (!Array.isArray(questions) || !questions.length || questions.some(question => !question || typeof question.name !== 'string') ||
       new Set(questions.map(question => question.name)).size !== questions.length ||
-      questions.some(question => question.name.startsWith(subjects[result.subject]) &&
-        !scienceNames.includes(question.name) && !chemistrySplits.includes(question.name)))) {
+      questions.some(question => science ?
+        question.name.startsWith(subjects[result.subject]) && !scienceNames.includes(question.name) && !chemistrySplits.includes(question.name) :
+        !result.questions.some(incoming => incoming.name === question.name)))) {
     throw Error('Study Atlas の既存記録には異なる大問形式が使われています。内容を確認してください。');
   }
-  const annotated = new Map(atlasQuestions(result, questions).map(item => [
+  const incoming = science ? atlasQuestions(result, questions) : result.questions;
+  const annotated = new Map(incoming.map(item => [
     item.name, markedQuestion(questions.find(question => question.name === item.name), item, date)
   ]));
   const merged = questions.map(question => annotated.get(question.name) ?? question);
   for (const question of annotated.values()) {
     if (!questions.some(previous => previous.name === question.name)) merged.push(question);
   }
-  const order = question => scienceNames.indexOf(question.name.slice(0, 3));
+  const order = question => science ? scienceNames.indexOf(question.name.slice(0, 3)) :
+    incoming.findIndex(item => item.name === question.name);
   merged.sort((a, b) => order(a) - order(b));
-  const max = 120;
+  const max = science ? 120 : result.max;
   const total = field => Math.round(merged.reduce((sum, question) => sum + (question[field] ?? 0), 0) * 1e8) / 1e8;
   const maxComplete = total('max') === max;
-  const scoreComplete = maxComplete && hasWholeScience(merged, 'score');
-  const selfscore = maxComplete && hasWholeScience(merged, 'selfscore') ? total('selfscore') : null;
+  const isComplete = field => maxComplete &&
+    (science ? hasWholeScience(merged, field) : merged.every(question => Number.isFinite(question[field])));
+  const scoreComplete = isComplete('score');
+  const selfscore = isComplete('selfscore') ? total('selfscore') : null;
   const record = {
     ...prior,
     id: prior?.id ?? makeId(),
     date: prior?.date || date,
     kind: '過去問',
     name: prior?.name ?? '東京大学前期 ' + result.year + '年度',
-    subject: '理科',
+    subject,
     examFormat: 'secondary',
     max,
     score: scoreComplete ? total('score') : 0,
@@ -117,22 +124,22 @@ export function addResult(data, result, date, makeId = () => crypto.randomUUID()
     questions: merged,
     subjectTags: prior?.subjectTags ?? []
   };
-  if (scoreComplete && (record.score < 0 || record.score > max)) throw Error('既存の理科の得点が満点の範囲外です。');
+  if (scoreComplete && (record.score < 0 || record.score > max)) throw Error('既存の得点が満点の範囲外です。');
   let updated = { ...data, scores: prior ? data.scores.map(entry => entry === prior ? record : entry) : [...data.scores, record] };
   const splitTimes = result.questions.filter(question => hasMinutes(question) && annotated.has(question.name + 'Ⅰ'));
   if (splitTimes.length) {
-    updated = updatePaper(updated, result.year, splitTimes, makeId,
+    updated = updatePaper(updated, result.year, subject, splitTimes, makeId,
       (previous, question) => ({ ...previous, minutes: question.minutes })).data;
   }
   return { data: updated, record };
 }
 
-function updatePaper(data, year, questions, makeId, update) {
+function updatePaper(data, year, subject, questions, makeId, update) {
   const papers = data.pastPapers ?? [];
   if (!Array.isArray(papers)) throw Error('Study Atlas の過去問埋めの形式を確認してください。');
-  const matches = papers.filter(paper => paper?.subject === '理科' && paper.year === year &&
+  const matches = papers.filter(paper => paper?.subject === subject && paper.year === year &&
     typeof paper.exam === 'string' && normalizeExam(paper.exam) === '東京大学前期');
-  if (matches.length > 1) throw Error('過去問埋めに同じ年度の理科が複数あります。記録を確認してください。');
+  if (matches.length > 1) throw Error('過去問埋めに同じ年度・科目が複数あります。記録を確認してください。');
   const [prior] = matches;
   const resultsByQuestion = { ...prior?.resultsByQuestion };
   for (const question of questions) {
@@ -141,7 +148,7 @@ function updatePaper(data, year, questions, makeId, update) {
   const record = {
     id: prior?.id ?? makeId(),
     exam: '東京大学前期',
-    subject: '理科',
+    subject,
     year,
     statuses: {},
     ...prior,
@@ -151,7 +158,7 @@ function updatePaper(data, year, questions, makeId, update) {
 }
 
 export function addPaperResult(data, result, date, makeId = () => crypto.randomUUID()) {
-  return updatePaper(data, result.year, result.questions, makeId, (previous, question) => {
+  return updatePaper(data, result.year, atlasSubject(result.subject), result.questions, makeId, (previous, question) => {
     if (previous?.score != null && previous.score !== question.score &&
         previous.markingSystem?.score !== previous.score) {
       throw Error(question.name + 'には過去問埋めの得点が記録されています。Study Atlas で内容を確認してください。');

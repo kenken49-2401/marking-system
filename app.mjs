@@ -1,4 +1,4 @@
-import { examKey, firstYear, indexRubrics, itemKey, lastYear, localDate, restoreSelection, subjects, tally } from './marking.mjs';
+import { examKey, firstYear, indexRubrics, isScience, itemKey, lastYear, localDate, restoreSelection, subjects, tally } from './marking.mjs';
 import { saveResult } from './study-atlas.mjs';
 import { forgetToken, loadToken, storeToken } from './device-token.mjs';
 
@@ -86,11 +86,11 @@ function sourceLink(source) {
   return link;
 }
 
-function averageTable(title, scores, source, digits) {
+function averageTable(title, scores, source, digits, groups = scienceStreams) {
   const table = element('table', 'admission-table');
   const caption = element('caption', '', title);
   const body = element('tbody');
-  for (const [index, stream] of scienceStreams.entries()) {
+  for (const [index, stream] of groups.entries()) {
     const row = element('tr');
     const name = element('th', '', stream);
     name.scope = 'row';
@@ -113,12 +113,13 @@ function renderAverages() {
     return;
   }
   const { year, subject } = rubric;
-  const subjectData = averages.subjects[year];
+  const subjectData = isScience(subject) ? averages.subjects[year] : averages.trials?.[year]?.[subject];
   const subjectTitle = subjects[subject];
   const entries = [];
   if (subjectData) {
-    entries.push(averageTable(subjectTitle + '（60点満点・開示集計）', subjectData[subject],
-      subjectData.source, 1));
+    const max = isScience(subject) ? 60 : 120;
+    entries.push(averageTable(subjectTitle + '（' + max + '点満点・開示集計）',
+      subjectData[subject] ?? subjectData.scores, subjectData.source, 1, subjectData.groups));
     entries.push(element('p', '', '個人成績の提供者を対象とした集計です。'));
   } else {
     entries.push(element('p', '', year + '年度の' + subjectTitle + 'の合格者平均点は、出典を確認できる資料がありません。'));
@@ -301,6 +302,13 @@ function renderQuestion(question, index) {
 }
 
 function setExam() {
+  for (const option of yearSelect.options) {
+    option.disabled = !rubrics.has(examKey(Number(option.value), activeSubject));
+  }
+  if (yearSelect.selectedOptions[0]?.disabled) {
+    const latest = [...yearSelect.options].find(option => !option.disabled);
+    if (latest) yearSelect.value = latest.value;
+  }
   const key = examKey(Number(yearSelect.value), activeSubject);
   rubric = rubrics.get(key);
   setText('save-status', '');
@@ -433,7 +441,7 @@ form.addEventListener('submit', async event => {
     }
     const destination = target === 'paper' ? '過去問埋め' : '過去問・模試';
     const saved = result.year + '年度 ' + subjects[result.subject] + 'の自己採点を「' + destination + '」に保存しました。';
-    setText('save-status', saved + (record.date && record.date !== date ? ' 理科レコードの日付は既存の ' + record.date + ' です。' : '') + tokenStatus);
+    setText('save-status', saved + (record.date && record.date !== date ? ' 記録の日付は既存の ' + record.date + ' です。' : '') + tokenStatus);
     dialog.close();
   } catch (error) {
     setText('dialog-status', error instanceof TypeError ? 'GitHub に接続できませんでした。通信状態を確認してください。' : error.message);

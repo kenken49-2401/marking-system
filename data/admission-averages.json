@@ -325,5 +325,32 @@
         "url": "https://www.u-tokyo.ac.jp/content/400200766.pdf#page=46"
       }
     }
+  },
+  "trials": {
+    "2025": {
+      "math": {
+        "source": {
+          "name": "UTaisaku-Web 2025年度入試 得点開示集計（理系数学）",
+          "url": "https://todai.info/juken/data/2025/kaiji_4.php#mathS"
+        },
+        "scores": [
+          60.2,
+          52.0,
+          76.1
+        ]
+      },
+      "english": {
+        "source": {
+          "name": "UTaisaku-Web 2025年度入試 得点開示集計（外国語の選択別）",
+          "url": "https://todai.info/juken/data/2025/kaiji_7.php#gai"
+        },
+        "groups": [
+          "全問英語で解答（科類合算）"
+        ],
+        "scores": [
+          76.1
+        ]
+      }
+    }
   }
 }
