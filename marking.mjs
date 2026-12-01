@@ -2,7 +2,7 @@ export const subjects = { physics: '物理', chemistry: '化学', math: '理系�
 export const firstYear = 2000;
 export const lastYear = 2026;
 export const isScience = subject => subject === 'physics' || subject === 'chemistry';
-const questionCounts = { physics: 3, chemistry: 3, math: 6, english: 8 };
+const questionCounts = { physics: 3, chemistry: 3, math: 6 };
 
 export function examKey(year, subject) {
   return year + ':' + subject;
@@ -16,7 +16,7 @@ export function indexRubrics(records, { requireAll = true } = {}) {
     const key = examKey(year, subject);
     if (!Number.isInteger(year) || year < firstYear || year > lastYear ||
         !Object.hasOwn(subjects, subject) || index.has(key) ||
-        !Array.isArray(questions) || questions.length !== questionCounts[subject] ||
+        !Array.isArray(questions) || (subject !== 'english' && questions.length !== questionCounts[subject]) ||
         !Array.isArray(sources) || !sources.length) {
       throw Error('採点基準の年度・科目・資料を確認してください（' + key + '）。');
     }
@@ -38,15 +38,28 @@ export function indexRubrics(records, { requireAll = true } = {}) {
         throw Error('小問の採点基準が正しくありません（' + key + '）。');
       }
     }
-    if (subject === 'english' && questions.map(q => q.atlasName).join(',') !== '1A,1B,2A,2B,3,4A,4B,5') {
-      throw Error('英語の大問番号を確認してください（' + key + '）。');
+    if (subject === 'english') {
+      const names = questions.map(question => question.atlasName);
+      if (names.some((name, i) => typeof name !== 'string' || !/^[1-5][A-Z]?$/.test(name) ||
+          (i > 0 && (names[i - 1] >= name || name.startsWith(names[i - 1])))) ||
+          [...new Set(names.map(name => name[0]))].join('') !== '12345') {
+        throw Error('英語の大問番号を確認してください（' + key + '）。');
+      }
     }
     const max = isScience(subject) ? 60 : 120;
-    if (tally(record, new Map()).max !== max) throw Error('配点の合計が' + max + '点になっていません（' + key + '）。');
+    const totals = tally(record, new Map());
+    if (totals.max !== max) throw Error('配点の合計が' + max + '点になっていません（' + key + '）。');
     index.set(key, record);
   }
-  if (requireAll && records.filter(record => isScience(record.subject)).length !== (lastYear - firstYear + 1) * 2) {
-    throw Error('登録されていない年度・科目があります。');
+  if (requireAll) {
+    for (const subject of Object.keys(subjects)) {
+      const end = isScience(subject) ? lastYear : lastYear - 1;
+      for (let year = firstYear; year <= end; year++) {
+        if (!index.has(examKey(year, subject))) {
+          throw Error('登録されていない年度・科目があります（' + examKey(year, subject) + '）。');
+        }
+      }
+    }
   }
   return index;
 }

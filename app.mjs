@@ -113,7 +113,7 @@ function renderAverages() {
     return;
   }
   const { year, subject } = rubric;
-  const subjectData = isScience(subject) ? averages.subjects[year] : averages.trials?.[year]?.[subject];
+  const subjectData = isScience(subject) ? averages.subjects[year] : averages.mathAndEnglish?.[year]?.[subject];
   const subjectTitle = subjects[subject];
   const entries = [];
   if (subjectData) {
@@ -197,6 +197,7 @@ function openPartial(question, item, key, render) {
   editingItem = { key, render };
   const mark = selected.get(key) ?? 0;
   const partial = item.partial;
+  setText('partial-title', item.points === 1 ? '採点基準' : '部分点');
   setText('partial-item', question.label + ' ' + item.label + '（' + item.points + '点満点）');
   setText('partial-weight-note', item.weightNote ?? '');
   get('partial-weight-note').hidden = !item.weightNote;
@@ -286,10 +287,11 @@ function renderQuestion(question, index) {
     input.addEventListener('change', () => updateMark(key, input.checked, render));
     label.append(input, tile);
     entry.append(label);
-    if (item.points > 1) {
-      const partialButton = element('button', 'partial-button', '部分点');
+    if (item.points > 1 || item.weightNote) {
+      const buttonLabel = item.points > 1 ? '部分点' : '採点基準';
+      const partialButton = element('button', 'partial-button', buttonLabel);
       partialButton.type = 'button';
-      partialButton.setAttribute('aria-label', question.label + ' ' + item.label + 'の部分点');
+      partialButton.setAttribute('aria-label', question.label + ' ' + item.label + 'の' + buttonLabel);
       partialButton.addEventListener('click', () => openPartial(question, item, key, render));
       entry.append(partialButton);
     }

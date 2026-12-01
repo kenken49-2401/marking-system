@@ -5,7 +5,7 @@ import { indexRubrics, isScience, itemKey, restoreSelection, tally } from '../ma
 import { addPaperResult, addResult } from '../study-atlas.mjs';
 
 test('admission averages retain separate subject and total scales and attributed sources', async () => {
-  const { subjects, totals } = JSON.parse(await readFile(new URL('../data/admission-averages.json', import.meta.url), 'utf8'));
+  const { subjects, totals, mathAndEnglish } = JSON.parse(await readFile(new URL('../data/admission-averages.json', import.meta.url), 'utf8'));
   const checkSource = ({ name, url }) => {
     assert.ok(name.trim());
     assert.equal(new URL(url).protocol, 'https:');
@@ -26,6 +26,13 @@ test('admission averages retain separate subject and total scales and attributed
   }
   assert.deepEqual(subjects[2019].chemistry, [38.5, 37.2, 42.6]);
   assert.deepEqual(totals.years[2026], [332.1105, 326.4965, 377.7881]);
+  for (const entries of Object.values(mathAndEnglish)) {
+    for (const [subject, { source, scores, groups }] of Object.entries(entries)) {
+      checkSource(source);
+      assert.equal(scores.length, subject === 'math' ? 3 : groups.length);
+      assert.ok(scores.every(score => Number.isFinite(score) && score > 0 && score <= 120));
+    }
+  }
 });
 
 test('every science subject and year has a cited, 60-point rubric', async () => {
@@ -52,12 +59,31 @@ test('every science subject and year has a cited, 60-point rubric', async () => 
   }
 });
 
-test('2025 math and English support scoring and both Study Atlas destinations', async () => {
+test('2000–2025 math and English support scoring and both Study Atlas destinations', async () => {
   const data = JSON.parse(await readFile(new URL('../data/rubrics.json', import.meta.url), 'utf8'));
-  const trials = [...indexRubrics(data).values()].filter(rubric => !isScience(rubric.subject));
-  assert.deepEqual(trials.map(({ year, subject }) => [year, subject]), [[2025, 'math'], [2025, 'english']]);
+  const rubrics = indexRubrics(data);
+  for (const subject of ['math', 'english']) {
+    const exams = [...rubrics.values()].filter(rubric => rubric.subject === subject);
+    assert.deepEqual(exams.map(rubric => rubric.year).sort((a, b) => a - b),
+      Array.from({ length: 26 }, (_, index) => 2000 + index));
+    for (const rubric of exams) {
+      const picked = new Map(rubric.questions.flatMap((question, index) =>
+        question.items.map(item => [itemKey(index, item.label), true])));
+      const full = tally(rubric, picked);
+      assert.equal(full.score, 120);
+      assert.equal(full.marked, full.count);
+      if (subject === 'math') {
+        assert.deepEqual(full.questions.map(question => question.max), [20, 20, 20, 20, 20, 20]);
+      }
+      const regular = addResult({ scores: [] }, full, '2026-12-02', () => 'exam').record;
+      const paper = addPaperResult({ scores: [] }, full, '2026-12-02', () => 'paper').record;
+      assert.deepEqual(regular.questions.map(question => question.name), full.questions.map(question => question.name));
+      assert.deepEqual(Object.keys(paper.resultsByQuestion).sort(), full.questions.map(question => question.name).sort());
+    }
+  }
+  const sample = [rubrics.get('2025:math'), rubrics.get('2025:english')];
   let atlas = { scores: [], pastPapers: [] };
-  for (const rubric of trials) {
+  for (const rubric of sample) {
     const names = rubric.subject === 'math' ? ['1', '2', '3', '4', '5', '6'] : ['1A', '1B', '2A', '2B', '3', '4A', '4B', '5'];
     const picked = new Map(rubric.questions.flatMap((question, index) => question.items.map(item => [itemKey(index, item.label), true])));
     const full = tally(rubric, picked);

@@ -326,7 +326,184 @@
       }
     }
   },
-  "trials": {
+  "mathAndEnglish": {
+    "2010": {
+      "math": {
+        "source": {
+          "name": "東京大学新聞 第2521号（UTaisaku-Web掲載）",
+          "url": "https://todai.info/juken/data/kamoku.php#2010"
+        },
+        "scores": [
+          49.8,
+          41.7,
+          74.6
+        ]
+      }
+    },
+    "2011": {
+      "math": {
+        "source": {
+          "name": "東京大学新聞 第2563号（UTaisaku-Web掲載）",
+          "url": "https://todai.info/juken/data/kamoku.php#2011"
+        },
+        "scores": [
+          60.0,
+          74.8,
+          72.5
+        ]
+      }
+    },
+    "2012": {
+      "math": {
+        "source": {
+          "name": "東大どやぁ 登録者の集計（UTaisaku-Web掲載）",
+          "url": "https://todai.info/juken/data/kamoku.php#2012"
+        },
+        "scores": [
+          77.3,
+          65.2,
+          112.6
+        ]
+      }
+    },
+    "2019": {
+      "math": {
+        "source": {
+          "name": "UTaisaku-Web 2019年度入試 得点開示集計（理系数学）",
+          "url": "https://todai.info/juken/data/2019/kaiji.php#mathS"
+        },
+        "scores": [
+          71.5,
+          64.6,
+          80.6
+        ]
+      }
+    },
+    "2020": {
+      "math": {
+        "source": {
+          "name": "UTaisaku-Web 2020年度入試 得点開示集計（理系数学）",
+          "url": "https://todai.info/juken/data/2020/kaiji.php#mathS"
+        },
+        "scores": [
+          61.9,
+          56.6,
+          80.2
+        ]
+      },
+      "english": {
+        "source": {
+          "name": "UTaisaku-Web 2020年度入試 得点開示集計（外国語の選択別）",
+          "url": "https://todai.info/juken/data/2020/kaiji.php#2gai"
+        },
+        "scores": [
+          76.9
+        ],
+        "groups": [
+          "全問英語で解答（科類合算）"
+        ]
+      }
+    },
+    "2021": {
+      "math": {
+        "source": {
+          "name": "UTaisaku-Web 2021年度入試 得点開示集計（理系数学）",
+          "url": "https://todai.info/juken/data/2021/kaiji_4.php#mathS"
+        },
+        "scores": [
+          66.5,
+          54.5,
+          86.2
+        ]
+      },
+      "english": {
+        "source": {
+          "name": "UTaisaku-Web 2021年度入試 得点開示集計（外国語の選択別）",
+          "url": "https://todai.info/juken/data/2021/kaiji_7.php#gai"
+        },
+        "scores": [
+          83.0
+        ],
+        "groups": [
+          "全問英語で解答（科類合算）"
+        ]
+      }
+    },
+    "2022": {
+      "math": {
+        "source": {
+          "name": "UTaisaku-Web 2022年度入試 得点開示集計（理系数学）",
+          "url": "https://todai.info/juken/data/2022/kaiji_4.php#mathS"
+        },
+        "scores": [
+          61.2,
+          53.3,
+          76.2
+        ]
+      },
+      "english": {
+        "source": {
+          "name": "UTaisaku-Web 2022年度入試 得点開示集計（外国語の選択別）",
+          "url": "https://todai.info/juken/data/2022/kaiji_7.php#gai"
+        },
+        "scores": [
+          75.4
+        ],
+        "groups": [
+          "全問英語で解答（科類合算）"
+        ]
+      }
+    },
+    "2023": {
+      "math": {
+        "source": {
+          "name": "UTaisaku-Web 2023年度入試 得点開示集計（理系数学）",
+          "url": "https://todai.info/juken/data/2023/kaiji_4.php#mathS"
+        },
+        "scores": [
+          53.6,
+          54.9,
+          71.3
+        ]
+      },
+      "english": {
+        "source": {
+          "name": "UTaisaku-Web 2023年度入試 得点開示集計（外国語の選択別）",
+          "url": "https://todai.info/juken/data/2023/kaiji_7.php#gai"
+        },
+        "scores": [
+          80.2
+        ],
+        "groups": [
+          "全問英語で解答（科類合算）"
+        ]
+      }
+    },
+    "2024": {
+      "math": {
+        "source": {
+          "name": "UTaisaku-Web 2024年度入試 得点開示集計（理系数学）",
+          "url": "https://todai.info/juken/data/2024/kaiji_4.php#mathS"
+        },
+        "scores": [
+          70.3,
+          59.3,
+          93.2
+        ]
+      },
+      "english": {
+        "source": {
+          "name": "UTaisaku-Web 2024年度入試 得点開示集計（外国語の選択別）",
+          "url": "https://todai.info/juken/data/2024/kaiji_7.php#gai"
+        },
+        "scores": [
+          79.2
+        ],
+        "groups": [
+          "全問英語で解答（科類合算）"
+        ]
+      }
+    },
     "2025": {
       "math": {
         "source": {
@@ -344,11 +521,11 @@
           "name": "UTaisaku-Web 2025年度入試 得点開示集計（外国語の選択別）",
           "url": "https://todai.info/juken/data/2025/kaiji_7.php#gai"
         },
-        "groups": [
-          "全問英語で解答（科類合算）"
-        ],
         "scores": [
           76.1
+        ],
+        "groups": [
+          "全問英語で解答（科類合算）"
         ]
       }
     }
