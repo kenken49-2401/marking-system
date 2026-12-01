@@ -64,6 +64,12 @@ test('2025 math and English support scoring and both Study Atlas destinations', 
     assert.equal(full.score, 120);
     assert.equal(full.max, 120);
     assert.deepEqual(full.questions.map(question => question.name), names);
+    assert.deepEqual(full.questions.map(question => question.max),
+      rubric.subject === 'math' ? [20, 20, 20, 20, 20, 20] : [8, 12, 16, 14, 30, 10, 13, 17]);
+    if (rubric.subject === 'math') {
+      assert.deepEqual(full.questions[1].items.map(item => item.max), [7, 13]);
+      assert.deepEqual(full.questions[5].items.map(item => item.max), [4, 7, 9]);
+    }
     const first = rubric.questions[0].items[0];
     const partial = tally(rubric, new Map([[itemKey(0, first.label), 1]]), [18]);
     assert.equal(partial.score, 1);
@@ -77,6 +83,23 @@ test('2025 math and English support scoring and both Study Atlas destinations', 
     const { score, minutes } = resultsByQuestion[subject === '数学' ? '1' : '1A'];
     return [subject, score, minutes];
   }), [['数学', 1, 18], ['英語', 1, 18]]);
+});
+
+test('2025 English can be resaved after revised maxima while protecting independent records', async () => {
+  const data = JSON.parse(await readFile(new URL('../data/rubrics.json', import.meta.url), 'utf8'));
+  const rubric = indexRubrics(data).get('2025:english');
+  const selected = new Map([[itemKey(0, rubric.questions[0].items[0].label), true]]);
+  const result = tally(rubric, selected);
+  const oldSummary = { ...result.questions[0], max: 10, score: 10 };
+  const oldResult = { ...result, questions: [oldSummary, ...result.questions.slice(1)] };
+  const previous = addResult({ scores: [] }, oldResult, '2026-12-02', () => 'english').data;
+  const saved = addResult(previous, result, '2026-12-03');
+  assert.equal(saved.record.questions[0].max, 8);
+  assert.equal(saved.record.selfscore, 8);
+  assert.equal(saved.record.date, '2026-12-02');
+  const independent = structuredClone(previous);
+  independent.scores[0].questions[0].score = 7;
+  assert.throws(() => addResult(independent, result, '2026-12-03'), /配点が Study Atlas の記録と異なります/);
 });
 
 test('2019 mechanics reflects the single projection and the eight answer fields', async () => {

@@ -21,14 +21,15 @@ function isExam(record, year, subject) {
     [String(year), '東京大学前期' + year, year + '東京大学前期', '東京大学' + year, year + '東京大学'].includes(normalizeExam(record.name));
 }
 
-function markedQuestion(prior, item, date) {
-  if (prior && prior.max !== item.max) {
-    throw Error(item.name + 'の配点が Study Atlas の記録と異なります。Study Atlas で配点を確認してください。');
-  }
+function markedQuestion(prior, item, date, allowRevisedMax) {
   const previousMark = prior?.markingSystem?.score;
   const ownScore = prior?.score == null || (prior.markingSystem?.ownsScore === true && prior.score === previousMark);
   const ownSelfscore = prior?.selfscore == null ||
     (prior.markingSystem?.ownsSelfscore === true && prior.selfscore === previousMark);
+  if (prior && prior.max !== item.max &&
+      !(allowRevisedMax && Number.isFinite(previousMark) && ownScore && ownSelfscore)) {
+    throw Error(item.name + 'の配点が Study Atlas の記録と異なります。Study Atlas で配点を確認してください。');
+  }
   if (!ownSelfscore && prior.selfscore !== item.score) {
     throw Error(item.name + 'には別の自己採点の記録があります。Study Atlas で内容を確認してください。');
   }
@@ -91,8 +92,9 @@ export function addResult(data, result, date, makeId = () => crypto.randomUUID()
     throw Error('Study Atlas の既存記録には異なる大問形式が使われています。内容を確認してください。');
   }
   const incoming = science ? atlasQuestions(result, questions) : result.questions;
+  const allowRevisedMax = result.year === 2025 && result.subject === 'english';
   const annotated = new Map(incoming.map(item => [
-    item.name, markedQuestion(questions.find(question => question.name === item.name), item, date)
+    item.name, markedQuestion(questions.find(question => question.name === item.name), item, date, allowRevisedMax)
   ]));
   const merged = questions.map(question => annotated.get(question.name) ?? question);
   for (const question of annotated.values()) {
