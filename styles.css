@@ -297,3 +297,10 @@ dialog label.confirm-zero { display: flex; align-items: center; gap: 7px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+.review-field { display: grid; gap: .4rem; margin-block: .85rem; font-weight: 600; }
+.review-field textarea {
+  width: 100%; min-height: 3rem; box-sizing: border-box; resize: vertical;
+  padding: .55rem .7rem; border: 1px solid currentColor; border-radius: .5rem;
+  background: transparent; color: inherit; font: inherit; font-size: 16px; font-weight: 400;
+}

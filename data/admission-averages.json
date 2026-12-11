@@ -51,7 +51,7 @@
     "2019": {
       "source": {
         "name": "UTaisaku-Web 2019年度入試 得点開示集計",
-        "url": "https://todai.info/juken/data/2019/kaiji.php#kamoku_gaiyou"
+        "url": "https://todai.info/juken/data/2019/kaiji.php#rika"
       },
       "physics": [
         39.0,
@@ -67,7 +67,7 @@
     "2020": {
       "source": {
         "name": "UTaisaku-Web 2020年度入試 得点開示集計",
-        "url": "https://todai.info/juken/data/2020/kaiji.php#kamoku_gaiyou"
+        "url": "https://todai.info/juken/data/2020/kaiji.php#rika"
       },
       "physics": [
         39.5,
@@ -83,7 +83,7 @@
     "2021": {
       "source": {
         "name": "UTaisaku-Web 2021年度入試 得点開示集計",
-        "url": "https://todai.info/juken/data/2021/kaiji.php#kamoku_gaiyou"
+        "url": "https://todai.info/juken/data/2021/kaiji_6.php#rika"
       },
       "physics": [
         39.7,
@@ -99,7 +99,7 @@
     "2022": {
       "source": {
         "name": "UTaisaku-Web 2022年度入試 得点開示集計",
-        "url": "https://todai.info/juken/data/2022/kaiji.php#kamoku_gaiyou"
+        "url": "https://todai.info/juken/data/2022/kaiji_6.php#rika"
       },
       "physics": [
         39.6,
@@ -115,7 +115,7 @@
     "2023": {
       "source": {
         "name": "UTaisaku-Web 2023年度入試 得点開示集計",
-        "url": "https://todai.info/juken/data/2023/kaiji.php#kamoku_gaiyou"
+        "url": "https://todai.info/juken/data/2023/kaiji_6.php#rika"
       },
       "physics": [
         38.8,
@@ -131,7 +131,7 @@
     "2024": {
       "source": {
         "name": "UTaisaku-Web 2024年度入試 得点開示集計",
-        "url": "https://todai.info/juken/data/2024/kaiji.php#kamoku_gaiyou"
+        "url": "https://todai.info/juken/data/2024/kaiji_6.php#rika"
       },
       "physics": [
         35.5,
@@ -147,7 +147,7 @@
     "2025": {
       "source": {
         "name": "UTaisaku-Web 2025年度入試 得点開示集計",
-        "url": "https://todai.info/juken/data/2025/kaiji.php#kamoku_gaiyou"
+        "url": "https://todai.info/juken/data/2025/kaiji_6.php#rika"
       },
       "physics": [
         40.1,
@@ -163,7 +163,7 @@
     "2026": {
       "source": {
         "name": "UTaisaku-Web 2026年度入試 得点開示集計",
-        "url": "https://todai.info/juken/data/2026/kaiji.php#kamoku_gaiyou"
+        "url": "https://todai.info/juken/data/2026/kaiji_6.php#rika"
       },
       "physics": [
         41.4,

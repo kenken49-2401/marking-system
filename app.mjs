@@ -1,5 +1,5 @@
 import { examKey, firstYear, indexRubrics, isScience, itemKey, lastYear, localDate, restoreSelection, subjects, tally } from './marking.mjs';
-import { saveResult } from './study-atlas.mjs';
+import { reviewNoteKey, reviewNoteLimit, saveResult } from './study-atlas.mjs';
 import { forgetToken, loadToken, storeToken } from './device-token.mjs';
 
 const get = id => document.getElementById(id);
@@ -17,6 +17,7 @@ const openSave = get('open-save');
 const forgetButton = get('forget-token');
 const selectedByExam = new Map();
 const draftsKey = 'marking-system-drafts-v1';
+const reviewKey = 'marking-system-review-v1';
 const timesKey = 'marking-system-times-v1';
 const viewKey = 'marking-system-view-v1';
 const rate = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 1 });
@@ -45,6 +46,8 @@ function writeStorage(key, value) {
 
 const view = readStorage(viewKey, {});
 const drafts = readStorage(draftsKey, {});
+const storedReview = readStorage(reviewKey, {});
+const reviews = typeof storedReview === 'object' && !Array.isArray(storedReview) ? storedReview : {};
 const storedTimes = readStorage(timesKey, {});
 const savedTimes = typeof storedTimes === 'object' && !Array.isArray(storedTimes) ? storedTimes : {};
 if (drafts && typeof drafts === 'object') {
@@ -99,7 +102,8 @@ function averageTable(title, scores, source, digits, groups = scienceStreams) {
   }
   table.append(caption, body);
   const attribution = element('p', 'admission-source');
-  attribution.append('出典　', sourceLink(source));
+  const host = new URL(source.url).hostname.replace(/^www\./, '');
+  attribution.append('出典：', sourceLink(source), '（' + host + '）');
   const group = element('div');
   group.append(table, attribution);
   return group;
@@ -120,18 +124,20 @@ function renderAverages() {
     const max = isScience(subject) ? 60 : 120;
     entries.push(averageTable(subjectTitle + '（' + max + '点満点・開示集計）',
       subjectData[subject] ?? subjectData.scores, subjectData.source, 1, subjectData.groups));
-    entries.push(element('p', '', '個人成績の提供者を対象とした集計です。'));
+    entries.push(element('p', '', '成績を提供した合格者の集計です。大学公式の科目別平均点ではありません。'));
   } else {
     entries.push(element('p', '', year + '年度の' + subjectTitle + 'の合格者平均点は、出典を確認できる資料がありません。'));
   }
-  const { years, source, official } = averages.totals;
-  const total = years[year];
-  if (total) {
-    const totalSource = official.years.includes(year) ? official.source : source;
-    entries.push(averageTable('総合点（550点満点・共通テスト等の換算点を含む）',
-      total, totalSource, 4));
-  } else {
-    entries.push(element('p', '', '総合平均点も出典を確認できる資料がありません。'));
+  if (!isScience(subject)) {
+    const { years, source, official } = averages.totals;
+    const total = years[year];
+    if (total) {
+      const totalSource = official.years.includes(year) ? official.source : source;
+      entries.push(averageTable('総合点（550点満点・共通テスト等の換算点を含む）',
+        total, totalSource, 4));
+    } else {
+      entries.push(element('p', '', '総合平均点も出典を確認できる資料がありません。'));
+    }
   }
   target.replaceChildren(...entries);
 }
@@ -232,7 +238,35 @@ partialForm.addEventListener('submit', event => {
 });
 get('cancel-partial').addEventListener('click', () => partialDialog.close());
 
-function renderQuestion(question, index) {
+function makeReviewField(key, label) {
+  const exam = examKey(rubric.year, rubric.subject);
+  const draft = reviews[exam] ??= {};
+  const wrapper = element('label', 'review-field', label);
+  const input = element('textarea');
+  input.rows = 2;
+  input.maxLength = reviewNoteLimit;
+  input.placeholder = '次に見直したいことなど';
+  input.value = draft[key]?.text ?? '';
+  input.addEventListener('input', () => {
+    draft[key] = { text: input.value, before: draft[key]?.before ?? '' };
+    writeStorage(reviewKey, reviews);
+    setText('save-status', '');
+  });
+  wrapper.append(input);
+  return wrapper;
+}
+
+function pendingReview(result) {
+  const draft = reviews[examKey(result.year, result.subject)] ?? {};
+  const keys = new Set([reviewNoteKey(result.subject), ...result.questions.map(q => reviewNoteKey(result.subject, q.name))]);
+  return [...keys].flatMap(key => {
+    const edit = draft[key];
+    const text = edit?.text?.trim();
+    return typeof text === 'string' && text !== edit.before ? [{ key, text, before: edit.before }] : [];
+  });
+}
+
+function renderQuestion(question, index, reviewKeys) {
   const section = element('section', 'question');
   const heading = element('div', 'question-heading');
   const title = element('h3', '', question.label);
@@ -300,6 +334,12 @@ function renderQuestion(question, index) {
     renderItems.push(render);
   }
   section.append(heading, items);
+  const noteKey = reviewKeys[index];
+  if (reviewKeys.lastIndexOf(noteKey) === index) {
+    const name = noteKey.split(':').at(-1);
+    const label = /^\d+$/.test(name) ? '第' + name + '問' : question.label;
+    section.append(makeReviewField(noteKey, label + 'の振り返りメモ'));
+  }
   return { section, subtotal, segment, renderItems, timeInput };
 }
 
@@ -331,7 +371,9 @@ function setExam() {
   const saved = savedTimes[key];
   minutes = Array.isArray(saved) ? saved.map(value => Number.isSafeInteger(value) && value > 0 ? value : null) : [];
   savedTimes[key] = minutes;
-  questionViews = rubric.questions.map(renderQuestion);
+  get('subject-review').replaceChildren(makeReviewField(reviewNoteKey(rubric.subject), '科目全体の振り返りメモ'));
+  const reviewKeys = tally(rubric, new Map()).questions.map(q => reviewNoteKey(rubric.subject, q.name));
+  questionViews = rubric.questions.map((question, index) => renderQuestion(question, index, reviewKeys));
   get('questions').replaceChildren(...questionViews.map(question => question.section));
   get('meter').replaceChildren(...questionViews.map(question => question.segment));
   setText('exam-title', rubric.year + '年度 ' + subjects[activeSubject] + 'の得点');
@@ -397,6 +439,14 @@ openSave.addEventListener('click', async () => {
   form.elements.confirmZero.checked = false;
   dialog.showModal();
 });
+form.elements.target.addEventListener('change', () => {
+  const result = tally(rubric, selected, minutes);
+  const confirmZero = form.elements.target.value !== 'review' && result.score === 0;
+  get('confirm-zero').hidden = !confirmZero;
+  form.elements.confirmZero.required = confirmZero;
+  form.elements.confirmZero.checked = false;
+  setText('dialog-status', '');
+});
 forgetButton.addEventListener('click', async () => {
   if (busy) return;
   busy = true;
@@ -428,12 +478,26 @@ form.addEventListener('submit', async event => {
   const date = dateField.value;
   const target = form.elements.target.value;
   const result = tally(rubric, selected, minutes);
+  const reviewEdits = pendingReview(result);
+  if (target === 'review' && !reviewEdits.length) {
+    setText('dialog-status', '保存する振り返りメモを入力してください。');
+    return;
+  }
+  if (target === 'paper' && reviewEdits.length) {
+    setText('dialog-status', '振り返りメモも保存するには「過去問・模試」を選んでください。メモはこのブラウザーに残っています。');
+    return;
+  }
   busy = true;
   const controls = [...form.querySelectorAll('button, input, select')];
   controls.forEach(control => { control.disabled = true; });
   setText('dialog-status', 'Study Atlas に保存しています。');
   try {
-    const record = await saveResult(token, result, date, { target });
+    const record = await saveResult(token, { ...result, reviewEdits }, date, { target });
+    if (reviewEdits.length) {
+      const draft = reviews[examKey(result.year, result.subject)];
+      for (const edit of reviewEdits) draft[edit.key].before = edit.text;
+      writeStorage(reviewKey, reviews);
+    }
     let tokenStatus = '';
     try {
       if (remember && entered) await storeToken(token);
@@ -442,8 +506,8 @@ form.addEventListener('submit', async event => {
       tokenStatus = remember ? ' このブラウザーにトークンを記憶できませんでした。' : ' 保存したトークンを削除できませんでした。';
     }
     const destination = target === 'paper' ? '過去問埋め' : '過去問・模試';
-    const saved = result.year + '年度 ' + subjects[result.subject] + 'の自己採点を「' + destination + '」に保存しました。';
-    setText('save-status', saved + (record.date && record.date !== date ? ' 記録の日付は既存の ' + record.date + ' です。' : '') + tokenStatus);
+    const saved = target === 'review' ? '振り返りメモを保存しました。点数は変更していません。' : result.year + '年度 ' + subjects[result.subject] + (reviewEdits.length ? 'の自己採点と振り返りメモを「' : 'の自己採点を「') + destination + '」に保存しました。';
+    setText('save-status', saved + (target !== 'review' && record.date && record.date !== date ? ' 記録の日付は既存の ' + record.date + ' です。' : '') + tokenStatus);
     dialog.close();
   } catch (error) {
     setText('dialog-status', error instanceof TypeError ? 'GitHub に接続できませんでした。通信状態を確認してください。' : error.message);

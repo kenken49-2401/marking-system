@@ -8,6 +8,36 @@ const legacySha = '9c540539d6206131178fbff1d08ed36369c6da38';
 const validSha = sha => /^[a-f0-9]{40}$/.test(sha ?? '');
 const scienceNames = [subjects.physics, subjects.chemistry].flatMap(subject => [1, 2, 3].map(index => subject + index));
 const atlasSubject = subject => isScience(subject) ? '理科' : subject === 'math' ? '数学' : subjects[subject];
+export const reviewNoteLimit = 2000;
+
+export function reviewNoteKey(subject, question = null) {
+  const label = isScience(subject) ? subjects[subject] : atlasSubject(subject);
+  if (!label) throw Error('科目を確認してください。');
+  if (question === null) return 'subject:' + label;
+  const value = question.normalize('NFKC').trim().replace(/^大問(?=\d)/, '');
+  const key = subject === 'english' ? value.replace(/^([124])(?:A(?:[・･/+]?(?:[124])?B)?|B)$/, '$1') :
+    subject === 'chemistry' ? value.replace(/^(化学[123])I{1,2}$/, '$1') : value;
+  return 'question:' + label + ':' + key;
+}
+
+function mergeReviewNotes(prior, result) {
+  const edits = result.reviewEdits ?? [];
+  if (!edits.length) return {};
+  const allowed = new Set([reviewNoteKey(result.subject), ...result.questions.map(q => reviewNoteKey(result.subject, q.name))]);
+  const reviewNotes = { ...prior?.reviewNotes };
+  for (const { key, text, before } of edits) {
+    if (!allowed.has(key) || typeof text !== 'string' || typeof before !== 'string' || text.length > reviewNoteLimit) {
+      throw Error('振り返りメモの保存先、または文字数を確認してください（2,000文字以内）。');
+    }
+    const current = Object.hasOwn(reviewNotes, key) ? reviewNotes[key] : '';
+    if (current === text) continue;
+    if (current !== before) throw Error('同じ欄にStudy Atlasの別のメモがあります。上書きせずに止めました。Study Atlasで内容を確認してください。');
+    if (text) reviewNotes[key] = text;
+    else delete reviewNotes[key];
+  }
+  return { reviewNotes };
+}
+
 const chemistrySplits = scienceNames.filter(name => name.startsWith('化学')).flatMap(name => [name + 'Ⅰ', name + 'Ⅱ']);
 const hasMinutes = question => Number.isSafeInteger(question.minutes) && question.minutes > 0;
 
@@ -124,7 +154,8 @@ export function addResult(data, result, date, makeId = () => crypto.randomUUID()
     selfscore,
     parts: merged.map(question => question.score ?? null),
     questions: merged,
-    subjectTags: prior?.subjectTags ?? []
+    subjectTags: prior?.subjectTags ?? [],
+    ...mergeReviewNotes(prior, result)
   };
   if (scoreComplete && (record.score < 0 || record.score > max)) throw Error('既存の得点が満点の範囲外です。');
   let updated = { ...data, scores: prior ? data.scores.map(entry => entry === prior ? record : entry) : [...data.scores, record] };
@@ -134,6 +165,22 @@ export function addResult(data, result, date, makeId = () => crypto.randomUUID()
       (previous, question) => ({ ...previous, minutes: question.minutes })).data;
   }
   return { data: updated, record };
+}
+
+export function addReviewOnly(data, result) {
+  const candidates = data.scores.filter(record => isExam(record, result.year, atlasSubject(result.subject)));
+  if (candidates.length !== 1) throw Error('メモだけ保存するには、同じ年度・科目の採点記録が1件必要です。');
+  const [prior] = candidates;
+  const prefix = reviewNoteKey(result.subject);
+  const questions = (prior.questions ?? []).filter(q => typeof q.name === 'string' &&
+    (!isScience(result.subject) || q.name.startsWith(subjects[result.subject])));
+  if (isScience(result.subject) && !questions.length) throw Error('この科目の採点記録がまだありません。');
+  const available = new Set([prefix, ...questions.map(q => reviewNoteKey(result.subject, q.name))]);
+  if ((result.reviewEdits ?? []).some(edit => !available.has(edit.key))) {
+    throw Error('一部の大問が Study Atlas の採点記録にありません。');
+  }
+  const record = { ...prior, ...mergeReviewNotes(prior, result) };
+  return { data: { ...data, scores: data.scores.map(entry => entry === prior ? record : entry) }, record };
 }
 
 function updatePaper(data, year, subject, questions, makeId, update) {
@@ -213,9 +260,10 @@ export async function saveResult(token, result, date, { fetchImpl = fetch, targe
   if (data?.schema_version !== 1 || !['scores', 'studies', 'tasks'].every(key => Array.isArray(data[key]))) {
     throw Error('Study Atlas のデータ形式が正しくありません。');
   }
-  const updated = target === 'paper' ? addPaperResult(data, result, date) : addResult(data, result, date);
+  const updated = target === 'paper' ? addPaperResult(data, result, date) :
+    target === 'review' ? addReviewOnly(data, result) : addResult(data, result, date);
   if (JSON.stringify(updated.data) === JSON.stringify(data)) return updated.record;
-  const payload = { message: 'Save UTokyo science self-marking', branch: 'main', sha: remote.sha, content: encode(updated.data) };
+  const payload = { message: target === 'review' ? 'Save UTokyo reflection notes' : 'Save UTokyo science self-marking', branch: 'main', sha: remote.sha, content: encode(updated.data) };
   await verifyStore();
   const response = await fetchImpl(contentUrl, {
     ...options,

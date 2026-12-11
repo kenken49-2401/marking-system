@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { addPaperResult, addResult, saveResult } from '../study-atlas.mjs';
+import { addPaperResult, addResult, addReviewOnly, reviewNoteKey, saveResult } from '../study-atlas.mjs';
 
 const date = '2026-11-29';
 const empty = { schema_version: 1, studies: [], tasks: [], scores: [], unknown: { keep: true } };
@@ -138,4 +138,40 @@ test('records in Past Paper Progress while preserving history and unrelated deta
   assert.equal(retimed.record.resultsByQuestion['物理1'].score, 4);
   assert.equal(saved.record.resultsByQuestion['化学1'].score, 10);
   assert.throws(() => addPaperResult(old, result('chemistry'), date), /得点が記録/);
+});
+
+test('saves reflection notes to Study Atlas without replacing another subject or a concurrent note', () => {
+  const prior = add(empty, result('chemistry'));
+  prior.record.reviewNotes = { 'subject:化学': '先に入力したメモ' };
+  const subject = { key: 'subject:物理', text: '全体の振り返り', before: '' };
+  const question = { key: 'question:物理:物理2', text: '電磁気を復習', before: '' };
+  const marked = { ...result(), reviewEdits: [subject, question] };
+  const withNotes = add(prior.data, marked);
+  assert.deepEqual(withNotes.record.reviewNotes, {
+    'subject:化学': '先に入力したメモ',
+    'subject:物理': '全体の振り返り',
+    'question:物理:物理2': '電磁気を復習'
+  });
+  assert.deepEqual(add(withNotes.data, result()).record.reviewNotes, withNotes.record.reviewNotes);
+  assert.deepEqual(add(withNotes.data, marked).data, withNotes.data);
+  assert.throws(() => add(withNotes.data, { ...marked, reviewEdits: [{ ...subject, text: '別のメモ' }] }), /上書き/);
+  const cleared = add(withNotes.data, { ...marked, reviewEdits: [{ ...subject, text: '', before: subject.text }] });
+  assert.equal(Object.hasOwn(cleared.record.reviewNotes, subject.key), false);
+  assert.equal(cleared.record.reviewNotes[question.key], question.text);
+  assert.throws(() => add(prior.data, { ...marked, reviewEdits: [{ ...subject, text: 'a'.repeat(2001) }] }), /2,000/);
+});
+
+test('matches Atlas question groups and normalizes split questions', () => {
+  assert.equal(reviewNoteKey('english', '１Ａ'), reviewNoteKey('english', '1B'));
+  assert.equal(reviewNoteKey('chemistry', '化学１Ⅱ'), 'question:化学:化学1');
+  assert.equal(reviewNoteKey('math', '大問3'), 'question:数学:3');
+});
+
+test('can attach a comment to a previously saved exam without touching scores or date', () => {
+  const previous = add(empty, result()).data;
+  const out = addReviewOnly(previous, { ...result('physics', [0, 0, 0]),
+    reviewEdits: [{ key: 'question:物理:物理2', text: 'メモだけ', before: '' }]
+  });
+  assert.deepEqual(out.record, { ...previous.scores[0], reviewNotes: { 'question:物理:物理2': 'メモだけ' } });
+  assert.throws(() => addReviewOnly(empty, result()), /採点記録/);
 });
