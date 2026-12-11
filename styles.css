@@ -301,7 +301,7 @@ dialog label.confirm-zero { display: flex; align-items: center; gap: 7px; }
 #subject-review { padding: .15rem clamp(15px, 3.5vw, 23px); border-bottom: 1px solid var(--line); }
 .review-field { display: grid; gap: .4rem; margin-block: .85rem; font-weight: 600; }
 .review-field textarea {
-  width: 100%; min-height: 3rem; box-sizing: border-box; resize: vertical;
+  width: 100%; min-height: 3rem; box-sizing: border-box; resize: none; overflow-y: hidden;
   padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 10px;
   background: var(--tile); color: var(--ink); font: inherit; font-size: 16px; font-weight: 400;
 }

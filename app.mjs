@@ -238,6 +238,18 @@ partialForm.addEventListener('submit', event => {
 });
 get('cancel-partial').addEventListener('click', () => partialDialog.close());
 
+function resizeReviewField(input) {
+  input.style.height = '';
+  const border = input.offsetHeight - input.clientHeight;
+  if (input.scrollHeight > input.clientHeight) input.style.height = (input.scrollHeight + border) + 'px';
+}
+
+function resizeReviewFields() {
+  sheet.querySelectorAll('.review-field textarea').forEach(resizeReviewField);
+}
+
+window.addEventListener('resize', resizeReviewFields);
+
 function makeReviewField(key, label) {
   const exam = examKey(rubric.year, rubric.subject);
   const draft = reviews[exam] ??= {};
@@ -248,6 +260,7 @@ function makeReviewField(key, label) {
   input.placeholder = '次に見直したいことなど';
   input.value = draft[key]?.text ?? '';
   input.addEventListener('input', () => {
+    resizeReviewField(input);
     draft[key] = { text: input.value, before: draft[key]?.before ?? '' };
     writeStorage(reviewKey, reviews);
     setText('save-status', '');
@@ -375,6 +388,7 @@ function setExam() {
   const reviewKeys = tally(rubric, new Map()).questions.map(q => reviewNoteKey(rubric.subject, q.name));
   questionViews = rubric.questions.map((question, index) => renderQuestion(question, index, reviewKeys));
   get('questions').replaceChildren(...questionViews.map(question => question.section));
+  resizeReviewFields();
   get('meter').replaceChildren(...questionViews.map(question => question.segment));
   setText('exam-title', rubric.year + '年度 ' + subjects[activeSubject] + 'の得点');
   renderAverages();
