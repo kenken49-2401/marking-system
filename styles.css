@@ -231,12 +231,23 @@ select {
 .item input:indeterminate + .tile .state-icon::before { content: "−"; }
 .tile small { color: var(--muted); font-size: .84rem; }
 .partial-button { min-height: 36px; padding: 4px 8px; background: transparent; border-color: transparent; color: var(--accent); font-size: .85rem; }
-.save-panel { padding: 18px 23px; border-top: 1px solid var(--line); background: var(--raised); }
+.save-panel { display: grid; justify-content: stretch; gap: 12px; padding: 18px 23px; border-top: 1px solid var(--line); background: var(--raised); }
+.save-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 11rem); gap: 10px; }
+.save-panel label { display: grid; gap: 6px; color: var(--muted); font-size: .875rem; font-weight: 650; min-width: 0; }
+.save-panel select, .save-panel input:not([type="checkbox"]) { width: 100%; min-width: 0; min-height: 44px; padding: 8px 12px; font-size: 16px; }
+.save-panel label.confirm-zero { display: flex; align-items: center; gap: 7px; }
+.save-panel label[hidden] { display: none; }
+.save-panel > button { justify-self: start; }
+.save-settings { color: var(--muted); font-size: .9rem; }
+.save-settings summary { cursor: pointer; min-height: 44px; padding-block: 10px; }
+.save-credentials { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.save-credentials button { justify-self: start; }
+@media (max-width: 480px) { .save-fields { grid-template-columns: minmax(0,1fr); } }
 .save-panel p { margin-top: 3px; font-size: .9rem; }
 .primary { background: var(--solid); color: var(--on-solid); border-color: var(--solid); }
 .primary:hover:not(:disabled) { filter: brightness(1.07); }
-.save-status:empty, #dialog-status:empty { display: none; }
-.save-status { padding: 12px 23px; }
+.save-status:empty { display: none; }
+.save-status { overflow-wrap: anywhere; }
 .references { margin-top: 18px; padding: 13px 19px; }
 .references summary { font-weight: 700; }
 .references p, .references ul { margin: 10px 0 0; font-size: .9rem; overflow-wrap: anywhere; }
@@ -289,7 +300,6 @@ dialog label.confirm-zero { display: flex; align-items: center; gap: 7px; }
   .content { padding-inline: 13px; }
   .score-panel, .question, .save-panel { padding-inline: 13px; }
   .items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .save-panel { align-items: start; flex-direction: column; }
   .save-panel button { width: 100%; }
   .brand { font-size: .9rem; }
   .atlas-link { padding-inline: 8px; }

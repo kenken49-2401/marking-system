@@ -7,13 +7,13 @@ const setText = (id, text) => { get(id).textContent = text; };
 const yearSelect = get('year');
 const subjectButtons = document.querySelectorAll('[data-subject]');
 const sheet = get('sheet');
-const dialog = get('save-dialog');
 const form = get('save-form');
 const partialDialog = get('partial-dialog');
 const partialForm = get('partial-form');
 const tokenField = form.elements.token;
 const dateField = form.elements.date;
-const openSave = get('open-save');
+const submitSave = get('submit-save');
+const settings = get('token-settings');
 const forgetButton = get('forget-token');
 const selectedByExam = new Map();
 const draftsKey = 'marking-system-drafts-v1';
@@ -174,6 +174,7 @@ function showScore() {
     subtotal.textContent = question.score + ' / ' + question.max + '点';
     segment.style.width = (question.score * 100 / result.max) + '%';
   });
+  refreshSaveOptions(result);
   return result;
 }
 
@@ -420,54 +421,41 @@ get('reset').addEventListener('click', () => {
 
 function updateTokenStatus(message = '') {
   const saved = !!rememberedToken;
-  tokenField.required = !saved;
   tokenField.placeholder = saved ? '保存済み。変更する場合のみ入力' : '';
   forgetButton.hidden = !saved;
+  setText('token-summary', 'GitHub 接続設定' + (saved ? '（接続情報あり）' : ''));
   const status = message || (saved ? 'このブラウザーに保存したトークンを使います。' : '');
   get('token-status').hidden = !status;
   setText('token-status', status);
 }
 
-document.querySelector('a[href="#references"]').addEventListener('click', () => { get('references').open = true; });
-openSave.addEventListener('click', async () => {
-  if (questionViews.some(({ timeInput }) => !timeInput.reportValidity())) return;
-  openSave.disabled = true;
-  try {
-    rememberedToken = await loadToken();
-    updateTokenStatus();
-  } catch {
-    rememberedToken = '';
-    updateTokenStatus('このブラウザーのトークン保存先を読み込めません。トークンを入力してください。');
-  } finally {
-    openSave.disabled = false;
-  }
-  const result = tally(rubric, selected, minutes);
-  setText('save-result', result.year + '年度 ' + subjects[result.subject] + ' ' + result.score + ' / ' + result.max + '点');
-  setText('dialog-status', '');
-  tokenField.value = '';
-  form.elements.rememberToken.checked = true;
-  form.elements.target.value = 'scores';
-  dateField.value ||= localDate();
-  get('confirm-zero').hidden = result.score !== 0;
-  form.elements.confirmZero.required = result.score === 0;
-  form.elements.confirmZero.checked = false;
-  dialog.showModal();
-});
-form.elements.target.addEventListener('change', () => {
-  const result = tally(rubric, selected, minutes);
-  const confirmZero = form.elements.target.value !== 'review' && result.score === 0;
+function refreshSaveOptions(result) {
+  const reviewOnly = form.elements.target.value === 'review';
+  dateField.disabled = reviewOnly;
+  dateField.required = !reviewOnly;
+  get('save-date').hidden = reviewOnly;
+  const confirmZero = !reviewOnly && result?.score === 0;
   get('confirm-zero').hidden = !confirmZero;
   form.elements.confirmZero.required = confirmZero;
+  if (!confirmZero) form.elements.confirmZero.checked = false;
+}
+
+document.querySelector('a[href="#references"]').addEventListener('click', () => { get('references').open = true; });
+dateField.value = localDate();
+form.elements.target.addEventListener('change', () => {
   form.elements.confirmZero.checked = false;
-  setText('dialog-status', '');
+  refreshSaveOptions(rubric && tally(rubric, selected, minutes));
+  setText('save-status', '');
 });
 forgetButton.addEventListener('click', async () => {
   if (busy) return;
   busy = true;
   forgetButton.disabled = true;
+  submitSave.disabled = true;
   try {
     await forgetToken();
     rememberedToken = '';
+    tokenField.value = '';
     updateTokenStatus('このブラウザーから保存したトークンを削除しました。');
     tokenField.focus();
   } catch {
@@ -475,36 +463,37 @@ forgetButton.addEventListener('click', async () => {
   } finally {
     busy = false;
     forgetButton.disabled = false;
+    submitSave.disabled = false;
   }
-});
-get('cancel-save').addEventListener('click', () => { if (!busy) dialog.close(); });
-dialog.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
-dialog.addEventListener('close', () => {
-  tokenField.value = '';
-  rememberedToken = '';
 });
 form.addEventListener('submit', async event => {
   event.preventDefault();
-  if (busy) return;
-  const entered = tokenField.value.trim();
+  if (busy || !rubric) return;
+  if (questionViews.some(({ timeInput }) => !timeInput.reportValidity())) return;
+  const entered = settings.open ? tokenField.value.trim() : '';
   const token = entered || rememberedToken;
-  const remember = form.elements.rememberToken.checked;
   const date = dateField.value;
   const target = form.elements.target.value;
   const result = tally(rubric, selected, minutes);
   const reviewEdits = pendingReview(result);
   if (target === 'review' && !reviewEdits.length) {
-    setText('dialog-status', '保存する振り返りメモを入力してください。');
+    setText('save-status', '保存する振り返りメモを入力してください。');
     return;
   }
   if (target === 'paper' && reviewEdits.length) {
-    setText('dialog-status', '振り返りメモも保存するには「過去問・模試」を選んでください。メモはこのブラウザーに残っています。');
+    setText('save-status', '振り返りメモも保存するには「過去問・模試」を選んでください。メモはこのブラウザーに残っています。');
+    return;
+  }
+  if (!token) {
+    settings.open = true;
+    setText('save-status', '最初に GitHub 接続設定でトークンを入力してください。');
+    tokenField.focus();
     return;
   }
   busy = true;
-  const controls = [...form.querySelectorAll('button, input, select')];
+  const controls = [...form.querySelectorAll('button, input, select')].filter(control => !control.disabled);
   controls.forEach(control => { control.disabled = true; });
-  setText('dialog-status', 'Study Atlas に保存しています。');
+  setText('save-status', 'Study Atlas に保存しています。');
   try {
     const record = await saveResult(token, { ...result, reviewEdits }, date, { target });
     if (reviewEdits.length) {
@@ -513,21 +502,27 @@ form.addEventListener('submit', async event => {
       writeStorage(reviewKey, reviews);
     }
     let tokenStatus = '';
-    try {
-      if (remember && entered) await storeToken(token);
-      if (!remember && rememberedToken) await forgetToken();
-    } catch {
-      tokenStatus = remember ? ' このブラウザーにトークンを記憶できませんでした。' : ' 保存したトークンを削除できませんでした。';
+    if (entered && form.elements.rememberToken.checked) {
+      try {
+        await storeToken(token);
+        rememberedToken = token;
+      } catch {
+        tokenStatus = ' このブラウザーにトークンを記憶できませんでした。';
+      }
     }
+    tokenField.value = '';
+    updateTokenStatus();
+    settings.open = false;
     const destination = target === 'paper' ? '過去問埋め' : '過去問・模試';
     const saved = target === 'review' ? '振り返りメモを保存しました。点数は変更していません。' : result.year + '年度 ' + subjects[result.subject] + (reviewEdits.length ? 'の自己採点と振り返りメモを「' : 'の自己採点を「') + destination + '」に保存しました。';
     setText('save-status', saved + (target !== 'review' && record.date && record.date !== date ? ' 記録の日付は既存の ' + record.date + ' です。' : '') + tokenStatus);
-    dialog.close();
   } catch (error) {
-    setText('dialog-status', error instanceof TypeError ? 'GitHub に接続できませんでした。通信状態を確認してください。' : error.message);
+    setText('save-status', error instanceof TypeError ? 'GitHub に接続できませんでした。通信状態を確認してください。' : error.message);
   } finally {
     busy = false;
     controls.forEach(control => { control.disabled = false; });
+    form.elements.confirmZero.checked = false;
+    refreshSaveOptions(rubric && tally(rubric, selected, minutes));
   }
 });
 
@@ -550,6 +545,13 @@ try {
     });
   }
   setExam();
+  try {
+    rememberedToken = await loadToken();
+    updateTokenStatus();
+  } catch {
+    updateTokenStatus('このブラウザーに保存したトークンを読み込めません。必要なら入力し直してください。');
+  }
+  submitSave.disabled = false;
 } catch (error) {
   yearSelect.disabled = true;
   subjectButtons.forEach(button => { button.disabled = true; });
