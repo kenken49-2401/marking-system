@@ -241,40 +241,53 @@ export async function saveResult(token, result, date, { fetchImpl = fetch, targe
     'X-GitHub-Api-Version': '2022-11-28'
   };
   const options = { headers, cache: 'no-store', redirect: 'error' };
-  const verifyStore = async () => {
+  const verifyPrivacy = async () => {
     const metadata = await requireOk(await fetchImpl(repository, options), '非公開リポジトリを確認できません。トークンの権限をご確認ください');
     if (metadata.private !== true || metadata.full_name !== 'kenken49-2401/study-atlas-data') {
       throw Error('Study Atlas の非公開リポジトリを確認できません。');
     }
+  };
+  const verifyLegacy = async () => {
     const legacy = await requireOk(await fetchImpl(legacyUrl, options), 'Study Atlas の旧保存先を確認できません');
     if (legacy.sha !== legacySha) throw Error('Study Atlas の旧保存先が更新されています。Study Atlas で新旧の記録を確認してください。');
   };
-  await verifyStore();
-  const remote = await requireOk(await fetchImpl(contentUrl + '?ref=main', options), 'Study Atlas のデータを読み込めません');
-  if (remote.type !== 'file' || remote.encoding !== 'base64' || !validSha(remote.sha) ||
-      typeof remote.content !== 'string' || remote.content.length > 2 * 1024 * 1024) {
-    throw Error('Study Atlas のデータ形式が正しくありません。');
+  const verifyStore = () => Promise.all([verifyPrivacy(), verifyLegacy()]);
+  return attempt();
+
+  async function attempt(previous) {
+    await verifyStore();
+    const remote = await requireOk(await fetchImpl(contentUrl + '?ref=main', options), 'Study Atlas のデータを読み込めません');
+    if (remote.type !== 'file' || remote.encoding !== 'base64' || !validSha(remote.sha) ||
+        typeof remote.content !== 'string' || remote.content.length > 2 * 1024 * 1024) {
+      throw Error('Study Atlas のデータ形式が正しくありません。');
+    }
+    const bytes = Uint8Array.from(atob(remote.content.replace(/\s/g, '')), char => char.charCodeAt(0));
+    const data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+    if (data?.schema_version !== 1 || !['scores', 'studies', 'tasks'].every(key => Array.isArray(data[key]))) {
+      throw Error('Study Atlas のデータ形式が正しくありません。');
+    }
+    // Replay only if neither destination changed during the racing write.
+    if (previous && ['scores', 'pastPapers'].some(key =>
+      JSON.stringify(previous[key]) !== JSON.stringify(data[key]))) {
+      throw Error('得点または過去問が更新されました。Study Atlas で内容を確認してください。');
+    }
+    const updated = target === 'paper' ? addPaperResult(data, result, date) :
+      target === 'review' ? addReviewOnly(data, result) : addResult(data, result, date);
+    if (JSON.stringify(updated.data) === JSON.stringify(data)) return updated.record;
+    const payload = { message: target === 'review' ? 'Save UTokyo reflection notes' : 'Save UTokyo science self-marking', branch: 'main', sha: remote.sha, content: encode(updated.data) };
+    await verifyStore();
+    const response = await fetchImpl(contentUrl, {
+      ...options,
+      method: 'PUT',
+      headers: { ...headers, 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (response.status === 409 && !previous) return attempt(data);
+    if (response.status === 409 || response.status === 422) {
+      throw Error('保存先が更新されたか、トークンに書き込み権限がありません。確認してから再度保存してください。');
+    }
+    const saved = await requireOk(response, 'Study Atlas に保存できません');
+    if (!validSha(saved.content?.sha)) throw Error('保存結果を確認できませんでした。Study Atlas の記録をご確認ください。');
+    return updated.record;
   }
-  const bytes = Uint8Array.from(atob(remote.content.replace(/\s/g, '')), char => char.charCodeAt(0));
-  const data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
-  if (data?.schema_version !== 1 || !['scores', 'studies', 'tasks'].every(key => Array.isArray(data[key]))) {
-    throw Error('Study Atlas のデータ形式が正しくありません。');
-  }
-  const updated = target === 'paper' ? addPaperResult(data, result, date) :
-    target === 'review' ? addReviewOnly(data, result) : addResult(data, result, date);
-  if (JSON.stringify(updated.data) === JSON.stringify(data)) return updated.record;
-  const payload = { message: target === 'review' ? 'Save UTokyo reflection notes' : 'Save UTokyo science self-marking', branch: 'main', sha: remote.sha, content: encode(updated.data) };
-  await verifyStore();
-  const response = await fetchImpl(contentUrl, {
-    ...options,
-    method: 'PUT',
-    headers: { ...headers, 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  });
-  if (response.status === 409 || response.status === 422) {
-    throw Error('保存先が更新されたか、トークンに書き込み権限がありません。確認してから再度保存してください。');
-  }
-  const saved = await requireOk(response, 'Study Atlas に保存できません');
-  if (!validSha(saved.content?.sha)) throw Error('保存結果を確認できませんでした。Study Atlas の記録をご確認ください。');
-  return updated.record;
 }

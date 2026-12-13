@@ -95,9 +95,11 @@ test('validates the private store before saving against the latest content SHA',
 test('aborts when the repository is public and reports competing writes', async () => {
   const publicStore = mockGitHub({ privacy: false });
   await assert.rejects(saveResult('test', result(), date, { fetchImpl: publicStore.fetch }), /非公開/);
-  assert.equal(publicStore.calls.length, 1);
+  assert.equal(publicStore.calls.length, 2);
+  assert.ok(publicStore.calls.every(call => !call.method));
   const conflicts = mockGitHub({ putStatus: 409 });
   await assert.rejects(saveResult('test', result(), date, { fetchImpl: conflicts.fetch }), /更新/);
+  assert.equal(conflicts.calls.filter(call => call.method === 'PUT').length, 2);
 });
 
 test('keeps a compatible Atlas chemistry split and its existing official scores', () => {
