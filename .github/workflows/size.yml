@@ -1,0 +1,74 @@
+name: Compare isolated Contents PUT sizes
+on:
+  push:
+    branches: [bench/put-size-timing-1213]
+permissions:
+  contents: write
+jobs:
+  measure:
+    if: github.repository == 'kenken49-2401/marking-system' && github.run_attempt == '1'
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compare synthetic files
+        env:
+          BENCH_TOKEN: ${{ github.token }}
+        run: |
+          python -u - <<'PY'
+          import os,json,subprocess,mimetypes,time,threading,base64,hashlib,http.client,re
+          from pathlib import Path
+          from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+          from urllib.parse import urlsplit
+          
+          token=os.environ.pop("BENCH_TOKEN")
+          repo="kenken49-2401/marking-system"
+          branch="bench/put-size-data-1213"
+          seed="18bff690d044fd72b375db74de3438af376608d4"
+          
+          import queue
+          pool=queue.LifoQueue()
+          remaining=1000
+          def reset():
+              while not pool.empty():pool.get().close()
+          def api(path,body=None):
+              global remaining
+              t=time.perf_counter()
+              reused=False
+              try:
+                  conn=pool.get_nowait()
+                  reused=True
+              except queue.Empty:
+                  conn=http.client.HTTPSConnection("api.github.com",timeout=20)
+              try:
+                  conn.request("PUT" if body else "GET","/repos/"+repo+path,json.dumps(body) if body else None,
+                      {"Authorization":"Bearer "+token,"User-Agent":"isolated-save-test","Content-Type":"application/json","Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"})
+                  r=conn.getresponse()
+                  data=r.read()
+                  remaining=min(remaining,int(r.getheader("X-RateLimit-Remaining","1000")))
+                  if not path.startswith('/contents/results'):
+                      row['http'].append(dict(op='PUT' if body else 'repo' if not path else 'legacy' if 'sample-0.' in path else 'file',ms=(time.perf_counter()-t)*1000,reused=reused,status=r.status))
+                  if r.status not in (200,201):raise ValueError("HTTP "+str(r.status))
+                  return json.loads(data)
+              finally:
+                  if conn.sock:pool.put(conn)
+                  else:conn.close()
+          rows=[]
+          row=dict(http=[])
+          assert api('/contents/sample-0.json?ref='+branch)['sha']==seed
+          try:
+              for i in range(20):
+                  for kb in ([1,64] if i%2==0 else [64,1]):
+                      index=len(rows)+1
+                      row=dict(index=index,pair=i,kb=kb,http=[])
+                      rows.append(row)
+                      raw=json.dumps(dict(schema_version=1,studies=[],scores=[],tasks=[],padding='y'*(kb*1024),index=index)).encode()
+                      expected=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+                      res=api('/contents/sample-'+str(index)+'.json',dict(branch=branch,sha=seed,content=base64.b64encode(raw).decode(),message='Isolated payload size comparison '+str(index)))
+                      assert res['content']['sha']==expected and re.fullmatch('[a-f0-9]{40}',res['commit']['sha'])
+                      row.update(commit=res['commit']['sha'],blob=expected,bytes=len(raw))
+                      time.sleep(2)
+          finally:
+              reset()
+              out=base64.b64encode(json.dumps(rows).encode()).decode()
+              api('/contents/results-size.json',dict(branch=branch,content=out,message='Publish isolated PUT measurements'))
+          PY

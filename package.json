@@ -1,8 +1,0 @@
-{
-  "name": "marking-system",
-  "private": true,
-  "scripts": {
-    "dev": "python3 scripts/serve.py",
-    "test": "node --test"
-  }
-}
