@@ -1,5 +1,5 @@
 import { examKey, firstYear, indexRubrics, isScience, itemKey, lastYear, localDate, restoreSelection, subjects, tally } from './marking.mjs';
-import { reviewNoteKey, reviewNoteLimit, saveResult } from './study-atlas.mjs';
+import { reviewNoteKey, reviewNoteLimit, saveResult, clearStudyBase, prepareStudyBase } from './study-atlas.mjs';
 import { forgetToken, loadToken, storeToken } from './device-token.mjs';
 
 const get = id => document.getElementById(id);
@@ -33,6 +33,8 @@ let questionViews = [];
 let editingItem;
 let busy = false;
 let rememberedToken = '';
+tokenField.addEventListener('input', clearStudyBase);
+window.addEventListener('pagehide', clearStudyBase);
 
 function readStorage(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
@@ -453,6 +455,7 @@ forgetButton.addEventListener('click', async () => {
   forgetButton.disabled = true;
   submitSave.disabled = true;
   try {
+    clearStudyBase();
     await forgetToken();
     rememberedToken = '';
     tokenField.value = '';
@@ -510,6 +513,7 @@ form.addEventListener('submit', async event => {
         tokenStatus = ' このブラウザーにトークンを記憶できませんでした。';
       }
     }
+    if (rememberedToken !== token) clearStudyBase();
     tokenField.value = '';
     updateTokenStatus();
     settings.open = false;
@@ -547,6 +551,7 @@ try {
   setExam();
   try {
     rememberedToken = await loadToken();
+    if (rememberedToken) prepareStudyBase(rememberedToken).catch(() => {});
     updateTokenStatus();
   } catch {
     updateTokenStatus('このブラウザーに保存したトークンを読み込めません。必要なら入力し直してください。');

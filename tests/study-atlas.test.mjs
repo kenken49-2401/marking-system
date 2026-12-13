@@ -177,3 +177,35 @@ test('can attach a comment to a previously saved exam without touching scores or
   assert.deepEqual(out.record, { ...previous.scores[0], reviewNotes: { 'question:物理:物理2': 'メモだけ' } });
   assert.throws(() => addReviewOnly(empty, result()), /採点記録/);
 });
+
+import { prepareStudyBase, clearStudyBase } from '../study-atlas.mjs';
+test('warm write checks privacy and migration, new credentials trigger fresh read', async () => {
+  const api = mockGitHub();
+  await prepareStudyBase('test',api.fetch);
+  api.calls.length = 0;
+  await saveResult('test', result(), date, {fetchImpl:api.fetch});
+  assert.equal(api.calls.length,3);
+  assert.equal(api.calls[2].method,'PUT');
+  api.calls.length = 0;
+  await saveResult('new',result(),date,{fetchImpl:api.fetch});
+  assert.equal(api.calls.length,6);
+  clearStudyBase();
+});
+test('warm write stops on changed destination and does not replay 422',async () => {
+  for (const mode of ['public','rename','legacy','422','offline']) {
+    const api = mockGitHub({putStatus:422});
+    let changed = false;
+    const fetchImpl = async (url,options) => {
+      if (changed && mode==='offline') throw new TypeError('offline');
+      if (changed && mode==='legacy' && url.includes('study.enc')) return Response.json({sha:'0'.repeat(40)});
+      if (changed && ['public','rename'].includes(mode) && !url.includes('/contents/')) {
+        return Response.json({private:mode!=='public',full_name:mode==='rename'?'other':'kenken49-2401/study-atlas-data'});
+      }
+      return api.fetch(url,options);
+    };
+    await prepareStudyBase('test',fetchImpl);
+    changed = true;
+    await assert.rejects(saveResult('test',result(),date,{fetchImpl}));
+    assert.equal(api.calls.filter(x=>x.method==='PUT').length,Number(mode==='422'));
+  }
+});

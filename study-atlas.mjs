@@ -233,7 +233,14 @@ function encode(data) {
   return btoa(raw);
 }
 
-export async function saveResult(token, result, date, { fetchImpl = fetch, target = 'scores' } = {}) {
+// Session only. Scope to the credential and transport, and consume once.
+let snapshot;
+let epoch = 0;
+export function clearStudyBase() {
+  snapshot = undefined;
+  epoch++;
+}
+function store(token, fetchImpl) {
   if (!token.trim() || /[\r\n]/.test(token)) throw Error('GitHub トークンを入力してください。');
   const headers = {
     Authorization: 'Bearer ' + token.trim(),
@@ -252,9 +259,7 @@ export async function saveResult(token, result, date, { fetchImpl = fetch, targe
     if (legacy.sha !== legacySha) throw Error('Study Atlas の旧保存先が更新されています。Study Atlas で新旧の記録を確認してください。');
   };
   const verifyStore = () => Promise.all([verifyPrivacy(), verifyLegacy()]);
-  return attempt();
-
-  async function attempt(previous) {
+  async function read() {
     await verifyStore();
     const remote = await requireOk(await fetchImpl(contentUrl + '?ref=main', options), 'Study Atlas のデータを読み込めません');
     if (remote.type !== 'file' || remote.encoding !== 'base64' || !validSha(remote.sha) ||
@@ -266,6 +271,31 @@ export async function saveResult(token, result, date, { fetchImpl = fetch, targe
     if (data?.schema_version !== 1 || !['scores', 'studies', 'tasks'].every(key => Array.isArray(data[key]))) {
       throw Error('Study Atlas のデータ形式が正しくありません。');
     }
+    return {sha:remote.sha, data};
+  }
+  return {read, verifyStore, options, headers};
+}
+
+export async function prepareStudyBase(token, fetchImpl = fetch) {
+  clearStudyBase();
+  const started = epoch;
+  const base = await store(token, fetchImpl).read();
+  if (epoch === started) snapshot = {token, fetchImpl, base, at:Date.now()};
+}
+
+export async function saveResult(token, result, date, { fetchImpl = fetch, target = 'scores' } = {}) {
+  const {read, verifyStore, options, headers} = store(token, fetchImpl);
+  const prior = snapshot;
+  clearStudyBase();
+  const started = epoch;
+  const age = prior && Date.now() - prior.at;
+  const cached = prior?.token === token && prior.fetchImpl === fetchImpl &&
+    age >= 0 && age < 300000 ? prior.base : undefined;
+  return attempt(undefined, cached);
+
+  async function attempt(previous, base) {
+    const remote = base || await read();
+    const data = remote.data;
     // Replay only if neither destination changed during the racing write.
     if (previous && ['scores', 'pastPapers'].some(key =>
       JSON.stringify(previous[key]) !== JSON.stringify(data[key]))) {
@@ -273,9 +303,13 @@ export async function saveResult(token, result, date, { fetchImpl = fetch, targe
     }
     const updated = target === 'paper' ? addPaperResult(data, result, date) :
       target === 'review' ? addReviewOnly(data, result) : addResult(data, result, date);
-    if (JSON.stringify(updated.data) === JSON.stringify(data)) return updated.record;
+    if (JSON.stringify(updated.data) === JSON.stringify(data)) {
+      if (base) return attempt(data);
+      return updated.record;
+    }
     const payload = { message: target === 'review' ? 'Save UTokyo reflection notes' : 'Save UTokyo science self-marking', branch: 'main', sha: remote.sha, content: encode(updated.data) };
     await verifyStore();
+    if (started !== epoch) throw Error('接続または保存操作が変わりました。再度保存してください。');
     const response = await fetchImpl(contentUrl, {
       ...options,
       method: 'PUT',
@@ -288,6 +322,8 @@ export async function saveResult(token, result, date, { fetchImpl = fetch, targe
     }
     const saved = await requireOk(response, 'Study Atlas に保存できません');
     if (!validSha(saved.content?.sha)) throw Error('保存結果を確認できませんでした。Study Atlas の記録をご確認ください。');
+    if (started === epoch) snapshot = {token, fetchImpl, at:Date.now(),
+      base:{sha:saved.content.sha, data:structuredClone(updated.data)}};
     return updated.record;
   }
 }
