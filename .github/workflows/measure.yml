@@ -1,0 +1,11 @@
+name: Check benchmark runner
+on:
+  push:
+    branches: [bench/live-save-1213]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: google-chrome --version
