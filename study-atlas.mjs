@@ -283,7 +283,21 @@ export async function prepareStudyBase(token, fetchImpl = fetch) {
   if (epoch === started) snapshot = {token, fetchImpl, base, at:Date.now()};
 }
 
-export async function saveResult(token, result, date, { fetchImpl = fetch, target = 'scores' } = {}) {
+async function destinationState(data, result) {
+  const subject = atlasSubject(result.subject);
+  const scores = data.scores.filter(entry => isExam(entry,result.year,subject));
+  const papers = (data.pastPapers ?? []).filter(entry => entry.subject === subject && entry.year === result.year);
+  const hash = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify([scores,papers])));
+  return {hash:Array.from(new Uint8Array(hash)).join('.'), exists:!!(scores.length || papers.length)};
+}
+
+export async function baseVersion(token,result) {
+  const current = snapshot;
+  if (current?.token !== token || Date.now()-current.at < 0 || Date.now()-current.at >= 300000) return null;
+  return (await destinationState(current.base.data,result)).hash;
+}
+
+export async function saveResult(token, result, date, { fetchImpl = fetch, target = 'scores', guard, applied } = {}) {
   const {read, verifyStore, options, headers} = store(token, fetchImpl);
   const prior = snapshot;
   clearStudyBase();
@@ -296,6 +310,11 @@ export async function saveResult(token, result, date, { fetchImpl = fetch, targe
   async function attempt(previous, base) {
     const remote = base || await read();
     const data = remote.data;
+    const state = guard && await destinationState(data,result);
+    if (guard && applied && applied === state.hash) {
+      if (base) return attempt();
+      return {date};
+    }
     // Replay only if neither destination changed during the racing write.
     if (previous && ['scores', 'pastPapers'].some(key =>
       JSON.stringify(previous[key]) !== JSON.stringify(data[key]))) {
@@ -307,6 +326,7 @@ export async function saveResult(token, result, date, { fetchImpl = fetch, targe
       if (base) return attempt(data);
       return updated.record;
     }
+    if (guard) await guard(state.hash,(await destinationState(updated.data,result)).hash,state.exists);
     const payload = { message: target === 'review' ? 'Save UTokyo reflection notes' : 'Save UTokyo science self-marking', branch: 'main', sha: remote.sha, content: encode(updated.data) };
     await verifyStore();
     if (started !== epoch) throw Error('接続または保存操作が変わりました。再度保存してください。');

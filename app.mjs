@@ -1,3 +1,4 @@
+import {enqueue, drain, pending, cancel} from './outbox.mjs';
 import { examKey, firstYear, indexRubrics, isScience, itemKey, lastYear, localDate, restoreSelection, subjects, tally } from './marking.mjs';
 import { reviewNoteKey, reviewNoteLimit, saveResult, clearStudyBase, prepareStudyBase } from './study-atlas.mjs';
 import { forgetToken, loadToken, storeToken } from './device-token.mjs';
@@ -469,6 +470,87 @@ forgetButton.addEventListener('click', async () => {
     submitSave.disabled = false;
   }
 });
+
+// Keep the receipt separate from GitHub status, which may change during edits.
+const receipt = element('p', 'muted');
+receipt.id = 'device-receipt';
+receipt.setAttribute('role','status');
+get('save-status').before(receipt);
+document.addEventListener('input',()=>{receipt.textContent='';},true);
+const recover = document.createElement('details');
+get('save-status').after(recover);
+
+async function listPending() {
+  const jobs = await pending();
+  recover.replaceChildren();
+  recover.hidden = !jobs.length;
+  if (!jobs.length) return;
+  recover.append(element('summary','', 'GitHub 未同期 ' + jobs.length + '件（確認・再送）'));
+  const retry = element('button','','同じ接続で再送');
+  retry.type = 'button';
+  retry.onclick = () => resumeQueue(settings.open && tokenField.value.trim() || rememberedToken);
+  recover.append(retry);
+  for (const job of jobs) {
+    const title = job.date + ' ' + job.result.year + '年度 ' + subjects[job.result.subject] +
+      ' ' + ({paper:'過去問埋め',scores:'過去問・模試',review:'振り返りメモ'})[job.target];
+    const line = element('p','',title+' ');
+    const link = element('a','','控えを保存');
+    link.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify({
+      date:job.date,target:job.target,result:job.result
+    }));
+    link.download = 'pending-'+job.id+'.json';
+    const remove = element('button','','送信を取り消す');
+    remove.type = 'button';
+    remove.onclick = async () => {
+      if (busy || !confirm(title+' の未送信の記録を削除しますか？ 必要な場合は先に控えを保存してください。')) return;
+      await cancel(job);
+      receipt.textContent = '';
+      await listPending();
+    };
+    line.append(link,remove);
+    recover.append(line);
+  }
+}
+
+function acknowledge(job) {
+  const draft = reviews[examKey(job.result.year,job.result.subject)];
+  for (const edit of job.result.reviewEdits || []) {
+    if (draft?.[edit.key]) draft[edit.key].before = edit.text;
+  }
+  if (job.result.reviewEdits?.length) writeStorage(reviewKey,reviews);
+}
+
+async function resumeQueue(token, restoring = false) {
+  if (busy) return;
+  busy = true;
+  submitSave.disabled = true;
+  forgetButton.disabled = true;
+  try {
+    const jobs = await pending();
+    if (!jobs.length) return;
+    const last = jobs.at(-1);
+    if (restoring && last.result.year === Number(yearSelect.value) && last.result.subject === activeSubject) {
+      dateField.value = last.date;
+      form.elements.target.value = last.target;
+    }
+    await listPending();
+    if (!token) throw Error('保存時と同じトークンを入力し「同じ接続で再送」を押してください。');
+    receipt.textContent = 'この端末に保存済み。GitHub 未同期。';
+    const record = await drain(token, null, acknowledge);
+    if (!record) throw Error('未送信の記録は別の接続用です。保存時と同じトークンを使用してください。');
+    receipt.textContent = '';
+    setText('save-status','送信待ちの記録を Study Atlas に保存しました。');
+  } catch (error) {
+    setText('save-status','GitHub 未同期。'+error.message);
+  } finally {
+    await listPending().catch(()=>{});
+    busy = false;
+    submitSave.disabled = false;
+    forgetButton.disabled = false;
+  }
+}
+window.addEventListener('online',()=>resumeQueue(rememberedToken));
+
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (busy || !rubric) return;
@@ -496,14 +578,18 @@ form.addEventListener('submit', async event => {
   busy = true;
   const controls = [...form.querySelectorAll('button, input, select')].filter(control => !control.disabled);
   controls.forEach(control => { control.disabled = true; });
-  setText('save-status', 'Study Atlas に保存しています。');
+  receipt.textContent = '';
+  let queued = false;
+  setText('save-status', '端末に保存しています。');
   try {
-    const record = await saveResult(token, { ...result, reviewEdits }, date, { target });
-    if (reviewEdits.length) {
-      const draft = reviews[examKey(result.year, result.subject)];
-      for (const edit of reviewEdits) draft[edit.key].before = edit.text;
-      writeStorage(reviewKey, reviews);
-    }
+    const job = await enqueue(token, { ...result, reviewEdits }, date, target);
+    queued = true;
+    receipt.textContent = 'この端末に保存済み。タブを閉じても大丈夫です。' +
+      (rememberedToken === token ? '未同期分は次回起動時に再送します。' : '未同期分は次回、同じ接続で再送してください。');
+    setText('save-status', 'GitHub 同期中…');
+    const record = await drain(token, job, acknowledge);
+    if (!record) throw Error('送信待ちの一覧を確認してください。');
+    receipt.textContent = '';
     let tokenStatus = '';
     if (entered && form.elements.rememberToken.checked) {
       try {
@@ -521,9 +607,10 @@ form.addEventListener('submit', async event => {
     const saved = target === 'review' ? '振り返りメモを保存しました。点数は変更していません。' : result.year + '年度 ' + subjects[result.subject] + (reviewEdits.length ? 'の自己採点と振り返りメモを「' : 'の自己採点を「') + destination + '」に保存しました。';
     setText('save-status', saved + (target !== 'review' && record.date && record.date !== date ? ' 記録の日付は既存の ' + record.date + ' です。' : '') + tokenStatus);
   } catch (error) {
-    setText('save-status', error instanceof TypeError ? 'GitHub に接続できませんでした。通信状態を確認してください。' : error.message);
+    setText('save-status', queued ? 'GitHub 未同期。'+error.message : 'この端末への保存に失敗しました。閉じずに再試行してください。');
   } finally {
     busy = false;
+    await listPending().catch(()=>{});
     controls.forEach(control => { control.disabled = false; });
     form.elements.confirmZero.checked = false;
     refreshSaveOptions(rubric && tally(rubric, selected, minutes));
@@ -551,11 +638,13 @@ try {
   setExam();
   try {
     rememberedToken = await loadToken();
-    if (rememberedToken) prepareStudyBase(rememberedToken).catch(() => {});
+
     updateTokenStatus();
   } catch {
     updateTokenStatus('このブラウザーに保存したトークンを読み込めません。必要なら入力し直してください。');
   }
+  await resumeQueue(rememberedToken, true);
+  if (rememberedToken) prepareStudyBase(rememberedToken).catch(() => {});
   submitSave.disabled = false;
 } catch (error) {
   yearSelect.disabled = true;
