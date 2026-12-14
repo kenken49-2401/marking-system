@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { indexRubrics, isScience, itemKey, restoreSelection, tally } from '../marking.mjs';
+import { indexRubrics, importMathDraft, isScience, itemKey, restoreSelection, tally } from '../marking.mjs';
 import { addPaperResult, addResult } from '../study-atlas.mjs';
 
 test('admission averages retain separate subject and total scales and attributed sources', async () => {
@@ -146,4 +146,37 @@ test('2019 mechanics reflects the single projection and the eight answer fields'
   assert.deepEqual(record.questions.map(question => question.minutes), [18, undefined, undefined]);
   assert.equal(record.questions[0].selfscore, 4);
   assert.deepEqual(record.questions[0].subparts.find(item => item.name === 'Ⅱ(2)'), { name: 'Ⅱ(2)', max: 6, score: 3 });
+});
+
+test('math revision keeps old drafts intact and preserves partial status and corrected labels', async () => {
+  const exams = indexRubrics(JSON.parse(await readFile(new URL('../data/rubrics.json', import.meta.url), 'utf8')));
+  const exam = exams.get('2011:math');
+  const items = exam.questions[5].items;
+  assert.deepEqual(items.map(item => item.points), [4, 7, 9]);
+  assert.match(items[1].weightNote, /左境界/);
+  assert.equal(items[1].partial.find(tier => tier.points === 5).criterion.includes('左端'), true);
+  const keys = items.map(item => itemKey(5, item.label));
+  const legacy = new Map([[keys[0], 4], [keys[1], 5], [keys[2], true]]);
+  const result = tally(exam, importMathDraft(exam, legacy));
+  assert.equal(legacy.get(keys[0]), 4);
+  assert.equal(result.score, 17);
+  assert.equal(result.partial, 2);
+  assert.equal(result.marked, 1);
+  const oldName = itemKey(5, '(3) 2^n回後に元へ戻る');
+  const fixed = importMathDraft(exams.get('2002:math'), new Map([[oldName, true]]));
+  assert.equal(fixed.get(itemKey(5, '(3) 2n回後に元へ戻る')), true);
+  assert.equal(fixed.has(oldName), false);
+  for (const rubric of exams.values()) {
+    if (rubric.subject !== 'math') continue;
+    for (const q of rubric.questions) for (const item of q.items) {
+      assert.ok(item.points >= 2);
+      assert.match(item.weightNote, /重点/);
+    }
+  }
+  const old = addResult({scores: []}, tally(exam, new Map([[keys[0], true]])), '2026-12-10', () => 'sample');
+  const updated = addResult(old.data, result, '2026-12-14');
+  assert.equal(updated.record.selfscore, 17);
+  assert.equal(updated.record.date, '2026-12-10');
+  assert.equal(updated.data.scores.length, 1);
+  assert.equal(old.record.selfscore, 4);
 });

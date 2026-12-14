@@ -1,5 +1,5 @@
 import {enqueue, drain, pending, cancel} from './outbox.mjs?v=close-safe-1213';
-import { examKey, firstYear, indexRubrics, isScience, itemKey, lastYear, localDate, restoreSelection, subjects, tally } from './marking.mjs';
+import { examKey, firstYear, indexRubrics, isScience, itemKey, lastYear, localDate, importMathDraft, restoreSelection, subjects, tally } from './marking.mjs?v=math-20261214';
 import { reviewNoteKey, reviewNoteLimit, clearStudyBase, prepareStudyBase } from './study-atlas.mjs?v=close-safe-1213';
 import { forgetToken, loadToken, storeToken } from './device-token.mjs';
 
@@ -383,8 +383,16 @@ function setExam() {
     get('rubric-notes').hidden = true;
     return;
   }
-  selected = restoreSelection(rubric, selectedByExam.get(key) ?? new Map());
-  selectedByExam.set(key, selected);
+  // Preserve pre-revision math marks. Times, notes and pending writes keep their original keys.
+  const draftKey = rubric.subject === 'math' ? key + ':20261214' : key;
+  const legacy = draftKey !== key && selectedByExam.get(key);
+  selected = legacy && !selectedByExam.has(draftKey)
+    ? importMathDraft(rubric, legacy)
+    : restoreSelection(rubric, selectedByExam.get(draftKey) ?? new Map());
+  selectedByExam.set(draftKey, selected);
+  const notice = get('math-migration');
+  notice.hidden = !legacy?.size || !selected.size;
+  notice.textContent = notice.hidden ? '' : '理系数学の配点を改訂しました。旧入力の正解は新配点で集計し、部分点は新しい満点の1点下を上限に引き継ぎました。再保存前に部分点をご確認ください。';
   const saved = savedTimes[key];
   minutes = Array.isArray(saved) ? saved.map(value => Number.isSafeInteger(value) && value > 0 ? value : null) : [];
   savedTimes[key] = minutes;
@@ -416,6 +424,7 @@ setTheme(view.theme === 'light' ? 'light' : 'dark');
 get('reset').addEventListener('click', () => {
   if (!window.confirm('この年度・科目で選んだ小問をすべて解除しますか？')) return;
   selected.clear();
+  get('math-migration').hidden = true;
   for (const question of questionViews) question.renderItems.forEach(render => render());
   storeSelection();
   setText('save-status', '');
@@ -625,7 +634,7 @@ for (let year = lastYear; year >= firstYear; year--) {
 yearSelect.value = Number.isInteger(view.year) && view.year >= firstYear && view.year <= lastYear ? view.year : lastYear;
 if (Object.hasOwn(subjects, view.subject)) activeSubject = view.subject;
 try {
-  const response = await fetch('./data/rubrics.json');
+  const response = await fetch('./data/rubrics.json?v=math-20261214');
   if (!response.ok) throw Error('採点基準を読み込めませんでした。ページを再読み込みしてください。');
   rubrics = indexRubrics(await response.json());
   yearSelect.addEventListener('change', setExam);

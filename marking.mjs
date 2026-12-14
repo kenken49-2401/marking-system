@@ -68,6 +68,24 @@ export function itemKey(question, label) {
   return question + ':' + label;
 }
 
+export function importMathDraft(rubric, legacy) {
+  const marks = new Map(legacy);
+  if (rubric.year === 2002) {
+    const oldKey = itemKey(5, '(3) 2^n回後に元へ戻る');
+    const newKey = itemKey(5, '(3) 2n回後に元へ戻る');
+    if (marks.has(oldKey) && !marks.has(newKey)) marks.set(newKey, marks.get(oldKey));
+  }
+  // Never silently promote a partial answer to a full solution.
+  rubric.questions.forEach(({ items }, index) => {
+    for (const item of items) {
+      const key = itemKey(index, item.label);
+      const score = marks.get(key);
+      if (Number.isInteger(score) && score >= item.points) marks.set(key, item.points - 1);
+    }
+  });
+  return restoreSelection(rubric, marks);
+}
+
 export function restoreSelection(rubric, previous) {
   const selected = new Map();
   rubric.questions.forEach(({ items }, index) => {
