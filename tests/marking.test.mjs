@@ -91,7 +91,7 @@ test('2000–2025 math and English support scoring and both Study Atlas destinat
     assert.equal(full.max, 120);
     assert.deepEqual(full.questions.map(question => question.name), names);
     assert.deepEqual(full.questions.map(question => question.max),
-      rubric.subject === 'math' ? [20, 20, 20, 20, 20, 20] : [10, 12, 13, 10, 30, 10, 15, 20]);
+      rubric.subject === 'math' ? [20, 20, 20, 20, 20, 20] : [10, 12, 14, 11, 30, 10, 15, 18]);
     if (rubric.subject === 'math') {
       assert.deepEqual(full.questions[1].items.map(item => item.max), [4, 16]);
       assert.deepEqual(full.questions[5].items.map(item => item.max), [4, 7, 9]);
@@ -217,7 +217,7 @@ test('Study Atlas permits a deliberate English resave only for its own previous 
 
 test('Q5 per-year estimates weigh the 2024 written and contextual tasks and correct phantom fields', async () => {
   const data = indexRubrics(JSON.parse(await readFile(new URL('../data/rubrics.json', import.meta.url), 'utf8')));
-  const totals = [20,22,24,27,27,30,29,23,24,25,24,21,25,21,25,22,20,16,17,16,17,17,18,19,19,20];
+  const totals = [20,22,24,27,27,30,29,23,24,25,24,21,25,21,25,22,20,16,17,16,17,17,18,19,19,18];
   for (let year = 2000; year <= 2025; year++) {
     const rec = data.get(year + ':english');
     const q5 = rec.questions.find(q => q.atlasName === '5');
@@ -232,4 +232,17 @@ test('Q5 per-year estimates weigh the 2024 written and contextual tasks and corr
   assert.ok(y2024.sources.some(s => s.name.includes('駿台')));
   const migrated = importEnglishDraft(y2024, new Map([['7:A 抜き出し', true],['7:D (ア) (26)', true]]));
   assert.deepEqual([...migrated], [['7:D (ア) (26)', true]]);
+});
+
+test('2025 short Q5 translation is lighter than a 4B translation, including draft migration', async () => {
+  const data = indexRubrics(JSON.parse(await readFile(new URL('../data/rubrics.json', import.meta.url), 'utf8')));
+  const exam = data.get('2025:english');
+  const b = exam.questions.at(-1).items.find(item => item.label === 'B 和訳');
+  assert.equal(b.points, 3);
+  assert.ok(exam.questions.find(q => q.atlasName === '4B').items.every(item => item.points === 5));
+  const priorDraft = new Map([['7:B 和訳', 3],['7:D (26)',true]]);
+  const migrated = importEnglishDraft(exam, priorDraft);
+  assert.equal(migrated.get('7:B 和訳'), 2);
+  assert.equal(migrated.get('7:D (26)'), true);
+  assert.equal(priorDraft.get('7:B 和訳'), 3);
 });

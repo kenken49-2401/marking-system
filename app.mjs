@@ -385,12 +385,15 @@ function setExam() {
   }
   // Preserve pre-revision math marks. Times, notes and pending writes keep their original keys.
   const q5Revised = rubric.subject === 'english' && rubric.englishQ5Revision === true;
+  const translationRevised = q5Revised && rubric.year === 2025;
   const revisedEnglish = q5Revised || (rubric.subject === 'english' && hasRevisedEnglishRubric(rubric.year));
   const previousEnglishKey = key + ':20261216';
+  const previousQ5Key = previousEnglishKey + '-q5';
   const draftKey = rubric.subject === 'math' ? key + ':20261214'
-    : q5Revised ? key + ':20261216-q5' : revisedEnglish ? previousEnglishKey : key;
-  const legacy = draftKey !== key && (q5Revised && selectedByExam.has(previousEnglishKey)
-    ? selectedByExam.get(previousEnglishKey) : selectedByExam.get(key));
+    : translationRevised ? previousQ5Key + '-translation3'
+    : q5Revised ? previousQ5Key : revisedEnglish ? previousEnglishKey : key;
+  const legacy = draftKey !== key && ((translationRevised ? selectedByExam.get(previousQ5Key) : undefined)
+    ?? (q5Revised ? selectedByExam.get(previousEnglishKey) : undefined) ?? selectedByExam.get(key));
   selected = legacy && !selectedByExam.has(draftKey)
     ? (revisedEnglish ? importEnglishDraft : importMathDraft)(rubric, legacy)
     : restoreSelection(rubric, selectedByExam.get(draftKey) ?? new Map());
@@ -646,7 +649,7 @@ for (let year = lastYear; year >= firstYear; year--) {
 yearSelect.value = Number.isInteger(view.year) && view.year >= firstYear && view.year <= lastYear ? view.year : lastYear;
 if (Object.hasOwn(subjects, view.subject)) activeSubject = view.subject;
 try {
-  const response = await fetch('./data/rubrics.json?v=english-q5-20261216');
+  const response = await fetch('./data/rubrics.json?v=english-q5-20261216-b3');
   if (!response.ok) throw Error('採点基準を読み込めませんでした。ページを再読み込みしてください。');
   rubrics = indexRubrics(await response.json());
   yearSelect.addEventListener('change', setExam);
