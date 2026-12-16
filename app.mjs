@@ -1,6 +1,6 @@
-import {enqueue, drain, pending, cancel} from './outbox.mjs?v=english-20261216';
-import { examKey, firstYear, indexRubrics, isScience, itemKey, lastYear, localDate, hasRevisedEnglishRubric, importEnglishDraft, importMathDraft, restoreSelection, subjects, tally } from './marking.mjs?v=english-20261216';
-import { reviewNoteKey, reviewNoteLimit, clearStudyBase, prepareStudyBase } from './study-atlas.mjs?v=english-20261216';
+import {enqueue, drain, pending, cancel} from './outbox.mjs?v=english-q5-20261216';
+import { examKey, firstYear, indexRubrics, isScience, itemKey, lastYear, localDate, hasRevisedEnglishRubric, importEnglishDraft, importMathDraft, restoreSelection, subjects, tally } from './marking.mjs?v=english-q5-20261216';
+import { reviewNoteKey, reviewNoteLimit, clearStudyBase, prepareStudyBase } from './study-atlas.mjs?v=english-q5-20261216';
 import { forgetToken, loadToken, storeToken } from './device-token.mjs';
 
 const get = id => document.getElementById(id);
@@ -384,9 +384,13 @@ function setExam() {
     return;
   }
   // Preserve pre-revision math marks. Times, notes and pending writes keep their original keys.
-  const revisedEnglish = rubric.subject === 'english' && hasRevisedEnglishRubric(rubric.year);
-  const draftKey = rubric.subject === 'math' ? key + ':20261214' : revisedEnglish ? key + ':20261216' : key;
-  const legacy = draftKey !== key && selectedByExam.get(key);
+  const q5Revised = rubric.subject === 'english' && rubric.englishQ5Revision === true;
+  const revisedEnglish = q5Revised || (rubric.subject === 'english' && hasRevisedEnglishRubric(rubric.year));
+  const previousEnglishKey = key + ':20261216';
+  const draftKey = rubric.subject === 'math' ? key + ':20261214'
+    : q5Revised ? key + ':20261216-q5' : revisedEnglish ? previousEnglishKey : key;
+  const legacy = draftKey !== key && (q5Revised && selectedByExam.has(previousEnglishKey)
+    ? selectedByExam.get(previousEnglishKey) : selectedByExam.get(key));
   selected = legacy && !selectedByExam.has(draftKey)
     ? (revisedEnglish ? importEnglishDraft : importMathDraft)(rubric, legacy)
     : restoreSelection(rubric, selectedByExam.get(draftKey) ?? new Map());
@@ -394,7 +398,12 @@ function setExam() {
   const notice = get('math-migration');
   notice.hidden = !legacy?.size || (!selected.size && !revisedEnglish);
   notice.textContent = notice.hidden ? '' : revisedEnglish
-    ? '英語の配点を見直しました。正解は新しい配点で集計し、部分点は新しい満点未満で引き継ぎます。' + (rubric.year === 2010 ? ' 第1問Bは解答欄を訂正したため、問題冊子を確認して入力し直してください。' : ' 再保存前に部分点をご確認ください。')
+    ? '英語の配点を見直しました。正解は新しい配点で集計し、部分点は新しい満点未満で引き継ぎます。'
+      + (q5Revised && [2014, 2020, 2022, 2023, 2024].includes(rubric.year)
+        ? ' 第5問で出題形式を訂正した欄は、解答を確認して入力し直してください。' : '')
+      + (rubric.year === 2010 && !selectedByExam.has(previousEnglishKey)
+        ? ' 第1問Bは解答欄を訂正したため、問題冊子を確認して入力し直してください。' : '')
+      + ' 再保存前に部分点をご確認ください。'
     : '理系数学の配点を改訂しました。旧入力の正解は新配点で集計し、部分点は新しい満点の1点下を上限に引き継ぎました。再保存前に部分点をご確認ください。';
   const saved = savedTimes[key];
   minutes = Array.isArray(saved) ? saved.map(value => Number.isSafeInteger(value) && value > 0 ? value : null) : [];
@@ -637,7 +646,7 @@ for (let year = lastYear; year >= firstYear; year--) {
 yearSelect.value = Number.isInteger(view.year) && view.year >= firstYear && view.year <= lastYear ? view.year : lastYear;
 if (Object.hasOwn(subjects, view.subject)) activeSubject = view.subject;
 try {
-  const response = await fetch('./data/rubrics.json?v=english-20261216');
+  const response = await fetch('./data/rubrics.json?v=english-q5-20261216');
   if (!response.ok) throw Error('採点基準を読み込めませんでした。ページを再読み込みしてください。');
   rubrics = indexRubrics(await response.json());
   yearSelect.addEventListener('change', setExam);

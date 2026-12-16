@@ -91,7 +91,7 @@ test('2000–2025 math and English support scoring and both Study Atlas destinat
     assert.equal(full.max, 120);
     assert.deepEqual(full.questions.map(question => question.name), names);
     assert.deepEqual(full.questions.map(question => question.max),
-      rubric.subject === 'math' ? [20, 20, 20, 20, 20, 20] : [10, 12, 12, 10, 30, 10, 15, 21]);
+      rubric.subject === 'math' ? [20, 20, 20, 20, 20, 20] : [10, 12, 13, 10, 30, 10, 15, 20]);
     if (rubric.subject === 'math') {
       assert.deepEqual(full.questions[1].items.map(item => item.max), [4, 16]);
       assert.deepEqual(full.questions[5].items.map(item => item.max), [4, 7, 9]);
@@ -213,4 +213,23 @@ test('Study Atlas permits a deliberate English resave only for its own previous 
   assert.equal(addResult(saved, after, '2026-12-16').record.questions[1].max, 8);
   saved.scores[0].questions[1].score = 3;
   assert.throws(() => addResult(saved, after, '2026-12-16'), /配点が Study Atlas の記録と異なります/);
+});
+
+test('Q5 per-year estimates weigh the 2024 written and contextual tasks and correct phantom fields', async () => {
+  const data = indexRubrics(JSON.parse(await readFile(new URL('../data/rubrics.json', import.meta.url), 'utf8')));
+  const totals = [20,22,24,27,27,30,29,23,24,25,24,21,25,21,25,22,20,16,17,16,17,17,18,19,19,20];
+  for (let year = 2000; year <= 2025; year++) {
+    const rec = data.get(year + ':english');
+    const q5 = rec.questions.find(q => q.atlasName === '5');
+    assert.equal(tally(rec, new Map()).questions.find(q => q.name === '5').max, totals[year - 2000], String(year));
+    assert.ok(q5.items.every(i => i.partial.length || i.points <= 2 || i.label === 'A 語句整序'), String(year));
+  }
+  const y2006 = data.get('2006:english').questions.at(-1).items;
+  assert.equal(y2006.filter(i => /^\(1[a-z]\)/.test(i.label)).length, 3);
+  const y2024 = data.get('2024:english');
+  assert.deepEqual(y2024.questions.at(-1).items.map(i => i.points), [4,2,4,1,1,1,1,1,1,2,1]);
+  assert.deepEqual(y2024.questions.at(-1).items.slice(0,3).map(i => i.label), ['A 下線部の内容説明', 'B 語句整序', 'C 具体例を二つ説明']);
+  assert.ok(y2024.sources.some(s => s.name.includes('駿台')));
+  const migrated = importEnglishDraft(y2024, new Map([['7:A 抜き出し', true],['7:D (ア) (26)', true]]));
+  assert.deepEqual([...migrated], [['7:D (ア) (26)', true]]);
 });

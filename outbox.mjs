@@ -1,6 +1,6 @@
 // Only synthetic IDs, destination fingerprints and the requested edits enter this store.
 // The existing device-token module alone controls credential persistence.
-import { saveResult, baseVersion } from './study-atlas.mjs?v=english-20261216';
+import { saveResult, baseVersion } from './study-atlas.mjs?v=english-q5-20261216';
 
 const destination = 'kenken49-2401/study-atlas-data:main:study-data/study.json';
 const dbName = 'marking-outbox-v1:' + location.pathname;

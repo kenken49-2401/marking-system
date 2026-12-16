@@ -140,6 +140,7 @@ export function tally(rubric, selected, minutes = []) {
   return {
     year: rubric.year,
     subject: rubric.subject,
+    ...(rubric.englishQ5Revision === true ? { englishQ5Revision: true } : {}),
     max: questions.reduce((sum, question) => sum + question.max, 0),
     score: questions.reduce((sum, question) => sum + question.score, 0),
     marked: questions.reduce((sum, question) => sum + question.items.filter(item => item.score === item.max).length, 0),
