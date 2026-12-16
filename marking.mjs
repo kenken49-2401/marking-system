@@ -75,6 +75,26 @@ export function importMathDraft(rubric, legacy) {
     const newKey = itemKey(5, '(3) 2n回後に元へ戻る');
     if (marks.has(oldKey) && !marks.has(newKey)) marks.set(newKey, marks.get(oldKey));
   }
+  return importRevisedDraft(rubric, marks);
+}
+
+export function importEnglishDraft(rubric, legacy) {
+  const marks = new Map(legacy);
+  if (rubric.year === 2013) {
+    const index = rubric.questions.findIndex(q => q.atlasName === '4B');
+    const oldKey = itemKey(index, '(2) 内容説明');
+    const newKey = itemKey(index, '(2) 和訳');
+    if (marks.has(oldKey) && !marks.has(newKey)) marks.set(newKey, marks.get(oldKey));
+  }
+  return importRevisedDraft(rubric, marks);
+}
+
+export function hasRevisedEnglishRubric(year) {
+  return [2000, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2010, 2012, 2013, 2015, 2018, 2019].includes(year);
+}
+
+function importRevisedDraft(rubric, legacy) {
+  const marks = new Map(legacy);
   // Never silently promote a partial answer to a full solution.
   rubric.questions.forEach(({ items }, index) => {
     for (const item of items) {

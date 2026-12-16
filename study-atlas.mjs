@@ -1,4 +1,4 @@
-import { isScience, subjects } from './marking.mjs';
+import { hasRevisedEnglishRubric, isScience, subjects } from './marking.mjs?v=english-20261216';
 
 // Study Atlas's private store and migration guard in anki-synchronizer e3ba6b5.
 const repository = 'https://api.github.com/repos/kenken49-2401/study-atlas-data';
@@ -122,7 +122,7 @@ export function addResult(data, result, date, makeId = () => crypto.randomUUID()
     throw Error('Study Atlas の既存記録には異なる大問形式が使われています。内容を確認してください。');
   }
   const incoming = science ? atlasQuestions(result, questions) : result.questions;
-  const allowRevisedMax = result.year === 2025 && result.subject === 'english';
+  const allowRevisedMax = result.subject === 'english' && (result.year === 2025 || hasRevisedEnglishRubric(result.year));
   const annotated = new Map(incoming.map(item => [
     item.name, markedQuestion(questions.find(question => question.name === item.name), item, date, allowRevisedMax)
   ]));

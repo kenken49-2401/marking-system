@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { indexRubrics, importMathDraft, isScience, itemKey, restoreSelection, tally } from '../marking.mjs';
+import { indexRubrics, importEnglishDraft, importMathDraft, isScience, itemKey, restoreSelection, tally } from '../marking.mjs';
 import { addPaperResult, addResult } from '../study-atlas.mjs';
 
 test('admission averages retain separate subject and total scales and attributed sources', async () => {
@@ -179,4 +179,38 @@ test('math revision keeps old drafts intact and preserves partial status and cor
   assert.equal(updated.record.date, '2026-12-10');
   assert.equal(updated.data.scores.length, 1);
   assert.equal(old.record.selfscore, 4);
+});
+
+test('English allocations: 1B is two per answer, 4B is 12–15, and confirmed Q5 selections are capped', async () => {
+  const data = JSON.parse(await readFile(new URL('../data/rubrics.json', import.meta.url), 'utf8'));
+  for (const { year, questions } of data.filter(exam => exam.subject === 'english')) {
+    const by = Object.fromEntries(questions.map(q => [q.atlasName, q.items]));
+    const total = items => items.reduce((a, i) => a + i.points, 0);
+    assert.ok(by['1B'].every(i => i.points === 2), String(year));
+    assert.ok(total(by['4B']) >= 12 && total(by['4B']) <= 15, String(year));
+    assert.equal(total(by['3']), 30);
+    for (const i of by['5'].filter(i => /選択|^\(C\) \(\d+\)$|^D .*\(\d+\)$/.test(i.label) ||
+      year === 2013 && i.label !== '(8) 和訳')) assert.ok(i.points <= 2, year + ' ' + i.label);
+  }
+});
+
+test('English revision preserves compatible draft marks without grading corrected 2010 answers by guess', async () => {
+  const data = indexRubrics(JSON.parse(await readFile(new URL('../data/rubrics.json', import.meta.url), 'utf8')));
+  const draft = new Map([['1:空所 (1)',true], ['1:段落整序・不要段落',4], ['0:要約',true]]);
+  const migrated = importEnglishDraft(data.get('2010:english'), draft);
+  assert.equal(draft.size, 3);
+  assert.deepEqual([...migrated], [['0:要約', true]]);
+  assert.equal(importEnglishDraft(data.get('2013:english'), new Map([['6:(2) 内容説明', true]])).get('6:(2) 和訳'), true);
+  assert.equal(importEnglishDraft(data.get('2018:english'), new Map([['1:15～20語程度の英語要約', 5]])).get('1:15～20語程度の英語要約'), 1);
+});
+
+test('Study Atlas permits a deliberate English resave only for its own previous points', async () => {
+  const data = indexRubrics(JSON.parse(await readFile(new URL('../data/rubrics.json', import.meta.url), 'utf8')));
+  const after = tally(data.get('2007:english'), new Map());
+  const old = [10,15,12,12,30,10,10,21];
+  const before = {...after, questions: after.questions.map((q,i) => ({...q, max:old[i], score:0}))};
+  const saved = addResult({scores:[]}, before, '2026-12-14', () => 'exam').data;
+  assert.equal(addResult(saved, after, '2026-12-16').record.questions[1].max, 8);
+  saved.scores[0].questions[1].score = 3;
+  assert.throws(() => addResult(saved, after, '2026-12-16'), /配点が Study Atlas の記録と異なります/);
 });
