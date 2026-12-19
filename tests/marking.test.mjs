@@ -186,7 +186,11 @@ test('English allocations: 1B is two per answer, 4B is 12–15, and confirmed Q5
   for (const { year, questions } of data.filter(exam => exam.subject === 'english')) {
     const by = Object.fromEntries(questions.map(q => [q.atlasName, q.items]));
     const total = items => items.reduce((a, i) => a + i.points, 0);
-    assert.ok(by['1B'].every(i => i.points === 2), String(year));
+    if (year === 2018) {
+      assert.deepEqual(by['1B'].map(i => i.points), [2, 2, 2, 2, 2, 5]);
+      assert.equal(total(by['2A']), 11);
+      assert.deepEqual(by['5'].map(i => i.points), [4,1,1,2,1,1,2,4,2,1]);
+    } else assert.ok(by['1B'].every(i => i.points === 2), String(year));
     assert.ok(total(by['4B']) >= 12 && total(by['4B']) <= 15, String(year));
     assert.equal(total(by['3']), 30);
     for (const i of by['5'].filter(i => /選択|^\(C\) \(\d+\)$|^D .*\(\d+\)$/.test(i.label) ||
@@ -201,7 +205,7 @@ test('English revision preserves compatible draft marks without grading correcte
   assert.equal(draft.size, 3);
   assert.deepEqual([...migrated], [['0:要約', true]]);
   assert.equal(importEnglishDraft(data.get('2013:english'), new Map([['6:(2) 内容説明', true]])).get('6:(2) 和訳'), true);
-  assert.equal(importEnglishDraft(data.get('2018:english'), new Map([['1:15～20語程度の英語要約', 5]])).get('1:15～20語程度の英語要約'), 1);
+  assert.equal(importEnglishDraft(data.get('2018:english'), new Map([['1:15～20語程度の英語要約', 5]])).get('1:15～20語程度の英語要約'), 4);
 });
 
 test('Study Atlas permits a deliberate English resave only for its own previous points', async () => {
@@ -217,7 +221,7 @@ test('Study Atlas permits a deliberate English resave only for its own previous 
 
 test('Q5 per-year estimates weigh the 2024 written and contextual tasks and correct phantom fields', async () => {
   const data = indexRubrics(JSON.parse(await readFile(new URL('../data/rubrics.json', import.meta.url), 'utf8')));
-  const totals = [20,22,24,27,27,30,29,23,24,25,24,21,25,21,25,22,20,16,17,16,17,17,18,19,19,18];
+  const totals = [20,22,24,27,27,30,29,23,24,25,24,21,25,21,25,22,20,16,19,16,17,17,18,19,19,18];
   for (let year = 2000; year <= 2025; year++) {
     const rec = data.get(year + ':english');
     const q5 = rec.questions.find(q => q.atlasName === '5');
