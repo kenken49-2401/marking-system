@@ -91,7 +91,7 @@ test('2000–2025 math and English support scoring and both Study Atlas destinat
     assert.equal(full.max, 120);
     assert.deepEqual(full.questions.map(question => question.name), names);
     assert.deepEqual(full.questions.map(question => question.max),
-      rubric.subject === 'math' ? [20, 20, 20, 20, 20, 20] : [10, 12, 14, 11, 30, 10, 15, 18]);
+      rubric.subject === 'math' ? [20, 20, 20, 20, 20, 20] : [12, 12, 12, 10, 30, 10, 12, 22]);
     if (rubric.subject === 'math') {
       assert.deepEqual(full.questions[1].items.map(item => item.max), [4, 16]);
       assert.deepEqual(full.questions[5].items.map(item => item.max), [4, 7, 9]);
@@ -121,8 +121,8 @@ test('2025 English can be resaved after revised maxima while protecting independ
     ({ ...question, max: oldMaxima[index], score: index === 0 ? 8 : 0 })) };
   const previous = addResult({ scores: [] }, oldResult, '2026-12-02', () => 'english').data;
   const saved = addResult(previous, result, '2026-12-03');
-  assert.equal(saved.record.questions[0].max, 10);
-  assert.equal(saved.record.selfscore, 10);
+  assert.equal(saved.record.questions[0].max, 12);
+  assert.equal(saved.record.selfscore, 12);
   assert.equal(saved.record.date, '2026-12-02');
   const independent = structuredClone(previous);
   independent.scores[0].questions[0].score = 7;
@@ -188,11 +188,14 @@ test('English allocations: 1B is two per answer, 4B is 12–15, and confirmed Q5
     const total = items => items.reduce((a, i) => a + i.points, 0);
     if (year === 2018) {
       assert.deepEqual(by['1B'].map(i => i.points), [2, 2, 2, 2, 2, 5]);
-      assert.equal(total(by['2A']), 11);
-      assert.deepEqual(by['5'].map(i => i.points), [4,1,1,2,1,1,2,4,2,1]);
+      assert.equal(total(by['2A']), 12);
+      assert.deepEqual(by['5'].map(i => i.points), [4,1,1,2,1,1,2,5,2,2]);
     } else assert.ok(by['1B'].every(i => i.points === 2), String(year));
     assert.ok(total(by['4B']) >= 12 && total(by['4B']) <= 15, String(year));
     assert.equal(total(by['3']), 30);
+    assert.ok(total(by['2A']) <= 13);
+    if (year >= 2017) assert.equal(total(by['2A']), 12);
+    if (year >= 2021) assert.deepEqual(questions.map(q => total(q.items)), [12,12,12,10,30,10,12,22]);
     for (const i of by['5'].filter(i => /選択|^\(C\) \(\d+\)$|^D .*\(\d+\)$/.test(i.label) ||
       year === 2013 && i.label !== '(8) 和訳')) assert.ok(i.points <= 2, year + ' ' + i.label);
   }
@@ -221,17 +224,17 @@ test('Study Atlas permits a deliberate English resave only for its own previous 
 
 test('Q5 per-year estimates weigh the 2024 written and contextual tasks and correct phantom fields', async () => {
   const data = indexRubrics(JSON.parse(await readFile(new URL('../data/rubrics.json', import.meta.url), 'utf8')));
-  const totals = [20,22,24,27,26,30,29,23,24,25,22,21,23,20,23,18,20,16,19,16,17,17,18,19,19,18];
+  const totals = [20,21,23,25,25,25,25,24,25,24,22,20,23,19,23,20,20,20,21,20,20,22,22,22,22,22];
   for (let year = 2000; year <= 2025; year++) {
     const rec = data.get(year + ':english');
     const q5 = rec.questions.find(q => q.atlasName === '5');
     assert.equal(tally(rec, new Map()).questions.find(q => q.name === '5').max, totals[year - 2000], String(year));
-    assert.ok(q5.items.every(i => i.partial.length || i.points <= 2 || i.label === 'A 語句整序'), String(year));
+    assert.ok(q5.items.every(i => i.partial.length || i.points <= 2 || (i.label.endsWith('語句整序') && i.points === 3)), String(year));
   }
   const y2006 = data.get('2006:english').questions.at(-1).items;
   assert.equal(y2006.filter(i => /^\(1[a-z]\)/.test(i.label)).length, 3);
   const y2024 = data.get('2024:english');
-  assert.deepEqual(y2024.questions.at(-1).items.map(i => i.points), [4,2,4,1,1,1,1,1,1,2,1]);
+  assert.deepEqual(y2024.questions.at(-1).items.map(i => i.points), [4,3,5,1,1,1,1,1,1,2,2]);
   assert.deepEqual(y2024.questions.at(-1).items.slice(0,3).map(i => i.label), ['A 下線部の内容説明', 'B 語句整序', 'C 具体例を二つ説明']);
   assert.ok(y2024.sources.some(s => s.name.includes('駿台')));
   const migrated = importEnglishDraft(y2024, new Map([['7:A 抜き出し', true],['7:D (ア) (26)', true]]));
@@ -243,7 +246,7 @@ test('2025 short Q5 translation is lighter than a 4B translation, including draf
   const exam = data.get('2025:english');
   const b = exam.questions.at(-1).items.find(item => item.label === 'B 和訳');
   assert.equal(b.points, 3);
-  assert.ok(exam.questions.find(q => q.atlasName === '4B').items.every(item => item.points === 5));
+  assert.ok(exam.questions.find(q => q.atlasName === '4B').items.every(item => item.points === 4));
   const priorDraft = new Map([['7:B 和訳', 3],['7:D (26)',true]]);
   const migrated = importEnglishDraft(exam, priorDraft);
   assert.equal(migrated.get('7:B 和訳'), 2);
@@ -253,7 +256,7 @@ test('2025 short Q5 translation is lighter than a 4B translation, including draf
 
 test('all 26 English exams compare every Q5 translation with individual 4B translations', async () => {
   const exams = indexRubrics(JSON.parse(await readFile(new URL('../data/rubrics.json', import.meta.url), 'utf8')));
-  const expected = [[5],[4,5,3],[5],[4],[4,4],[4,4],[4],[4],[4],[5],[4],[5],[4],[5],[3],[4,4],[],[],[4],[],[],[],[],[],[],[3]];
+  const expected = [[4],[4,4,3],[4],[4],[3,4],[3,3],[4],[4],[4],[4],[4],[4],[4],[4],[3],[4,4],[],[],[4],[],[],[],[],[],[],[3]];
   for (const [index, points] of expected.entries()) {
     const year = 2000 + index, exam = exams.get(year + ':english');
     const questions = Object.fromEntries(exam.questions.map(q => [q.atlasName, q.items]));

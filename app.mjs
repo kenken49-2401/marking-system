@@ -391,12 +391,13 @@ function setExam() {
   const revisedEnglish = q5Revised || (rubric.subject === 'english' && hasRevisedEnglishRubric(rubric.year));
   const previousEnglishKey = key + ':20261216';
   const previousQ5Key = previousEnglishKey + '-q5';
-  const draftKey = rubric.subject === 'math' ? key + ':20261214'
+  const previousDraftKey = rubric.subject === 'math' ? key + ':20261214'
     : crossYearTranslation ? previousQ5Key + '-crossyear'
     : compositionRevised ? previousQ5Key + '-2018-content'
     : translationRevised ? previousQ5Key + '-translation3'
     : q5Revised ? previousQ5Key : revisedEnglish ? previousEnglishKey : key;
-  const legacy = draftKey !== key && (((crossYearTranslation || translationRevised || compositionRevised) ? selectedByExam.get(previousQ5Key) : undefined)
+  const draftKey = rubric.englishAllocationRevision ? key + ":allocation-" + rubric.englishAllocationRevision : previousDraftKey;
+  const legacy = draftKey !== key && ((draftKey !== previousDraftKey ? selectedByExam.get(previousDraftKey) : undefined) ?? ((crossYearTranslation || translationRevised || compositionRevised) ? selectedByExam.get(previousQ5Key) : undefined)
     ?? (q5Revised ? selectedByExam.get(previousEnglishKey) : undefined) ?? selectedByExam.get(key));
   selected = legacy && !selectedByExam.has(draftKey)
     ? (revisedEnglish ? importEnglishDraft : importMathDraft)(rubric, legacy)
@@ -653,7 +654,7 @@ for (let year = lastYear; year >= firstYear; year--) {
 yearSelect.value = Number.isInteger(view.year) && view.year >= firstYear && view.year <= lastYear ? view.year : lastYear;
 if (Object.hasOwn(subjects, view.subject)) activeSubject = view.subject;
 try {
-  const response = await fetch('./data/rubrics.json?v=english-q5-crossyear-20261219');
+  const response = await fetch('./data/rubrics.json?v=english-allocation-20261219-v2');
   if (!response.ok) throw Error('採点基準を読み込めませんでした。ページを再読み込みしてください。');
   rubrics = indexRubrics(await response.json());
   yearSelect.addEventListener('change', setExam);
