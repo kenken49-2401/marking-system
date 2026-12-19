@@ -221,7 +221,7 @@ test('Study Atlas permits a deliberate English resave only for its own previous 
 
 test('Q5 per-year estimates weigh the 2024 written and contextual tasks and correct phantom fields', async () => {
   const data = indexRubrics(JSON.parse(await readFile(new URL('../data/rubrics.json', import.meta.url), 'utf8')));
-  const totals = [20,22,24,27,27,30,29,23,24,25,24,21,25,21,25,22,20,16,19,16,17,17,18,19,19,18];
+  const totals = [20,22,24,27,26,30,29,23,24,25,22,21,23,20,23,18,20,16,19,16,17,17,18,19,19,18];
   for (let year = 2000; year <= 2025; year++) {
     const rec = data.get(year + ':english');
     const q5 = rec.questions.find(q => q.atlasName === '5');
@@ -249,4 +249,23 @@ test('2025 short Q5 translation is lighter than a 4B translation, including draf
   assert.equal(migrated.get('7:B 和訳'), 2);
   assert.equal(migrated.get('7:D (26)'), true);
   assert.equal(priorDraft.get('7:B 和訳'), 3);
+});
+
+test('all 26 English exams compare every Q5 translation with individual 4B translations', async () => {
+  const exams = indexRubrics(JSON.parse(await readFile(new URL('../data/rubrics.json', import.meta.url), 'utf8')));
+  const expected = [[5],[4,5,3],[5],[4],[4,4],[4,4],[4],[4],[4],[5],[4],[5],[4],[5],[3],[4,4],[],[],[4],[],[],[],[],[],[],[3]];
+  for (const [index, points] of expected.entries()) {
+    const year = 2000 + index, exam = exams.get(year + ':english');
+    const questions = Object.fromEntries(exam.questions.map(q => [q.atlasName, q.items]));
+    const q5 = questions['5'].filter(i => i.label.includes('和訳'));
+    const b = questions['4B'].filter(i => !i.label.includes('要点説明'));
+    assert.deepEqual(q5.map(i => i.points), points, String(year));
+    assert.ok(b.length && q5.every(i => i.points <= Math.min(...b.map(x => x.points))), String(year));
+    assert.equal(tally(exam, new Map()).max, 120);
+  }
+  const y = exams.get('2010:english');
+  assert.deepEqual(y.questions.find(q => q.atlasName === '4B').items.map(i => i.points), [5,5,5]);
+  const old = new Map([['7:(4) 和訳',5],['6:(1)',true]]);
+  assert.equal(tally(y, importEnglishDraft(y, old)).score, 8);
+  assert.equal(old.get('7:(4) 和訳'), 5);
 });

@@ -386,15 +386,17 @@ function setExam() {
   // Preserve pre-revision math marks. Times, notes and pending writes keep their original keys.
   const q5Revised = rubric.subject === 'english' && rubric.englishQ5Revision === true;
   const compositionRevised = q5Revised && rubric.year === 2018;
+  const crossYearTranslation = q5Revised && rubric.englishQ5TranslationRevision === true;
   const translationRevised = q5Revised && rubric.year === 2025;
   const revisedEnglish = q5Revised || (rubric.subject === 'english' && hasRevisedEnglishRubric(rubric.year));
   const previousEnglishKey = key + ':20261216';
   const previousQ5Key = previousEnglishKey + '-q5';
   const draftKey = rubric.subject === 'math' ? key + ':20261214'
+    : crossYearTranslation ? previousQ5Key + '-crossyear'
     : compositionRevised ? previousQ5Key + '-2018-content'
     : translationRevised ? previousQ5Key + '-translation3'
     : q5Revised ? previousQ5Key : revisedEnglish ? previousEnglishKey : key;
-  const legacy = draftKey !== key && (((translationRevised || compositionRevised) ? selectedByExam.get(previousQ5Key) : undefined)
+  const legacy = draftKey !== key && (((crossYearTranslation || translationRevised || compositionRevised) ? selectedByExam.get(previousQ5Key) : undefined)
     ?? (q5Revised ? selectedByExam.get(previousEnglishKey) : undefined) ?? selectedByExam.get(key));
   selected = legacy && !selectedByExam.has(draftKey)
     ? (revisedEnglish ? importEnglishDraft : importMathDraft)(rubric, legacy)
@@ -406,7 +408,7 @@ function setExam() {
     ? '英語の配点を見直しました。正解は新しい配点で集計し、部分点は新しい満点未満で引き継ぎます。'
       + (q5Revised && [2014, 2020, 2022, 2023, 2024].includes(rubric.year)
         ? ' 第5問で出題形式を訂正した欄は、解答を確認して入力し直してください。' : '')
-      + (rubric.year === 2010 && !selectedByExam.has(previousEnglishKey)
+      + (rubric.year === 2010 && !selectedByExam.has(previousEnglishKey) && !selectedByExam.has(previousQ5Key)
         ? ' 第1問Bは解答欄を訂正したため、問題冊子を確認して入力し直してください。' : '')
       + ' 再保存前に部分点をご確認ください。'
     : '理系数学の配点を改訂しました。旧入力の正解は新配点で集計し、部分点は新しい満点の1点下を上限に引き継ぎました。再保存前に部分点をご確認ください。';
@@ -651,7 +653,7 @@ for (let year = lastYear; year >= firstYear; year--) {
 yearSelect.value = Number.isInteger(view.year) && view.year >= firstYear && view.year <= lastYear ? view.year : lastYear;
 if (Object.hasOwn(subjects, view.subject)) activeSubject = view.subject;
 try {
-  const response = await fetch('./data/rubrics.json?v=english-2018-20261219-a1');
+  const response = await fetch('./data/rubrics.json?v=english-q5-crossyear-20261219');
   if (!response.ok) throw Error('採点基準を読み込めませんでした。ページを再読み込みしてください。');
   rubrics = indexRubrics(await response.json());
   yearSelect.addEventListener('change', setExam);
